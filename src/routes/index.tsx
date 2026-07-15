@@ -126,10 +126,21 @@ function BenefitIcon({ i }: { i: number }) {
   );
 }
 
-export default function Index() {
+type IndexProps = {
+  tenantPhone?: string;
+  tenantApkUrl?: string | null;
+  tenantApkVersion?: string | null;
+  tenantName?: string | null;
+};
+
+export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, tenantName }: IndexProps = {}) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [phone, setPhone] = useState<string>("5583991296874");
+  const [phone, setPhone] = useState<string>(tenantPhone ?? "5583991296874");
   useEffect(() => {
+    if (tenantPhone) {
+      setPhone(tenantPhone);
+      return;
+    }
     let alive = true;
     supabase
       .from("site_settings")
@@ -144,9 +155,10 @@ export default function Index() {
     return () => {
       alive = false;
     };
-  }, []);
-  const WHATS_MESSAGE =
-    "Olá! Tenho interesse no programa Coca-Cola e gostaria de receber os equipamentos para o meu estabelecimento. Poderia me enviar mais informações, por favor?";
+  }, [tenantPhone]);
+  const WHATS_MESSAGE = tenantName
+    ? `Olá ${tenantName}! Tenho interesse no programa Coca-Cola e gostaria de receber os equipamentos para o meu estabelecimento. Poderia me enviar mais informações, por favor?`
+    : "Olá! Tenho interesse no programa Coca-Cola e gostaria de receber os equipamentos para o meu estabelecimento. Poderia me enviar mais informações, por favor?";
   const WHATS = `https://wa.me/${phone}?text=${encodeURIComponent(WHATS_MESSAGE)}`;
 
   return (
