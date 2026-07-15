@@ -1,132 +1,242 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 
-// Static admin identity — the real secret is the password, stored in Supabase Auth.
-// First login bootstraps the account (auto-confirm email is enabled).
-const ADMIN_EMAIL = "admin@distribuidora.local";
+type Tenant = {
+  id: string;
+  code: string;
+  name: string;
+  phone: string;
+  apk_path: string | null;
+  apk_version: string | null;
+  active: boolean;
+  created_at: string;
+};
+
+function randomCode(len = 6) {
+  const chars = "abcdefghijkmnpqrstuvwxyz23456789";
+  let out = "";
+  for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  return out;
+}
 
 export default function Admin() {
   const navigate = useNavigate();
   const [ready, setReady] = useState(false);
-  const [authed, setAuthed] = useState(false);
+  const [session, setSession] = useState<null | { userId: string; email: string }>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  // login form
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [phone, setPhone] = useState("");
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [loginErr, setLoginErr] = useState<string | null>(null);
+  const [loginLoading, setLoginLoading] = useState(false);
+
+  // dashboard
+  const [tenants, setTenants] = useState<Tenant[]>([]);
+  const [loadingList, setLoadingList] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
 
-  // Set page title / noindex
+  // new / edit form
+  const [editing, setEditing] = useState<Tenant | null>(null);
+  const [fName, setFName] = useState("");
+  const [fPhone, setFPhone] = useState("");
+  const [fCode, setFCode] = useState("");
+  const [fVersion, setFVersion] = useState("");
+  const [fApkFile, setFApkFile] = useState<File | null>(null);
+  const [fActive, setFActive] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     document.title = "Painel Admin";
     const m = document.createElement("meta");
     m.name = "robots";
     m.content = "noindex,nofollow";
     document.head.appendChild(m);
-    return () => {
-      m.remove();
-    };
+    return () => m.remove();
   }, []);
 
-  // Check current session + load current phone
-  useEffect(() => {
-    (async () => {
-      const { data } = await supabase.auth.getSession();
-      const isAuthed = !!data.session;
-      setAuthed(isAuthed);
-      const { data: rows } = await supabase
-        .from("site_settings")
-        .select("key,value")
-        .in("key", ["whatsapp_phone", "whatsapp_phone_intl"]);
-      const map = new Map((rows ?? []).map((r) => [r.key, r.value]));
-      setPhone(map.get("whatsapp_phone") || map.get("whatsapp_phone_intl") || "5583991296874");
+  async function loadSessionState() {
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) {
+      setSession(null);
+      setIsAdmin(false);
       setReady(true);
-    })();
+      return;
+    }
+    const s = data.session;
+    setSession({ userId: s.user.id, email: s.user.email ?? "" });
+    const { data: roles } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", s.user.id);
+    setIsAdmin(!!roles?.some((r) => r.role === "admin"));
+    setReady(true);
+  }
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      setAuthed(!!session);
+  useEffect(() => {
+    loadSessionState();
+    const { data: sub } = supabase.auth.onAuthStateChange(() => {
+      loadSessionState();
     });
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  async function onLogin(e: React.FormEvent) {
+  async function loadTenants() {
+    setLoadingList(true);
+    const { data, error } = await supabase
+      .from("tenants")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (!error && data) setTenants(data as Tenant[]);
+    setLoadingList(false);
+  }
+
+  useEffect(() => {
+    if (isAdmin) loadTenants();
+  }, [isAdmin]);
+
+  async function handleAuth(e: React.FormEvent) {
     e.preventDefault();
-    setErr(null);
-    setMsg(null);
-    setLoading(true);
+    setLoginErr(null);
+    setLoginLoading(true);
     try {
-      // Try sign-in first
-      const { error: signInErr } = await supabase.auth.signInWithPassword({
-        email: ADMIN_EMAIL,
-        password,
-      });
-      if (signInErr) {
-        // Bootstrap: first-ever login creates the admin account
-        const { error: signUpErr } = await supabase.auth.signUp({
-          email: ADMIN_EMAIL,
+      if (mode === "signup") {
+        const { error } = await supabase.auth.signUp({
+          email,
           password,
+          options: { emailRedirectTo: window.location.origin + "/admin" },
         });
-        if (signUpErr) {
-          setErr("Senha incorreta");
-          return;
-        }
-        // Ensure we have a session after signUp (in case auto-confirm inserts one)
-        const { data: after } = await supabase.auth.getSession();
-        if (!after.session) {
-          const { error: retryErr } = await supabase.auth.signInWithPassword({
-            email: ADMIN_EMAIL,
-            password,
-          });
-          if (retryErr) {
-            setErr("Não foi possível entrar. Tente novamente.");
-            return;
-          }
-        }
+        if (error) throw error;
+        const { error: signInErr } = await supabase.auth.signInWithPassword({ email, password });
+        if (signInErr) throw signInErr;
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
       }
       setPassword("");
-      setAuthed(true);
-    } catch (error) {
-      setErr((error as Error).message || "Erro ao entrar");
+    } catch (e2) {
+      const m2 = (e2 as Error).message || "";
+      if (/invalid login credentials/i.test(m2)) setLoginErr("Email ou senha incorretos.");
+      else if (/already registered/i.test(m2)) setLoginErr("Este email já existe. Use Entrar.");
+      else setLoginErr(m2 || "Erro ao entrar.");
     } finally {
-      setLoading(false);
+      setLoginLoading(false);
     }
   }
 
-  async function onSave(e: React.FormEvent) {
+  async function handleLogout() {
+    await supabase.auth.signOut();
+  }
+
+  function resetForm() {
+    setEditing(null);
+    setFName("");
+    setFPhone("");
+    setFCode("");
+    setFVersion("");
+    setFApkFile(null);
+    setFActive(true);
+    if (fileRef.current) fileRef.current.value = "";
+  }
+
+  function startEdit(t: Tenant) {
+    setEditing(t);
+    setFName(t.name);
+    setFPhone(t.phone);
+    setFCode(t.code);
+    setFVersion(t.apk_version ?? "");
+    setFActive(t.active);
+    setFApkFile(null);
+    if (fileRef.current) fileRef.current.value = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function saveTenant(e: React.FormEvent) {
     e.preventDefault();
     setErr(null);
     setMsg(null);
-    setLoading(true);
+    setSaving(true);
     try {
-      const digits = phone.replace(/\D/g, "");
-      if (digits.length < 7 || digits.length > 15) {
-        setErr("Número inválido (7 a 15 dígitos)");
-        return;
+      const digits = fPhone.replace(/\D/g, "");
+      if (!fName.trim()) throw new Error("Nome obrigatório.");
+      if (digits.length < 7 || digits.length > 15) throw new Error("Telefone inválido (7 a 15 dígitos).");
+      const code = (fCode.trim() || randomCode()).toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (code.length < 3) throw new Error("Código curto demais.");
+
+      let apkPath: string | null | undefined = undefined; // undefined = don't change
+      if (fApkFile) {
+        const cleanName = fApkFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const path = `${code}/${Date.now()}_${cleanName}`;
+        const { error: upErr } = await supabase.storage
+          .from("apks")
+          .upload(path, fApkFile, { upsert: false, contentType: "application/vnd.android.package-archive" });
+        if (upErr) throw upErr;
+        apkPath = path;
       }
-      const now = new Date().toISOString();
-      const { error } = await supabase
-        .from("site_settings")
-        .upsert(
-          [
-            { key: "whatsapp_phone", value: digits, updated_at: now },
-            { key: "whatsapp_phone_intl", value: "", updated_at: now },
-          ],
-          { onConflict: "key" },
-        );
-      if (error) throw error;
-      setPhone(digits);
-      setMsg(`Salvo. Número ativo: ${digits}`);
-    } catch (e) {
-      setErr((e as Error).message);
+
+      if (editing) {
+        const patch: Record<string, unknown> = {
+          name: fName.trim(),
+          phone: digits,
+          code,
+          apk_version: fVersion.trim() || null,
+          active: fActive,
+        };
+        if (apkPath !== undefined) patch.apk_path = apkPath;
+        const { error } = await supabase.from("tenants").update(patch).eq("id", editing.id);
+        if (error) throw error;
+        setMsg("Usuário atualizado.");
+      } else {
+        const { error } = await supabase.from("tenants").insert({
+          name: fName.trim(),
+          phone: digits,
+          code,
+          apk_version: fVersion.trim() || null,
+          apk_path: apkPath ?? null,
+          active: fActive,
+        });
+        if (error) throw error;
+        setMsg(`Usuário criado. Link: ${window.location.origin}/u/${code}`);
+      }
+      resetForm();
+      await loadTenants();
+    } catch (e2) {
+      setErr((e2 as Error).message);
     } finally {
-      setLoading(false);
+      setSaving(false);
     }
   }
 
-  async function onLogout() {
-    await supabase.auth.signOut();
-    setAuthed(false);
+  async function removeTenant(t: Tenant) {
+    if (!confirm(`Excluir "${t.name}"? Esta ação não pode ser desfeita.`)) return;
+    setErr(null);
+    setMsg(null);
+    const { error } = await supabase.from("tenants").delete().eq("id", t.id);
+    if (error) {
+      setErr(error.message);
+    } else {
+      setMsg("Usuário excluído.");
+      await loadTenants();
+    }
   }
+
+  async function toggleActive(t: Tenant) {
+    const { error } = await supabase.from("tenants").update({ active: !t.active }).eq("id", t.id);
+    if (error) setErr(error.message);
+    else loadTenants();
+  }
+
+  function copyLink(code: string) {
+    const url = `${window.location.origin}/u/${code}`;
+    navigator.clipboard?.writeText(url);
+    setMsg(`Link copiado: ${url}`);
+  }
+
+  const baseOrigin = useMemo(() => (typeof window !== "undefined" ? window.location.origin : ""), []);
 
   if (!ready) {
     return (
@@ -136,80 +246,328 @@ export default function Admin() {
     );
   }
 
-  return (
-    <div className="min-h-screen bg-neutral-50 py-16 px-4">
-      <div className="mx-auto max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-        <div className="flex items-center justify-between">
-          <h1 className="text-xl font-black text-neutral-900">Painel Admin</h1>
-          <button
-            type="button"
-            onClick={() => navigate({ to: "/" })}
-            className="text-xs font-semibold text-neutral-500 hover:text-neutral-900"
-          >
-            ← Voltar ao site
-          </button>
-        </div>
-        <p className="mt-1 text-sm text-neutral-500">Alterar número do WhatsApp do site.</p>
-
-        {!authed ? (
-          <form onSubmit={onLogin} className="mt-6 space-y-3">
-            <label className="block text-sm font-semibold text-neutral-700">Senha</label>
-            <input
-              type="password"
-              autoFocus
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
-              minLength={6}
-              required
-            />
-            <p className="text-xs text-neutral-500">
-              Primeiro acesso: a senha que você digitar será cadastrada como a senha do admin.
-            </p>
-            {err && <p className="text-sm text-red-600">{err}</p>}
+  // Not signed in
+  if (!session) {
+    return (
+      <div className="min-h-screen bg-neutral-50 py-16 px-4">
+        <div className="mx-auto max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+          <div className="flex items-center justify-between">
+            <h1 className="text-xl font-black text-neutral-900">Painel Admin</h1>
             <button
-              disabled={loading}
+              type="button"
+              onClick={() => navigate({ to: "/" })}
+              className="text-xs font-semibold text-neutral-500 hover:text-neutral-900"
+            >
+              ← Voltar ao site
+            </button>
+          </div>
+          <div className="mt-4 flex gap-2 text-xs font-black uppercase tracking-wider">
+            <button
+              onClick={() => setMode("signin")}
+              className={`flex-1 rounded-lg py-2 ${mode === "signin" ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-600"}`}
+            >
+              Entrar
+            </button>
+            <button
+              onClick={() => setMode("signup")}
+              className={`flex-1 rounded-lg py-2 ${mode === "signup" ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-600"}`}
+            >
+              Cadastrar
+            </button>
+          </div>
+          <form onSubmit={handleAuth} className="mt-4 space-y-3">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-neutral-700">Email</label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-neutral-700">Senha</label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+              />
+            </div>
+            {loginErr && <p className="text-sm text-red-600">{loginErr}</p>}
+            <button
+              disabled={loginLoading}
               className="w-full rounded-lg bg-neutral-900 py-2.5 text-sm font-black uppercase tracking-wider text-white disabled:opacity-60"
             >
-              {loading ? "Entrando..." : "Entrar"}
+              {loginLoading ? "Aguarde..." : mode === "signup" ? "Criar conta admin" : "Entrar"}
             </button>
           </form>
-        ) : (
-          <form onSubmit={onSave} className="mt-6 space-y-3">
-            <label className="block text-sm font-semibold text-neutral-700">
-              Número do WhatsApp (com DDI, só dígitos)
-            </label>
-            <input
-              inputMode="numeric"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="5583991296874"
-              className="w-full rounded-lg border border-neutral-300 px-3 py-2 font-mono outline-none focus:border-neutral-900"
-            />
-            <p className="text-xs text-neutral-500">
-              Brasil: 55 + DDD + número (ex: 5583991296874). Colômbia: 57 + número (ex: 573002943839).
-              Este é o número que aparece em todos os botões do site.
-            </p>
-            {msg && <p className="text-sm text-green-700">{msg}</p>}
-            {err && <p className="text-sm text-red-600">{err}</p>}
-            <div className="flex gap-2 pt-2">
-              <button
-                disabled={loading}
-                className="flex-1 rounded-lg bg-neutral-900 py-2.5 text-sm font-black uppercase tracking-wider text-white disabled:opacity-60"
-              >
-                {loading ? "Salvando..." : "Salvar"}
-              </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Signed in but not admin
+  if (!isAdmin) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-neutral-50 px-4">
+        <div className="max-w-md rounded-2xl border border-neutral-200 bg-white p-6 text-center shadow-sm">
+          <h1 className="text-xl font-black text-neutral-900">Sem permissão</h1>
+          <p className="mt-2 text-sm text-neutral-600">
+            A conta <b>{session.email}</b> não tem acesso administrativo.
+          </p>
+          <button
+            onClick={handleLogout}
+            className="mt-4 rounded-lg bg-neutral-900 px-4 py-2 text-sm font-semibold text-white"
+          >
+            Sair
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Admin dashboard
+  return (
+    <div className="min-h-screen bg-neutral-50">
+      <header className="border-b border-neutral-200 bg-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <div>
+            <h1 className="text-lg font-black text-neutral-900">Painel Admin</h1>
+            <p className="text-xs text-neutral-500">{session.email}</p>
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={() => navigate({ to: "/" })}
+              className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-700"
+            >
+              Site
+            </button>
+            <button
+              onClick={handleLogout}
+              className="rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-semibold text-white"
+            >
+              Sair
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 py-8">
+        {msg && (
+          <div className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-800">
+            {msg}
+          </div>
+        )}
+        {err && (
+          <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">
+            {err}
+          </div>
+        )}
+
+        {/* Create/Edit form */}
+        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-base font-black text-neutral-900">
+              {editing ? `Editando: ${editing.name}` : "Criar novo usuário"}
+            </h2>
+            {editing && (
               <button
                 type="button"
-                onClick={onLogout}
-                className="rounded-lg border border-neutral-300 px-4 text-sm font-semibold text-neutral-700"
+                onClick={resetForm}
+                className="text-xs font-semibold text-neutral-500 hover:text-neutral-900"
               >
-                Sair
+                Cancelar edição
               </button>
+            )}
+          </div>
+          <form onSubmit={saveTenant} className="grid gap-4 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label className="mb-1 block text-xs font-semibold text-neutral-700">Nome</label>
+              <input
+                required
+                value={fName}
+                onChange={(e) => setFName(e.target.value)}
+                className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+                placeholder="Ex: Distribuidora Zona Sul"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-neutral-700">
+                Telefone WhatsApp (com DDI, só dígitos)
+              </label>
+              <input
+                required
+                inputMode="numeric"
+                value={fPhone}
+                onChange={(e) => setFPhone(e.target.value)}
+                className="w-full rounded-lg border border-neutral-300 px-3 py-2 font-mono outline-none focus:border-neutral-900"
+                placeholder="5583991296874"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-neutral-700">
+                Código do link (opcional — gera automático)
+              </label>
+              <div className="flex items-stretch">
+                <span className="inline-flex items-center rounded-l-lg border border-r-0 border-neutral-300 bg-neutral-50 px-3 text-xs text-neutral-500">
+                  {baseOrigin}/u/
+                </span>
+                <input
+                  value={fCode}
+                  onChange={(e) => setFCode(e.target.value)}
+                  className="w-full rounded-r-lg border border-neutral-300 px-3 py-2 font-mono outline-none focus:border-neutral-900"
+                  placeholder="auto"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-neutral-700">
+                APK (arquivo .apk)
+              </label>
+              <input
+                ref={fileRef}
+                type="file"
+                accept=".apk,application/vnd.android.package-archive"
+                onChange={(e) => setFApkFile(e.target.files?.[0] ?? null)}
+                className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
+              />
+              {editing?.apk_path && !fApkFile && (
+                <p className="mt-1 text-xs text-neutral-500">
+                  Atual: {editing.apk_path.split("/").pop()} (selecione outro para substituir)
+                </p>
+              )}
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-neutral-700">
+                Versão do APK (opcional)
+              </label>
+              <input
+                value={fVersion}
+                onChange={(e) => setFVersion(e.target.value)}
+                className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+                placeholder="1.0.0"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                id="active"
+                type="checkbox"
+                checked={fActive}
+                onChange={(e) => setFActive(e.target.checked)}
+                className="h-4 w-4"
+              />
+              <label htmlFor="active" className="text-sm text-neutral-700">
+                Ativo (link acessível ao público)
+              </label>
+            </div>
+            <div className="sm:col-span-2 flex gap-2">
+              <button
+                disabled={saving}
+                className="rounded-lg bg-neutral-900 px-6 py-2.5 text-sm font-black uppercase tracking-wider text-white disabled:opacity-60"
+              >
+                {saving ? "Salvando..." : editing ? "Salvar alterações" : "Criar usuário"}
+              </button>
+              {editing && (
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className="rounded-lg border border-neutral-300 px-4 text-sm font-semibold text-neutral-700"
+                >
+                  Novo em vez disso
+                </button>
+              )}
             </div>
           </form>
-        )}
-      </div>
+        </section>
+
+        {/* Users list */}
+        <section className="mt-8 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-4">
+            <h2 className="text-base font-black text-neutral-900">Usuários ({tenants.length})</h2>
+            <button
+              onClick={loadTenants}
+              className="text-xs font-semibold text-neutral-500 hover:text-neutral-900"
+            >
+              Atualizar
+            </button>
+          </div>
+          {loadingList ? (
+            <p className="p-6 text-sm text-neutral-500">Carregando…</p>
+          ) : tenants.length === 0 ? (
+            <p className="p-6 text-sm text-neutral-500">Nenhum usuário criado ainda.</p>
+          ) : (
+            <ul className="divide-y divide-neutral-200">
+              {tenants.map((t) => {
+                const link = `${baseOrigin}/u/${t.code}`;
+                return (
+                  <li key={t.id} className="grid gap-3 px-6 py-4 sm:grid-cols-[1fr_auto] sm:items-center">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <p className="font-semibold text-neutral-900">{t.name}</p>
+                        {!t.active && (
+                          <span className="rounded-full bg-neutral-200 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-neutral-600">
+                            Inativo
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-0.5 font-mono text-xs text-neutral-500">{link}</p>
+                      <p className="mt-0.5 text-xs text-neutral-500">
+                        WhatsApp: {t.phone} · APK:{" "}
+                        {t.apk_path ? (
+                          <span className="text-neutral-700">
+                            {t.apk_path.split("/").pop()}
+                            {t.apk_version ? ` (v${t.apk_version})` : ""}
+                          </span>
+                        ) : (
+                          <span className="text-neutral-400">nenhum</span>
+                        )}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        onClick={() => copyLink(t.code)}
+                        className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-50"
+                      >
+                        Copiar link
+                      </button>
+                      <a
+                        href={link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-50"
+                      >
+                        Abrir
+                      </a>
+                      <button
+                        onClick={() => toggleActive(t)}
+                        className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-50"
+                      >
+                        {t.active ? "Desativar" : "Ativar"}
+                      </button>
+                      <button
+                        onClick={() => startEdit(t)}
+                        className="rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-semibold text-white"
+                      >
+                        Editar
+                      </button>
+                      <button
+                        onClick={() => removeTenant(t)}
+                        className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white"
+                      >
+                        Excluir
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      </main>
     </div>
   );
 }
