@@ -32,6 +32,42 @@ export type Database = {
         }
         Relationships: []
       }
+      tenants: {
+        Row: {
+          active: boolean
+          apk_path: string | null
+          apk_version: string | null
+          code: string
+          created_at: string
+          id: string
+          name: string
+          phone: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          apk_path?: string | null
+          apk_version?: string | null
+          code: string
+          created_at?: string
+          id?: string
+          name: string
+          phone?: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          apk_path?: string | null
+          apk_version?: string | null
+          code?: string
+          created_at?: string
+          id?: string
+          name?: string
+          phone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
