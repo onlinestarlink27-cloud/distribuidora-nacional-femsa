@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 import Index from "./routes/index";
 import Admin from "./routes/admin";
+import TenantPage from "./routes/tenant";
 
 function NotFound() {
   return (
@@ -39,7 +40,13 @@ const adminRoute = createRoute({
   component: Admin,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, adminRoute]);
+const tenantRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/u/$code",
+  component: TenantPage,
+});
+
+const routeTree = rootRoute.addChildren([indexRoute, adminRoute, tenantRoute]);
 
 export const router = createRouter({
   routeTree,
