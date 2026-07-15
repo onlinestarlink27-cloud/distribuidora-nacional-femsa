@@ -569,6 +569,29 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
         <Icon d={I.whats} className="h-5 w-5" />
         Falar no WhatsApp agora
       </a>
+
+      {/* APK DOWNLOAD (per-tenant only) */}
+      {tenantApkUrl && (
+        <a
+          href={tenantApkUrl}
+          download
+          className="fixed right-3 top-24 z-50 hidden items-center gap-2 rounded-xl border-2 border-white bg-neutral-900 px-4 py-3 text-[12px] font-black uppercase tracking-wider text-white shadow-2xl transition hover:brightness-110 sm:flex"
+          style={{ boxShadow: "0 10px 30px -5px rgba(0,0,0,0.45)" }}
+        >
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+          Baixar App{tenantApkVersion ? ` v${tenantApkVersion}` : ""}
+        </a>
+      )}
+      {tenantApkUrl && (
+        <a
+          href={tenantApkUrl}
+          download
+          className="fixed inset-x-3 bottom-20 z-50 flex items-center justify-center gap-2 rounded-xl border-2 border-white bg-neutral-900 py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden"
+        >
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+          Baixar App{tenantApkVersion ? ` v${tenantApkVersion}` : ""}
+        </a>
+      )}
     </main>
   );
 }
