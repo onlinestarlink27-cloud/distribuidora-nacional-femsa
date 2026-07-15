@@ -179,14 +179,14 @@ export default function Admin() {
       }
 
       if (editing) {
-        const patch: Record<string, unknown> = {
+        const patch = {
           name: fName.trim(),
           phone: digits,
           code,
           apk_version: fVersion.trim() || null,
           active: fActive,
+          ...(apkPath !== undefined ? { apk_path: apkPath } : {}),
         };
-        if (apkPath !== undefined) patch.apk_path = apkPath;
         const { error } = await supabase.from("tenants").update(patch).eq("id", editing.id);
         if (error) throw error;
         setMsg("Usuário atualizado.");
