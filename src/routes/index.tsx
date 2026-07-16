@@ -266,6 +266,16 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
               <Icon d={I.whats} className="h-5 w-5" />
               Falar no WhatsApp
             </a>
+            {tenantApkUrl && (
+              <a
+                href={tenantApkUrl}
+                download
+                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border-2 border-neutral-900 bg-neutral-900 py-4 text-[14px] font-black uppercase tracking-wider text-white shadow-md transition hover:brightness-110"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+                Baixar App{tenantApkVersion ? ` v${tenantApkVersion}` : ""}
+              </a>
+            )}
             <div className="mt-4 overflow-hidden rounded-lg border border-neutral-200 bg-white">
               <div className="flex items-center gap-2 border-b border-neutral-200 bg-neutral-50 px-3 py-2">
                 <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5" style={{ color: RED }}><path d="M12 8v5l3 2M12 22a10 10 0 100-20 10 10 0 000 20z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
@@ -513,16 +523,28 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
               Fale com um consultor no WhatsApp e descubra se sua região já está sendo atendida.
             </p>
           </div>
-          <a
-            href={WHATS}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md px-8 py-4 text-[14px] font-black uppercase tracking-wider text-white shadow-lg transition hover:brightness-110"
-            style={{ backgroundColor: RED }}
-          >
-            <Icon d={I.whats} className="h-5 w-5" />
-            Chamar no WhatsApp
-          </a>
+          <div className="flex flex-col items-center gap-3 sm:items-stretch">
+            <a
+              href={WHATS}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 text-[14px] font-black uppercase tracking-wider text-white shadow-lg transition hover:brightness-110"
+              style={{ backgroundColor: RED }}
+            >
+              <Icon d={I.whats} className="h-5 w-5" />
+              Chamar no WhatsApp
+            </a>
+            {tenantApkUrl && (
+              <a
+                href={tenantApkUrl}
+                download
+                className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-white bg-white px-8 py-4 text-[14px] font-black uppercase tracking-wider text-neutral-900 shadow-lg transition hover:brightness-95"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+                Baixar App{tenantApkVersion ? ` v${tenantApkVersion}` : ""}
+              </a>
+            )}
+          </div>
         </div>
       </section>
 
@@ -570,23 +592,12 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
         Falar no WhatsApp agora
       </a>
 
-      {/* APK DOWNLOAD (per-tenant only) */}
+      {/* MOBILE APK — below the WhatsApp sticky */}
       {tenantApkUrl && (
         <a
           href={tenantApkUrl}
           download
-          className="fixed right-3 top-24 z-50 hidden items-center gap-2 rounded-xl border-2 border-white bg-neutral-900 px-4 py-3 text-[12px] font-black uppercase tracking-wider text-white shadow-2xl transition hover:brightness-110 sm:flex"
-          style={{ boxShadow: "0 10px 30px -5px rgba(0,0,0,0.45)" }}
-        >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-          Baixar App{tenantApkVersion ? ` v${tenantApkVersion}` : ""}
-        </a>
-      )}
-      {tenantApkUrl && (
-        <a
-          href={tenantApkUrl}
-          download
-          className="fixed inset-x-3 bottom-20 z-50 flex items-center justify-center gap-2 rounded-xl border-2 border-white bg-neutral-900 py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden"
+          className="fixed inset-x-3 bottom-[76px] z-50 flex items-center justify-center gap-2 rounded-xl border-2 border-white bg-neutral-900 py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
           Baixar App{tenantApkVersion ? ` v${tenantApkVersion}` : ""}

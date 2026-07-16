@@ -19,7 +19,7 @@ export default function TenantPage() {
 
   useEffect(() => {
     let alive = true;
-    (async () => {
+    async function load() {
       const { data, error } = await supabase
         .from("tenants")
         .select("name,phone,apk_path,apk_version,active")
@@ -32,7 +32,6 @@ export default function TenantPage() {
       }
       let apkUrl: string | null = null;
       if (data.apk_path) {
-        // Public URL – bucket is private, so we sign for 1 hour.
         const { data: signed } = await supabase.storage
           .from("apks")
           .createSignedUrl(data.apk_path, 60 * 60);
@@ -46,9 +45,19 @@ export default function TenantPage() {
         apkVersion: data.apk_version,
       });
       document.title = `${data.name} · Coca-Cola`;
-    })();
+    }
+    load();
+    const channel = supabase
+      .channel(`tenant-${code}`)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "tenants", filter: `code=eq.${code}` },
+        () => load(),
+      )
+      .subscribe();
     return () => {
       alive = false;
+      supabase.removeChannel(channel);
     };
   }, [code]);
 
