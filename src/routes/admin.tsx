@@ -96,7 +96,17 @@ export default function Admin() {
   }
 
   useEffect(() => {
-    if (isAdmin) loadTenants();
+    if (!isAdmin) return;
+    loadTenants();
+    const channel = supabase
+      .channel("tenants-admin")
+      .on("postgres_changes", { event: "*", schema: "public", table: "tenants" }, () => {
+        loadTenants();
+      })
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [isAdmin]);
 
   async function handleAuth(e: React.FormEvent) {
