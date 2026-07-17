@@ -147,6 +147,8 @@ export default function Admin() {
   useEffect(() => {
     if (!isAdmin) return;
     loadTenants();
+    loadDefaultApk();
+
     const channel = supabase
       .channel("tenants-admin")
       .on("postgres_changes", { event: "*", schema: "public", table: "tenants" }, () => {
