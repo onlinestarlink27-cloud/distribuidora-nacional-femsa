@@ -47,8 +47,18 @@ export default function Admin() {
   const [fVersion, setFVersion] = useState("");
   const [fApkFile, setFApkFile] = useState<File | null>(null);
   const [fActive, setFActive] = useState(true);
+  const [fEmail, setFEmail] = useState("");
+  const [fPassword, setFPassword] = useState("");
   const [saving, setSaving] = useState(false);
+  const [createdInfo, setCreatedInfo] = useState<null | { email: string; password: string; link: string }>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // global default APK for home
+  const [defaultApkPath, setDefaultApkPath] = useState<string>("");
+  const [defaultApkFile, setDefaultApkFile] = useState<File | null>(null);
+  const [savingDefaultApk, setSavingDefaultApk] = useState(false);
+  const defaultApkRef = useRef<HTMLInputElement>(null);
+
 
   useEffect(() => {
     document.title = "Painel Admin";
