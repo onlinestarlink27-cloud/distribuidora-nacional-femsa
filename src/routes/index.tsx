@@ -136,6 +136,9 @@ type IndexProps = {
 export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, tenantName }: IndexProps = {}) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [phone, setPhone] = useState<string>(tenantPhone ?? "5583991296874");
+  const [homeApkUrl, setHomeApkUrl] = useState<string | null>(null);
+  const [homeApkVersion] = useState<string | null>(null);
+
   useEffect(() => {
     if (tenantPhone) {
       setPhone(tenantPhone);
@@ -145,21 +148,33 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
     supabase
       .from("site_settings")
       .select("key,value")
-      .in("key", ["whatsapp_phone", "whatsapp_phone_intl"])
-      .then(({ data }) => {
+      .in("key", ["whatsapp_phone", "whatsapp_phone_intl", "default_apk_path"])
+      .then(async ({ data }) => {
         if (!alive || !data) return;
         const map = new Map(data.map((r) => [r.key, r.value]));
         const active = map.get("whatsapp_phone") || map.get("whatsapp_phone_intl");
         if (active) setPhone(active);
+        const apkPath = map.get("default_apk_path");
+        if (apkPath) {
+          const { data: signed } = await supabase.storage
+            .from("apks")
+            .createSignedUrl(apkPath, 60 * 60);
+          if (alive && signed?.signedUrl) setHomeApkUrl(signed.signedUrl);
+        }
       });
     return () => {
       alive = false;
     };
   }, [tenantPhone]);
+
+  const apkUrl = tenantApkUrl ?? homeApkUrl;
+  const apkVersion = tenantApkVersion ?? homeApkVersion;
+
   const WHATS_MESSAGE = tenantName
     ? `Olá ${tenantName}! Tenho interesse no programa Coca-Cola e gostaria de receber os equipamentos para o meu estabelecimento. Poderia me enviar mais informações, por favor?`
     : "Olá! Tenho interesse no programa Coca-Cola e gostaria de receber os equipamentos para o meu estabelecimento. Poderia me enviar mais informações, por favor?";
   const WHATS = `https://wa.me/${phone}?text=${encodeURIComponent(WHATS_MESSAGE)}`;
+
 
   return (
     <main className="min-h-screen bg-white font-sans text-neutral-900 antialiased">
