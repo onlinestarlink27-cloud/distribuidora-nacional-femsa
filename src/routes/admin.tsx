@@ -105,6 +105,45 @@ export default function Admin() {
     setLoadingList(false);
   }
 
+  async function loadDefaultApk() {
+    const { data } = await supabase
+      .from("site_settings")
+      .select("value")
+      .eq("key", "default_apk_path")
+      .maybeSingle();
+    setDefaultApkPath(data?.value ?? "");
+  }
+
+  async function saveDefaultApk(e: React.FormEvent) {
+    e.preventDefault();
+    if (!defaultApkFile) return;
+    setSavingDefaultApk(true);
+    setErr(null);
+    setMsg(null);
+    try {
+      const cleanName = defaultApkFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = `_home/${Date.now()}_${cleanName}`;
+      const { error: upErr } = await supabase.storage
+        .from("apks")
+        .upload(path, defaultApkFile, { upsert: false, contentType: "application/vnd.android.package-archive" });
+      if (upErr) throw upErr;
+      const { error } = await supabase
+        .from("site_settings")
+        .update({ value: path })
+        .eq("key", "default_apk_path");
+      if (error) throw error;
+      setDefaultApkFile(null);
+      if (defaultApkRef.current) defaultApkRef.current.value = "";
+      await loadDefaultApk();
+      setMsg("APK padrão da home atualizado.");
+    } catch (e2) {
+      setErr((e2 as Error).message);
+    } finally {
+      setSavingDefaultApk(false);
+    }
+  }
+
+
   useEffect(() => {
     if (!isAdmin) return;
     loadTenants();
