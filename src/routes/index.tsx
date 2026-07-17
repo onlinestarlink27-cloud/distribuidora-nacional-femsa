@@ -607,17 +607,28 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
         Falar no WhatsApp agora
       </a>
 
-      {/* MOBILE APK — below the WhatsApp sticky */}
+      {/* APK — mobile sticky below WhatsApp + desktop floating bottom-right */}
       {apkUrl && (
-        <a
-          href={apkUrl}
-          download
-          className="fixed inset-x-3 bottom-[76px] z-50 flex items-center justify-center gap-2 rounded-xl border-2 border-white bg-neutral-900 py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden"
-        >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-          Baixar App{apkVersion ? ` v${apkVersion}` : ""}
-        </a>
+        <>
+          <a
+            href={apkUrl}
+            download
+            className="fixed inset-x-3 bottom-[76px] z-50 flex items-center justify-center gap-2 rounded-xl border-2 border-white bg-neutral-900 py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            Baixar App{apkVersion ? ` v${apkVersion}` : ""}
+          </a>
+          <a
+            href={apkUrl}
+            download
+            className="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-full bg-neutral-900 px-5 py-3 text-sm font-black uppercase tracking-wider text-white shadow-2xl transition hover:scale-105 sm:inline-flex"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            Baixar App{apkVersion ? ` v${apkVersion}` : ""}
+          </a>
+        </>
       )}
+
     </main>
   );
 }
