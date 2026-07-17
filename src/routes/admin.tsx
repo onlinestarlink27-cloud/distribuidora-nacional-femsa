@@ -160,6 +160,8 @@ export default function Admin() {
     setFVersion("");
     setFApkFile(null);
     setFActive(true);
+    setFEmail("");
+    setFPassword("");
     if (fileRef.current) fileRef.current.value = "";
   }
 
@@ -171,6 +173,8 @@ export default function Admin() {
     setFVersion(t.apk_version ?? "");
     setFActive(t.active);
     setFApkFile(null);
+    setFEmail("");
+    setFPassword("");
     if (fileRef.current) fileRef.current.value = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -179,6 +183,7 @@ export default function Admin() {
     e.preventDefault();
     setErr(null);
     setMsg(null);
+    setCreatedInfo(null);
     setSaving(true);
     try {
       const digits = fPhone.replace(/\D/g, "");
@@ -187,7 +192,7 @@ export default function Admin() {
       const code = (fCode.trim() || randomCode()).toLowerCase().replace(/[^a-z0-9]/g, "");
       if (code.length < 3) throw new Error("Código curto demais.");
 
-      let apkPath: string | null | undefined = undefined; // undefined = don't change
+      let apkPath: string | null | undefined = undefined;
       if (fApkFile) {
         const cleanName = fApkFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
         const path = `${code}/${Date.now()}_${cleanName}`;
@@ -211,16 +216,30 @@ export default function Admin() {
         if (error) throw error;
         setMsg("Usuário atualizado.");
       } else {
-        const { error } = await supabase.from("tenants").insert({
-          name: fName.trim(),
-          phone: digits,
-          code,
-          apk_version: fVersion.trim() || null,
-          apk_path: apkPath ?? null,
-          active: fActive,
+        // Creating a tenant requires creating an auth user for them — done via edge function
+        if (!fEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.trim())) {
+          throw new Error("Email do cliente inválido.");
+        }
+        if (fPassword.length < 6) throw new Error("Senha deve ter no mínimo 6 caracteres.");
+
+        const { data, error } = await supabase.functions.invoke("admin-create-tenant-user", {
+          body: {
+            email: fEmail.trim().toLowerCase(),
+            password: fPassword,
+            name: fName.trim(),
+            phone: digits,
+            code,
+            apk_version: fVersion.trim() || null,
+            apk_path: apkPath ?? null,
+            active: fActive,
+          },
         });
-        if (error) throw error;
-        setMsg(`Usuário criado. Link: ${window.location.origin}/u/${code}`);
+        if (error) throw new Error(error.message);
+        if (data && (data as { error?: string }).error) throw new Error((data as { error: string }).error);
+
+        const link = `${window.location.origin}/u/${code}`;
+        setCreatedInfo({ email: fEmail.trim().toLowerCase(), password: fPassword, link });
+        setMsg(`Usuário criado com sucesso.`);
       }
       resetForm();
       await loadTenants();
@@ -230,6 +249,7 @@ export default function Admin() {
       setSaving(false);
     }
   }
+
 
   async function removeTenant(t: Tenant) {
     if (!confirm(`Excluir "${t.name}"? Esta ação não pode ser desfeita.`)) return;
