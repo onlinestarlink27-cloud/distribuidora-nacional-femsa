@@ -573,7 +573,38 @@ export default function Admin() {
                 placeholder="1.0.0"
               />
             </div>
-            <div className="flex items-center gap-2">
+            {!editing && (
+              <>
+                <div className="sm:col-span-2 mt-2 rounded-lg border border-blue-200 bg-blue-50 p-3">
+                  <p className="text-xs font-black uppercase tracking-wider text-blue-900">Conta de login do cliente</p>
+                  <p className="mt-1 text-xs text-blue-800">Cria uma conta para o cliente acessar o próprio painel em <b>/painel</b> e editar telefone e APK.</p>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-neutral-700">Email do cliente</label>
+                  <input
+                    required
+                    type="email"
+                    value={fEmail}
+                    onChange={(e) => setFEmail(e.target.value)}
+                    className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+                    placeholder="cliente@email.com"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-neutral-700">Senha inicial (mín. 6)</label>
+                  <input
+                    required
+                    minLength={6}
+                    type="text"
+                    value={fPassword}
+                    onChange={(e) => setFPassword(e.target.value)}
+                    className="w-full rounded-lg border border-neutral-300 px-3 py-2 font-mono outline-none focus:border-neutral-900"
+                    placeholder="ex: cliente123"
+                  />
+                </div>
+              </>
+            )}
+            <div className="flex items-center gap-2 sm:col-span-2">
               <input
                 id="active"
                 type="checkbox"
@@ -585,6 +616,7 @@ export default function Admin() {
                 Ativo (link acessível ao público)
               </label>
             </div>
+
             <div className="sm:col-span-2 flex gap-2">
               <button
                 disabled={saving}
