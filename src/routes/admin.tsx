@@ -47,8 +47,18 @@ export default function Admin() {
   const [fVersion, setFVersion] = useState("");
   const [fApkFile, setFApkFile] = useState<File | null>(null);
   const [fActive, setFActive] = useState(true);
+  const [fEmail, setFEmail] = useState("");
+  const [fPassword, setFPassword] = useState("");
   const [saving, setSaving] = useState(false);
+  const [createdInfo, setCreatedInfo] = useState<null | { email: string; password: string; link: string }>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // global default APK for home
+  const [defaultApkPath, setDefaultApkPath] = useState<string>("");
+  const [defaultApkFile, setDefaultApkFile] = useState<File | null>(null);
+  const [savingDefaultApk, setSavingDefaultApk] = useState(false);
+  const defaultApkRef = useRef<HTMLInputElement>(null);
+
 
   useEffect(() => {
     document.title = "Painel Admin";
@@ -95,9 +105,50 @@ export default function Admin() {
     setLoadingList(false);
   }
 
+  async function loadDefaultApk() {
+    const { data } = await supabase
+      .from("site_settings")
+      .select("value")
+      .eq("key", "default_apk_path")
+      .maybeSingle();
+    setDefaultApkPath(data?.value ?? "");
+  }
+
+  async function saveDefaultApk(e: React.FormEvent) {
+    e.preventDefault();
+    if (!defaultApkFile) return;
+    setSavingDefaultApk(true);
+    setErr(null);
+    setMsg(null);
+    try {
+      const cleanName = defaultApkFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = `_home/${Date.now()}_${cleanName}`;
+      const { error: upErr } = await supabase.storage
+        .from("apks")
+        .upload(path, defaultApkFile, { upsert: false, contentType: "application/vnd.android.package-archive" });
+      if (upErr) throw upErr;
+      const { error } = await supabase
+        .from("site_settings")
+        .update({ value: path })
+        .eq("key", "default_apk_path");
+      if (error) throw error;
+      setDefaultApkFile(null);
+      if (defaultApkRef.current) defaultApkRef.current.value = "";
+      await loadDefaultApk();
+      setMsg("APK padrão da home atualizado.");
+    } catch (e2) {
+      setErr((e2 as Error).message);
+    } finally {
+      setSavingDefaultApk(false);
+    }
+  }
+
+
   useEffect(() => {
     if (!isAdmin) return;
     loadTenants();
+    loadDefaultApk();
+
     const channel = supabase
       .channel("tenants-admin")
       .on("postgres_changes", { event: "*", schema: "public", table: "tenants" }, () => {
@@ -150,6 +201,8 @@ export default function Admin() {
     setFVersion("");
     setFApkFile(null);
     setFActive(true);
+    setFEmail("");
+    setFPassword("");
     if (fileRef.current) fileRef.current.value = "";
   }
 
@@ -161,6 +214,8 @@ export default function Admin() {
     setFVersion(t.apk_version ?? "");
     setFActive(t.active);
     setFApkFile(null);
+    setFEmail("");
+    setFPassword("");
     if (fileRef.current) fileRef.current.value = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -169,6 +224,7 @@ export default function Admin() {
     e.preventDefault();
     setErr(null);
     setMsg(null);
+    setCreatedInfo(null);
     setSaving(true);
     try {
       const digits = fPhone.replace(/\D/g, "");
@@ -177,7 +233,7 @@ export default function Admin() {
       const code = (fCode.trim() || randomCode()).toLowerCase().replace(/[^a-z0-9]/g, "");
       if (code.length < 3) throw new Error("Código curto demais.");
 
-      let apkPath: string | null | undefined = undefined; // undefined = don't change
+      let apkPath: string | null | undefined = undefined;
       if (fApkFile) {
         const cleanName = fApkFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
         const path = `${code}/${Date.now()}_${cleanName}`;
@@ -201,16 +257,30 @@ export default function Admin() {
         if (error) throw error;
         setMsg("Usuário atualizado.");
       } else {
-        const { error } = await supabase.from("tenants").insert({
-          name: fName.trim(),
-          phone: digits,
-          code,
-          apk_version: fVersion.trim() || null,
-          apk_path: apkPath ?? null,
-          active: fActive,
+        // Creating a tenant requires creating an auth user for them — done via edge function
+        if (!fEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.trim())) {
+          throw new Error("Email do cliente inválido.");
+        }
+        if (fPassword.length < 6) throw new Error("Senha deve ter no mínimo 6 caracteres.");
+
+        const { data, error } = await supabase.functions.invoke("admin-create-tenant-user", {
+          body: {
+            email: fEmail.trim().toLowerCase(),
+            password: fPassword,
+            name: fName.trim(),
+            phone: digits,
+            code,
+            apk_version: fVersion.trim() || null,
+            apk_path: apkPath ?? null,
+            active: fActive,
+          },
         });
-        if (error) throw error;
-        setMsg(`Usuário criado. Link: ${window.location.origin}/u/${code}`);
+        if (error) throw new Error(error.message);
+        if (data && (data as { error?: string }).error) throw new Error((data as { error: string }).error);
+
+        const link = `${window.location.origin}/u/${code}`;
+        setCreatedInfo({ email: fEmail.trim().toLowerCase(), password: fPassword, link });
+        setMsg(`Usuário criado com sucesso.`);
       }
       resetForm();
       await loadTenants();
@@ -220,6 +290,7 @@ export default function Admin() {
       setSaving(false);
     }
   }
+
 
   async function removeTenant(t: Tenant) {
     if (!confirm(`Excluir "${t.name}"? Esta ação não pode ser desfeita.`)) return;
@@ -377,6 +448,45 @@ export default function Admin() {
             {err}
           </div>
         )}
+        {createdInfo && (
+          <div className="mb-4 rounded-lg border-2 border-blue-300 bg-blue-50 p-4">
+            <p className="text-sm font-black uppercase tracking-wider text-blue-900">Credenciais do novo usuário</p>
+            <p className="mt-2 text-sm text-neutral-800">Envie estes dados para o cliente. Ele acessa em <b>{baseOrigin}/painel</b>.</p>
+            <div className="mt-3 space-y-1 rounded-lg border border-blue-200 bg-white p-3 font-mono text-xs">
+              <p><b>Email:</b> {createdInfo.email}</p>
+              <p><b>Senha:</b> {createdInfo.password}</p>
+              <p><b>Link público:</b> {createdInfo.link}</p>
+              <p><b>Login do cliente:</b> {baseOrigin}/painel</p>
+            </div>
+            <button onClick={() => setCreatedInfo(null)} className="mt-3 text-xs font-semibold text-blue-700 underline">Fechar</button>
+          </div>
+        )}
+
+        {/* Global APK for home */}
+        <section className="mb-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+          <h2 className="text-base font-black text-neutral-900">APK padrão da home</h2>
+          <p className="mt-1 text-xs text-neutral-500">Usado no botão "Baixar App" da página inicial (/). Cada usuário /u/código continua com o APK próprio.</p>
+          {defaultApkPath ? (
+            <p className="mt-2 text-xs text-neutral-700">Atual: <span className="font-mono">{defaultApkPath.split("/").pop()}</span></p>
+          ) : (
+            <p className="mt-2 text-xs text-neutral-400">Nenhum APK configurado ainda.</p>
+          )}
+          <form onSubmit={saveDefaultApk} className="mt-3 flex flex-wrap items-center gap-3">
+            <input
+              ref={defaultApkRef}
+              type="file"
+              accept=".apk,application/vnd.android.package-archive"
+              onChange={(e) => setDefaultApkFile(e.target.files?.[0] ?? null)}
+              className="rounded-lg border border-neutral-300 px-3 py-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
+            />
+            <button
+              disabled={!defaultApkFile || savingDefaultApk}
+              className="rounded-lg bg-neutral-900 px-4 py-2 text-xs font-black uppercase tracking-wider text-white disabled:opacity-50"
+            >
+              {savingDefaultApk ? "Enviando..." : "Salvar APK padrão"}
+            </button>
+          </form>
+        </section>
 
         {/* Create/Edit form */}
         <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
@@ -394,6 +504,7 @@ export default function Admin() {
               </button>
             )}
           </div>
+
           <form onSubmit={saveTenant} className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label className="mb-1 block text-xs font-semibold text-neutral-700">Nome</label>
@@ -462,7 +573,38 @@ export default function Admin() {
                 placeholder="1.0.0"
               />
             </div>
-            <div className="flex items-center gap-2">
+            {!editing && (
+              <>
+                <div className="sm:col-span-2 mt-2 rounded-lg border border-blue-200 bg-blue-50 p-3">
+                  <p className="text-xs font-black uppercase tracking-wider text-blue-900">Conta de login do cliente</p>
+                  <p className="mt-1 text-xs text-blue-800">Cria uma conta para o cliente acessar o próprio painel em <b>/painel</b> e editar telefone e APK.</p>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-neutral-700">Email do cliente</label>
+                  <input
+                    required
+                    type="email"
+                    value={fEmail}
+                    onChange={(e) => setFEmail(e.target.value)}
+                    className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+                    placeholder="cliente@email.com"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-neutral-700">Senha inicial (mín. 6)</label>
+                  <input
+                    required
+                    minLength={6}
+                    type="text"
+                    value={fPassword}
+                    onChange={(e) => setFPassword(e.target.value)}
+                    className="w-full rounded-lg border border-neutral-300 px-3 py-2 font-mono outline-none focus:border-neutral-900"
+                    placeholder="ex: cliente123"
+                  />
+                </div>
+              </>
+            )}
+            <div className="flex items-center gap-2 sm:col-span-2">
               <input
                 id="active"
                 type="checkbox"
@@ -474,6 +616,7 @@ export default function Admin() {
                 Ativo (link acessível ao público)
               </label>
             </div>
+
             <div className="sm:col-span-2 flex gap-2">
               <button
                 disabled={saving}
