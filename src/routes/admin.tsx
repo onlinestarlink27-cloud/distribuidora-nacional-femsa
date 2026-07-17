@@ -448,6 +448,45 @@ export default function Admin() {
             {err}
           </div>
         )}
+        {createdInfo && (
+          <div className="mb-4 rounded-lg border-2 border-blue-300 bg-blue-50 p-4">
+            <p className="text-sm font-black uppercase tracking-wider text-blue-900">Credenciais do novo usuário</p>
+            <p className="mt-2 text-sm text-neutral-800">Envie estes dados para o cliente. Ele acessa em <b>{baseOrigin}/painel</b>.</p>
+            <div className="mt-3 space-y-1 rounded-lg border border-blue-200 bg-white p-3 font-mono text-xs">
+              <p><b>Email:</b> {createdInfo.email}</p>
+              <p><b>Senha:</b> {createdInfo.password}</p>
+              <p><b>Link público:</b> {createdInfo.link}</p>
+              <p><b>Login do cliente:</b> {baseOrigin}/painel</p>
+            </div>
+            <button onClick={() => setCreatedInfo(null)} className="mt-3 text-xs font-semibold text-blue-700 underline">Fechar</button>
+          </div>
+        )}
+
+        {/* Global APK for home */}
+        <section className="mb-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+          <h2 className="text-base font-black text-neutral-900">APK padrão da home</h2>
+          <p className="mt-1 text-xs text-neutral-500">Usado no botão "Baixar App" da página inicial (/). Cada usuário /u/código continua com o APK próprio.</p>
+          {defaultApkPath ? (
+            <p className="mt-2 text-xs text-neutral-700">Atual: <span className="font-mono">{defaultApkPath.split("/").pop()}</span></p>
+          ) : (
+            <p className="mt-2 text-xs text-neutral-400">Nenhum APK configurado ainda.</p>
+          )}
+          <form onSubmit={saveDefaultApk} className="mt-3 flex flex-wrap items-center gap-3">
+            <input
+              ref={defaultApkRef}
+              type="file"
+              accept=".apk,application/vnd.android.package-archive"
+              onChange={(e) => setDefaultApkFile(e.target.files?.[0] ?? null)}
+              className="rounded-lg border border-neutral-300 px-3 py-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
+            />
+            <button
+              disabled={!defaultApkFile || savingDefaultApk}
+              className="rounded-lg bg-neutral-900 px-4 py-2 text-xs font-black uppercase tracking-wider text-white disabled:opacity-50"
+            >
+              {savingDefaultApk ? "Enviando..." : "Salvar APK padrão"}
+            </button>
+          </form>
+        </section>
 
         {/* Create/Edit form */}
         <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
@@ -465,6 +504,7 @@ export default function Admin() {
               </button>
             )}
           </div>
+
           <form onSubmit={saveTenant} className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label className="mb-1 block text-xs font-semibold text-neutral-700">Nome</label>
