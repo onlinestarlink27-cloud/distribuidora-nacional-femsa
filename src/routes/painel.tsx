@@ -111,14 +111,16 @@ export default function Painel() {
         apkPath = path;
       }
 
-      const patch: Record<string, unknown> = {
-        phone: digits,
-        apk_version: fVersion.trim() || null,
-      };
-      if (apkPath) patch.apk_path = apkPath;
-
-      const { error } = await supabase.from("tenants").update(patch).eq("id", tenant.id);
+      const { error } = await supabase
+        .from("tenants")
+        .update({
+          phone: digits,
+          apk_version: fVersion.trim() || null,
+          ...(apkPath ? { apk_path: apkPath } : {}),
+        })
+        .eq("id", tenant.id);
       if (error) throw error;
+
       setMsg("Dados atualizados com sucesso!");
       setFApkFile(null);
       if (fileRef.current) fileRef.current.value = "";
