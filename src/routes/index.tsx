@@ -281,14 +281,14 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
               <Icon d={I.whats} className="h-5 w-5" />
               Falar no WhatsApp
             </a>
-            {tenantApkUrl && (
+            {apkUrl && (
               <a
-                href={tenantApkUrl}
+                href={apkUrl}
                 download
                 className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border-2 border-neutral-900 bg-neutral-900 py-4 text-[14px] font-black uppercase tracking-wider text-white shadow-md transition hover:brightness-110"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-                Baixar App{tenantApkVersion ? ` v${tenantApkVersion}` : ""}
+                Baixar App{apkVersion ? ` v${apkVersion}` : ""}
               </a>
             )}
             <div className="mt-4 overflow-hidden rounded-lg border border-neutral-200 bg-white">
@@ -549,14 +549,14 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
               <Icon d={I.whats} className="h-5 w-5" />
               Chamar no WhatsApp
             </a>
-            {tenantApkUrl && (
+            {apkUrl && (
               <a
-                href={tenantApkUrl}
+                href={apkUrl}
                 download
                 className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-white bg-white px-8 py-4 text-[14px] font-black uppercase tracking-wider text-neutral-900 shadow-lg transition hover:brightness-95"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-                Baixar App{tenantApkVersion ? ` v${tenantApkVersion}` : ""}
+                Baixar App{apkVersion ? ` v${apkVersion}` : ""}
               </a>
             )}
           </div>
@@ -608,14 +608,14 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
       </a>
 
       {/* MOBILE APK — below the WhatsApp sticky */}
-      {tenantApkUrl && (
+      {apkUrl && (
         <a
-          href={tenantApkUrl}
+          href={apkUrl}
           download
           className="fixed inset-x-3 bottom-[76px] z-50 flex items-center justify-center gap-2 rounded-xl border-2 border-white bg-neutral-900 py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-          Baixar App{tenantApkVersion ? ` v${tenantApkVersion}` : ""}
+          Baixar App{apkVersion ? ` v${apkVersion}` : ""}
         </a>
       )}
     </main>
