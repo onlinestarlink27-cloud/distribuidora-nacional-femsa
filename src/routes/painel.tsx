@@ -103,7 +103,7 @@ export default function Painel() {
       let apkPath: string | undefined;
       if (fApkFile) {
         const cleanName = fApkFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const path = `${tenant.code}/${Date.now()}_${cleanName}`;
+        const path = `tenants/${tenant.id}/${Date.now()}_${cleanName}`;
         const { error: upErr } = await supabase.storage
           .from("apks")
           .upload(path, fApkFile, { upsert: false, contentType: "application/vnd.android.package-archive" });
