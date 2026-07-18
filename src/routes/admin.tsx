@@ -255,7 +255,9 @@ export default function Admin() {
         };
         const { error } = await supabase.from("tenants").update(patch).eq("id", editing.id);
         if (error) throw error;
-        setMsg("Usuário atualizado.");
+        const link = `${window.location.origin}/u/${code}`;
+        setCreatedInfo({ email: "—", password: "—", link });
+        setMsg(`Usuário atualizado. Link público: ${link}`);
       } else {
         // Creating a tenant requires creating an auth user for them — done via edge function
         if (!fEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.trim())) {
