@@ -121,7 +121,8 @@ export default function Painel() {
         .eq("id", tenant.id);
       if (error) throw error;
 
-      setMsg("Dados atualizados com sucesso!");
+      const link = `${window.location.origin}/u/${tenant.code}`;
+      setMsg(`Dados atualizados! Seu link público: ${link}`);
       setFApkFile(null);
       if (fileRef.current) fileRef.current.value = "";
       await load();
