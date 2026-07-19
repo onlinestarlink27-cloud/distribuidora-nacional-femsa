@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { getCustomerPanelUrl, getPublicOrigin, getTenantPublicUrl } from "@/lib/public-url";
 
 type Tenant = {
   id: string;
@@ -255,7 +256,7 @@ export default function Admin() {
         };
         const { error } = await supabase.from("tenants").update(patch).eq("id", editing.id);
         if (error) throw error;
-        const link = `${window.location.origin}/u/${code}`;
+        const link = getTenantPublicUrl(code);
         setCreatedInfo({ email: "—", password: "—", link });
         setMsg(`Usuário atualizado. Link público: ${link}`);
       } else {
@@ -280,7 +281,7 @@ export default function Admin() {
         if (error) throw new Error(error.message);
         if (data && (data as { error?: string }).error) throw new Error((data as { error: string }).error);
 
-        const link = `${window.location.origin}/u/${code}`;
+        const link = getTenantPublicUrl(code);
         setCreatedInfo({ email: fEmail.trim().toLowerCase(), password: fPassword, link });
         setMsg(`Usuário criado com sucesso.`);
       }
@@ -314,12 +315,13 @@ export default function Admin() {
   }
 
   function copyLink(code: string) {
-    const url = `${window.location.origin}/u/${code}`;
+    const url = getTenantPublicUrl(code);
     navigator.clipboard?.writeText(url);
     setMsg(`Link copiado: ${url}`);
   }
 
-  const baseOrigin = useMemo(() => (typeof window !== "undefined" ? window.location.origin : ""), []);
+  const baseOrigin = useMemo(() => getPublicOrigin(), []);
+  const customerPanelUrl = useMemo(() => getCustomerPanelUrl(), []);
 
   if (!ready) {
     return (
@@ -453,12 +455,12 @@ export default function Admin() {
         {createdInfo && (
           <div className="mb-4 rounded-lg border-2 border-blue-300 bg-blue-50 p-4">
             <p className="text-sm font-black uppercase tracking-wider text-blue-900">Credenciais do novo usuário</p>
-            <p className="mt-2 text-sm text-neutral-800">Envie estes dados para o cliente. Ele acessa em <b>{baseOrigin}/painel</b>.</p>
+            <p className="mt-2 text-sm text-neutral-800">Envie estes dados para o cliente. Ele acessa em <b>{customerPanelUrl}</b>.</p>
             <div className="mt-3 space-y-1 rounded-lg border border-blue-200 bg-white p-3 font-mono text-xs">
               <p><b>Email:</b> {createdInfo.email}</p>
               <p><b>Senha:</b> {createdInfo.password}</p>
               <p><b>Link público:</b> {createdInfo.link}</p>
-              <p><b>Login do cliente:</b> {baseOrigin}/painel</p>
+              <p><b>Login do cliente:</b> {customerPanelUrl}</p>
             </div>
             <button onClick={() => setCreatedInfo(null)} className="mt-3 text-xs font-semibold text-blue-700 underline">Fechar</button>
           </div>
@@ -657,7 +659,7 @@ export default function Admin() {
           ) : (
             <ul className="divide-y divide-neutral-200">
               {tenants.map((t) => {
-                const link = `${baseOrigin}/u/${t.code}`;
+                const link = getTenantPublicUrl(t.code);
                 return (
                   <li key={t.id} className="grid gap-3 px-6 py-4 sm:grid-cols-[1fr_auto] sm:items-center">
                     <div>

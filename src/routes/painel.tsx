@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { getTenantPublicUrl } from "@/lib/public-url";
 
 type Tenant = {
   id: string;
@@ -121,7 +122,7 @@ export default function Painel() {
         .eq("id", tenant.id);
       if (error) throw error;
 
-      const link = `${window.location.origin}/u/${tenant.code}`;
+      const link = getTenantPublicUrl(tenant.code);
       setMsg(`Dados atualizados! Seu link público: ${link}`);
       setFApkFile(null);
       if (fileRef.current) fileRef.current.value = "";
@@ -175,7 +176,7 @@ export default function Painel() {
     );
   }
 
-  const link = `${window.location.origin}/u/${tenant.code}`;
+  const link = getTenantPublicUrl(tenant.code);
   return (
     <div className="min-h-screen bg-neutral-50">
       <header className="border-b border-neutral-200 bg-white">
