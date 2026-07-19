@@ -168,6 +168,7 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
   }, [tenantPhone]);
 
   const apkUrl = tenantApkUrl ?? homeApkUrl;
+  const apkAvailable = Boolean(apkUrl);
   const apkVersion = tenantApkVersion ?? homeApkVersion;
 
   const WHATS_MESSAGE = tenantName
@@ -609,22 +610,26 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
 
       {/* APK — botão vermelho fixo (mobile acima do WhatsApp + desktop canto inferior direito) */}
       <a
-        href={apkUrl || WHATS}
-        {...(apkUrl ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
-        className="fixed inset-x-3 bottom-[76px] z-50 flex items-center justify-center gap-2 rounded-xl py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden"
+        href={apkUrl ?? undefined}
+        download={apkAvailable}
+        aria-disabled={!apkAvailable}
+        onClick={(event) => { if (!apkAvailable) event.preventDefault(); }}
+        className={`fixed inset-x-3 bottom-[76px] z-50 flex items-center justify-center gap-2 rounded-xl py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden ${apkAvailable ? "" : "cursor-not-allowed opacity-70"}`}
         style={{ backgroundColor: RED, boxShadow: "0 10px 30px -5px rgba(227,6,19,0.55)" }}
       >
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-        BaixarApp{apkUrl && apkVersion ? ` v${apkVersion}` : ""}
+        {apkAvailable ? `BaixarApp${apkVersion ? ` v${apkVersion}` : ""}` : "APK indisponível"}
       </a>
       <a
-        href={apkUrl || WHATS}
-        {...(apkUrl ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
-        className="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-full px-5 py-3 text-sm font-black uppercase tracking-wider text-white shadow-2xl transition hover:scale-105 sm:inline-flex"
+        href={apkUrl ?? undefined}
+        download={apkAvailable}
+        aria-disabled={!apkAvailable}
+        onClick={(event) => { if (!apkAvailable) event.preventDefault(); }}
+        className={`fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-full px-5 py-3 text-sm font-black uppercase tracking-wider text-white shadow-2xl transition sm:inline-flex ${apkAvailable ? "hover:scale-105" : "cursor-not-allowed opacity-70"}`}
         style={{ backgroundColor: RED, boxShadow: "0 10px 30px -5px rgba(227,6,19,0.55)" }}
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-        BaixarApp{apkUrl && apkVersion ? ` v${apkVersion}` : ""}
+        {apkAvailable ? `BaixarApp${apkVersion ? ` v${apkVersion}` : ""}` : "APK indisponível"}
       </a>
 
     </main>
