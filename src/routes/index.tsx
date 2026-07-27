@@ -7,6 +7,7 @@ import restaurante from "@/assets/lanchonete-coca.jpg";
 import conveniencia from "@/assets/bar-coca.jpg";
 import lanchonete from "@/assets/padaria-coca.jpg";
 import { supabase } from "@/integrations/supabase/client";
+import { useMobileFullscreen } from "@/hooks/use-mobile-fullscreen";
 
 const RED = "#C8102E";
 const RED_DARK = "#7A0A1C";
