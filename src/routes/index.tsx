@@ -7,6 +7,7 @@ import restaurante from "@/assets/lanchonete-coca.jpg";
 import conveniencia from "@/assets/bar-coca.jpg";
 import lanchonete from "@/assets/padaria-coca.jpg";
 import { supabase } from "@/integrations/supabase/client";
+import { useMobileFullscreen } from "@/hooks/use-mobile-fullscreen";
 
 const RED = "#C8102E";
 const RED_DARK = "#7A0A1C";
@@ -134,6 +135,7 @@ type IndexProps = {
 };
 
 export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, tenantName }: IndexProps = {}) {
+  useMobileFullscreen();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [phone, setPhone] = useState<string>(tenantPhone ?? "5583991296874");
   const [homeApkUrl, setHomeApkUrl] = useState<string | null>(null);

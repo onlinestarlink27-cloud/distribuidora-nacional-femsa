@@ -13,6 +13,16 @@ type Tenant = {
   active: boolean;
 };
 
+function Blobs() {
+  return (
+    <>
+      <div className="panel-blob b1" />
+      <div className="panel-blob b2" />
+      <div className="panel-blob b3" />
+    </>
+  );
+}
+
 export default function Painel() {
   const navigate = useNavigate();
   const [ready, setReady] = useState(false);
@@ -135,29 +145,46 @@ export default function Painel() {
   }
 
   if (!ready) {
-    return <div className="flex min-h-screen items-center justify-center bg-neutral-50"><p className="text-sm text-neutral-500">Carregando…</p></div>;
+    return (
+      <div className="panel-dark flex items-center justify-center">
+        <Blobs />
+        <p className="panel-muted text-sm">Carregando…</p>
+      </div>
+    );
   }
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-neutral-50 py-16 px-4">
-        <div className="mx-auto max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+      <div className="panel-dark px-4 py-16">
+        <Blobs />
+        <div className="panel-card accent-violet panel-in mx-auto max-w-md">
           <div className="flex items-center justify-between">
-            <h1 className="text-xl font-black text-neutral-900">Meu Painel</h1>
-            <button type="button" onClick={() => navigate({ to: "/" })} className="text-xs font-semibold text-neutral-500 hover:text-neutral-900">← Site</button>
+            <h1 className="panel-title text-2xl">Meu Painel</h1>
+            <button type="button" onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
+              ← Site
+            </button>
           </div>
-          <p className="mt-2 text-sm text-neutral-600">Entre com o email e senha que o administrador criou para você.</p>
-          <form onSubmit={handleLogin} className="mt-4 space-y-3">
+          <p className="panel-muted mt-2 text-sm">Entre com o email e senha que o administrador criou para você.</p>
+          <form onSubmit={handleLogin} className="mt-5 space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">Email</label>
-              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900" />
+              <label className="panel-label">Email</label>
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="panel-input" />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">Senha</label>
-              <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900" />
+              <label className="panel-label">Senha</label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="panel-input"
+              />
             </div>
-            {loginErr && <p className="text-sm text-red-600">{loginErr}</p>}
-            <button disabled={loginLoading} className="w-full rounded-lg bg-neutral-900 py-2.5 text-sm font-black uppercase tracking-wider text-white disabled:opacity-60">{loginLoading ? "Aguarde..." : "Entrar"}</button>
+            {loginErr && <div className="panel-alert bad">{loginErr}</div>}
+            <button disabled={loginLoading} className="panel-btn w-full">
+              {loginLoading ? "Aguarde..." : "Entrar"}
+            </button>
           </form>
         </div>
       </div>
@@ -166,11 +193,17 @@ export default function Painel() {
 
   if (notFound || !tenant) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-neutral-50 px-4">
-        <div className="max-w-md rounded-2xl border border-neutral-200 bg-white p-6 text-center shadow-sm">
-          <h1 className="text-xl font-black text-neutral-900">Sem painel vinculado</h1>
-          <p className="mt-2 text-sm text-neutral-600">A conta <b>{session.email}</b> não está vinculada a nenhum link. Fale com o administrador.</p>
-          <button onClick={handleLogout} className="mt-4 rounded-lg bg-neutral-900 px-4 py-2 text-sm font-semibold text-white">Sair</button>
+      <div className="panel-dark flex items-center justify-center px-4">
+        <Blobs />
+        <div className="panel-card accent-amber panel-in max-w-md text-center">
+          <h1 className="panel-title text-2xl">Sem painel vinculado</h1>
+          <p className="panel-muted mt-2 text-sm">
+            A conta <b className="text-zinc-100">{session.email}</b> não está vinculada a nenhum link. Fale com o
+            administrador.
+          </p>
+          <button onClick={handleLogout} className="panel-btn mt-5">
+            Sair
+          </button>
         </div>
       </div>
     );
@@ -178,51 +211,101 @@ export default function Painel() {
 
   const link = getTenantPublicUrl(tenant.code);
   return (
-    <div className="min-h-screen bg-neutral-50">
-      <header className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-          <div>
-            <h1 className="text-lg font-black text-neutral-900">Meu Painel</h1>
-            <p className="text-xs text-neutral-500">{session.email}</p>
+    <div className="panel-dark">
+      <Blobs />
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-black/50 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-5 py-4">
+          <div className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-violet-700 text-lg font-black text-white shadow-lg shadow-violet-900/50">
+              {tenant.name.charAt(0).toUpperCase()}
+            </span>
+            <div>
+              <h1 className="panel-title text-lg leading-none">Meu Painel</h1>
+              <p className="panel-muted mt-1 text-[11px]">{session.email}</p>
+            </div>
           </div>
-          <button onClick={handleLogout} className="rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-semibold text-white">Sair</button>
+          <button onClick={handleLogout} className="panel-btn-ghost danger">
+            Sair
+          </button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-6 py-8 space-y-6">
-        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-          <p className="text-xs font-black uppercase tracking-wider text-neutral-500">Seu link público</p>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <a href={link} target="_blank" rel="noreferrer" className="break-all font-mono text-sm text-neutral-900 underline">{link}</a>
-            <button
-              onClick={() => { navigator.clipboard?.writeText(link); setMsg("Link copiado!"); }}
-              className="rounded-lg border border-neutral-300 px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-50"
-            >Copiar</button>
+      <main className="mx-auto max-w-4xl space-y-6 px-5 py-8">
+        <section className="panel-card accent-emerald panel-in">
+          <div className="flex items-start justify-between gap-3">
+            <p className="panel-label mb-0">Seu link público</p>
+            <span className={`panel-badge ${tenant.active ? "on" : "off"}`}>
+              {tenant.active ? "Ativo" : "Inativo"}
+            </span>
           </div>
-          <p className="mt-2 text-xs text-neutral-500">Nome: <b>{tenant.name}</b> · Status: <b>{tenant.active ? "Ativo" : "Inativo (contate admin)"}</b></p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <a
+              href={link}
+              target="_blank"
+              rel="noreferrer"
+              className="break-all font-mono text-sm text-emerald-300 underline decoration-emerald-500/40 underline-offset-4"
+            >
+              {link}
+            </a>
+            <button
+              onClick={() => {
+                navigator.clipboard?.writeText(link);
+                setMsg("Link copiado!");
+              }}
+              className="panel-btn-ghost"
+            >
+              Copiar
+            </button>
+          </div>
+          <p className="panel-muted mt-3 text-xs">
+            Empresa: <b className="text-zinc-200">{tenant.name}</b>
+          </p>
         </section>
 
-        {msg && <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-800">{msg}</div>}
-        {err && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">{err}</div>}
+        {msg && <div className="panel-alert ok">{msg}</div>}
+        {err && <div className="panel-alert bad">{err}</div>}
 
-        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-black text-neutral-900">Editar meus dados</h2>
+        <section className="panel-card accent-red panel-in">
+          <h2 className="panel-title text-lg">Editar meus dados</h2>
+          <p className="panel-muted mt-1 text-xs">Atualize seu WhatsApp e o APK que seus clientes vão baixar.</p>
           <form onSubmit={save} className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">Telefone WhatsApp (só dígitos, com DDI)</label>
-              <input required inputMode="numeric" value={fPhone} onChange={(e) => setFPhone(e.target.value)} className="w-full rounded-lg border border-neutral-300 px-3 py-2 font-mono outline-none focus:border-neutral-900" placeholder="5583991296874" />
+              <label className="panel-label">Telefone WhatsApp (só dígitos, com DDI)</label>
+              <input
+                required
+                inputMode="numeric"
+                value={fPhone}
+                onChange={(e) => setFPhone(e.target.value)}
+                className="panel-input font-mono"
+                placeholder="5583991296874"
+              />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">APK (arquivo .apk)</label>
-              <input ref={fileRef} type="file" accept=".apk,application/vnd.android.package-archive" onChange={(e) => setFApkFile(e.target.files?.[0] ?? null)} className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white" />
-              {tenant.apk_path && !fApkFile && <p className="mt-1 text-xs text-neutral-500">Atual: {tenant.apk_path.split("/").pop()}</p>}
+              <label className="panel-label">APK (arquivo .apk)</label>
+              <input
+                ref={fileRef}
+                type="file"
+                accept=".apk,application/vnd.android.package-archive"
+                onChange={(e) => setFApkFile(e.target.files?.[0] ?? null)}
+                className="panel-input"
+              />
+              {tenant.apk_path && !fApkFile && (
+                <p className="panel-muted mt-1 text-xs">Atual: {tenant.apk_path.split("/").pop()}</p>
+              )}
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">Versão do APK (opcional)</label>
-              <input value={fVersion} onChange={(e) => setFVersion(e.target.value)} className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900" placeholder="1.0.0" />
+              <label className="panel-label">Versão do APK (opcional)</label>
+              <input
+                value={fVersion}
+                onChange={(e) => setFVersion(e.target.value)}
+                className="panel-input"
+                placeholder="1.0.0"
+              />
             </div>
             <div className="sm:col-span-2">
-              <button disabled={saving} className="rounded-lg bg-neutral-900 px-6 py-2.5 text-sm font-black uppercase tracking-wider text-white disabled:opacity-60">{saving ? "Salvando..." : "Salvar alterações"}</button>
+              <button disabled={saving} className="panel-btn">
+                {saving ? "Salvando..." : "Salvar alterações"}
+              </button>
             </div>
           </form>
         </section>

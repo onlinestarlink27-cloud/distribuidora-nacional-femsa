@@ -14,11 +14,23 @@ type Tenant = {
   created_at: string;
 };
 
+const ACCENTS = ["accent-red", "accent-amber", "accent-violet", "accent-emerald", "accent-sky"];
+
 function randomCode(len = 6) {
   const chars = "abcdefghijkmnpqrstuvwxyz23456789";
   let out = "";
   for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
   return out;
+}
+
+function Blobs() {
+  return (
+    <>
+      <div className="panel-blob b1" />
+      <div className="panel-blob b2" />
+      <div className="panel-blob b3" />
+    </>
+  );
 }
 
 export default function Admin() {
@@ -59,7 +71,6 @@ export default function Admin() {
   const [defaultApkFile, setDefaultApkFile] = useState<File | null>(null);
   const [savingDefaultApk, setSavingDefaultApk] = useState(false);
   const defaultApkRef = useRef<HTMLInputElement>(null);
-
 
   useEffect(() => {
     document.title = "Painel Admin";
@@ -143,7 +154,6 @@ export default function Admin() {
       setSavingDefaultApk(false);
     }
   }
-
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -294,7 +304,6 @@ export default function Admin() {
     }
   }
 
-
   async function removeTenant(t: Tenant) {
     if (!confirm(`Excluir "${t.name}"? Esta ação não pode ser desfeita.`)) return;
     setErr(null);
@@ -325,8 +334,9 @@ export default function Admin() {
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-neutral-50">
-        <p className="text-sm text-neutral-500">Carregando…</p>
+      <div className="panel-dark flex items-center justify-center">
+        <Blobs />
+        <p className="panel-muted text-sm">Carregando…</p>
       </div>
     );
   }
@@ -334,59 +344,48 @@ export default function Admin() {
   // Not signed in
   if (!session) {
     return (
-      <div className="min-h-screen bg-neutral-50 py-16 px-4">
-        <div className="mx-auto max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+      <div className="panel-dark px-4 py-16">
+        <Blobs />
+        <div className="panel-card accent-red panel-in mx-auto max-w-md">
           <div className="flex items-center justify-between">
-            <h1 className="text-xl font-black text-neutral-900">Painel Admin</h1>
-            <button
-              type="button"
-              onClick={() => navigate({ to: "/" })}
-              className="text-xs font-semibold text-neutral-500 hover:text-neutral-900"
-            >
-              ← Voltar ao site
+            <h1 className="panel-title text-2xl">Painel Admin</h1>
+            <button type="button" onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
+              ← Site
             </button>
           </div>
-          <div className="mt-4 flex gap-2 text-xs font-black uppercase tracking-wider">
+          <p className="panel-muted mt-2 text-sm">Acesso restrito à administração.</p>
+          <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-black/30 p-1">
             <button
               onClick={() => setMode("signin")}
-              className={`flex-1 rounded-lg py-2 ${mode === "signin" ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-600"}`}
+              className={`rounded-lg py-2 text-xs font-black uppercase tracking-wider transition ${mode === "signin" ? "bg-gradient-to-br from-rose-500 to-red-700 text-white shadow-lg shadow-red-900/40" : "panel-muted"}`}
             >
               Entrar
             </button>
             <button
               onClick={() => setMode("signup")}
-              className={`flex-1 rounded-lg py-2 ${mode === "signup" ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-600"}`}
+              className={`rounded-lg py-2 text-xs font-black uppercase tracking-wider transition ${mode === "signup" ? "bg-gradient-to-br from-rose-500 to-red-700 text-white shadow-lg shadow-red-900/40" : "panel-muted"}`}
             >
               Cadastrar
             </button>
           </div>
-          <form onSubmit={handleAuth} className="mt-4 space-y-3">
+          <form onSubmit={handleAuth} className="mt-5 space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">Email</label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
-              />
+              <label className="panel-label">Email</label>
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="panel-input" />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">Senha</label>
+              <label className="panel-label">Senha</label>
               <input
                 type="password"
                 required
                 minLength={6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+                className="panel-input"
               />
             </div>
-            {loginErr && <p className="text-sm text-red-600">{loginErr}</p>}
-            <button
-              disabled={loginLoading}
-              className="w-full rounded-lg bg-neutral-900 py-2.5 text-sm font-black uppercase tracking-wider text-white disabled:opacity-60"
-            >
+            {loginErr && <div className="panel-alert bad">{loginErr}</div>}
+            <button disabled={loginLoading} className="panel-btn w-full">
               {loginLoading ? "Aguarde..." : mode === "signup" ? "Criar conta admin" : "Entrar"}
             </button>
           </form>
@@ -398,16 +397,14 @@ export default function Admin() {
   // Signed in but not admin
   if (!isAdmin) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-neutral-50 px-4">
-        <div className="max-w-md rounded-2xl border border-neutral-200 bg-white p-6 text-center shadow-sm">
-          <h1 className="text-xl font-black text-neutral-900">Sem permissão</h1>
-          <p className="mt-2 text-sm text-neutral-600">
-            A conta <b>{session.email}</b> não tem acesso administrativo.
+      <div className="panel-dark flex items-center justify-center px-4">
+        <Blobs />
+        <div className="panel-card accent-amber panel-in max-w-md text-center">
+          <h1 className="panel-title text-2xl">Sem permissão</h1>
+          <p className="panel-muted mt-2 text-sm">
+            A conta <b className="text-zinc-100">{session.email}</b> não tem acesso administrativo.
           </p>
-          <button
-            onClick={handleLogout}
-            className="mt-4 rounded-lg bg-neutral-900 px-4 py-2 text-sm font-semibold text-white"
-          >
+          <button onClick={handleLogout} className="panel-btn mt-5">
             Sair
           </button>
         </div>
@@ -417,93 +414,120 @@ export default function Admin() {
 
   // Admin dashboard
   return (
-    <div className="min-h-screen bg-neutral-50">
-      <header className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <div>
-            <h1 className="text-lg font-black text-neutral-900">Painel Admin</h1>
-            <p className="text-xs text-neutral-500">{session.email}</p>
+    <div className="panel-dark">
+      <Blobs />
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-black/50 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
+          <div className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-rose-500 to-red-700 text-lg font-black text-white shadow-lg shadow-red-900/50">
+              A
+            </span>
+            <div>
+              <h1 className="panel-title text-lg leading-none">Painel Admin</h1>
+              <p className="panel-muted mt-1 text-[11px]">{session.email}</p>
+            </div>
           </div>
           <div className="flex gap-2">
-            <button
-              onClick={() => navigate({ to: "/" })}
-              className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-700"
-            >
+            <button onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
               Site
             </button>
-            <button
-              onClick={handleLogout}
-              className="rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-semibold text-white"
-            >
+            <button onClick={handleLogout} className="panel-btn-ghost danger">
               Sair
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-8">
-        {msg && (
-          <div className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-800">
-            {msg}
-          </div>
-        )}
-        {err && (
-          <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">
-            {err}
-          </div>
-        )}
-        {createdInfo && (
-          <div className="mb-4 rounded-lg border-2 border-blue-300 bg-blue-50 p-4">
-            <p className="text-sm font-black uppercase tracking-wider text-blue-900">Credenciais do novo usuário</p>
-            <p className="mt-2 text-sm text-neutral-800">Envie estes dados para o cliente. Ele acessa em <b>{customerPanelUrl}</b>.</p>
-            <div className="mt-3 space-y-1 rounded-lg border border-blue-200 bg-white p-3 font-mono text-xs">
-              <p><b>Email:</b> {createdInfo.email}</p>
-              <p><b>Senha:</b> {createdInfo.password}</p>
-              <p><b>Link público:</b> {createdInfo.link}</p>
-              <p><b>Login do cliente:</b> {customerPanelUrl}</p>
+      <main className="mx-auto max-w-6xl space-y-6 px-5 py-8">
+        {/* Stats */}
+        <div className="grid gap-4 sm:grid-cols-3">
+          {[
+            { label: "Usuários", value: tenants.length, cls: "accent-red" },
+            { label: "Links ativos", value: tenants.filter((t) => t.active).length, cls: "accent-emerald" },
+            { label: "Com APK", value: tenants.filter((t) => t.apk_path).length, cls: "accent-violet" },
+          ].map((s, i) => (
+            <div key={s.label} className={`panel-card ${s.cls} panel-in`} style={{ animationDelay: `${i * 70}ms` }}>
+              <p className="panel-label mb-0">{s.label}</p>
+              <p className="panel-title mt-2 text-4xl">{s.value}</p>
             </div>
-            <button onClick={() => setCreatedInfo(null)} className="mt-3 text-xs font-semibold text-blue-700 underline">Fechar</button>
+          ))}
+        </div>
+
+        {msg && <div className="panel-alert ok">{msg}</div>}
+        {err && <div className="panel-alert bad">{err}</div>}
+
+        {createdInfo && (
+          <div className="panel-card accent-sky panel-in">
+            <p className="panel-label mb-0">Credenciais do novo usuário</p>
+            <p className="panel-muted mt-2 text-sm">
+              Envie estes dados para o cliente. Ele acessa em <b className="text-zinc-100">{customerPanelUrl}</b>.
+            </p>
+            <div className="mt-3 space-y-1 rounded-xl border border-white/10 bg-black/40 p-3 font-mono text-xs">
+              <p>
+                <b className="panel-muted">Email:</b> {createdInfo.email}
+              </p>
+              <p>
+                <b className="panel-muted">Senha:</b> {createdInfo.password}
+              </p>
+              <p className="break-all">
+                <b className="panel-muted">Link público:</b> {createdInfo.link}
+              </p>
+              <p className="break-all">
+                <b className="panel-muted">Login do cliente:</b> {customerPanelUrl}
+              </p>
+            </div>
+            <div className="mt-3 flex gap-2">
+              <button
+                onClick={() => {
+                  navigator.clipboard?.writeText(
+                    `Link: ${createdInfo.link}\nPainel: ${customerPanelUrl}\nEmail: ${createdInfo.email}\nSenha: ${createdInfo.password}`,
+                  );
+                  setMsg("Credenciais copiadas!");
+                }}
+                className="panel-btn-ghost"
+              >
+                Copiar tudo
+              </button>
+              <button onClick={() => setCreatedInfo(null)} className="panel-btn-ghost">
+                Fechar
+              </button>
+            </div>
           </div>
         )}
 
         {/* Global APK for home */}
-        <section className="mb-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-black text-neutral-900">APK padrão da home</h2>
-          <p className="mt-1 text-xs text-neutral-500">Usado no botão "Baixar App" da página inicial (/). Cada usuário /u/código continua com o APK próprio.</p>
+        <section className="panel-card accent-amber panel-in">
+          <h2 className="panel-title text-lg">APK padrão da home</h2>
+          <p className="panel-muted mt-1 text-xs">
+            Usado no botão "Baixar App" da página inicial (/). Cada usuário /u/código continua com o APK próprio.
+          </p>
           {defaultApkPath ? (
-            <p className="mt-2 text-xs text-neutral-700">Atual: <span className="font-mono">{defaultApkPath.split("/").pop()}</span></p>
+            <p className="mt-2 text-xs text-emerald-300">
+              Atual: <span className="font-mono">{defaultApkPath.split("/").pop()}</span>
+            </p>
           ) : (
-            <p className="mt-2 text-xs text-neutral-400">Nenhum APK configurado ainda.</p>
+            <p className="panel-muted mt-2 text-xs">Nenhum APK configurado ainda.</p>
           )}
-          <form onSubmit={saveDefaultApk} className="mt-3 flex flex-wrap items-center gap-3">
+          <form onSubmit={saveDefaultApk} className="mt-4 flex flex-wrap items-center gap-3">
             <input
               ref={defaultApkRef}
               type="file"
               accept=".apk,application/vnd.android.package-archive"
               onChange={(e) => setDefaultApkFile(e.target.files?.[0] ?? null)}
-              className="rounded-lg border border-neutral-300 px-3 py-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
+              className="panel-input max-w-sm"
             />
-            <button
-              disabled={!defaultApkFile || savingDefaultApk}
-              className="rounded-lg bg-neutral-900 px-4 py-2 text-xs font-black uppercase tracking-wider text-white disabled:opacity-50"
-            >
+            <button disabled={!defaultApkFile || savingDefaultApk} className="panel-btn">
               {savingDefaultApk ? "Enviando..." : "Salvar APK padrão"}
             </button>
           </form>
         </section>
 
         {/* Create/Edit form */}
-        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-black text-neutral-900">
-              {editing ? `Editando: ${editing.name}` : "Criar novo usuário"}
-            </h2>
+        <section className="panel-card accent-red panel-in">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h2 className="panel-title text-lg">{editing ? `Editando: ${editing.name}` : "Criar novo usuário"}</h2>
             {editing && (
-              <button
-                type="button"
-                onClick={resetForm}
-                className="text-xs font-semibold text-neutral-500 hover:text-neutral-900"
-              >
+              <button type="button" onClick={resetForm} className="panel-btn-ghost">
                 Cancelar edição
               </button>
             )}
@@ -511,98 +535,92 @@ export default function Admin() {
 
           <form onSubmit={saveTenant} className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">Nome</label>
+              <label className="panel-label">Nome</label>
               <input
                 required
                 value={fName}
                 onChange={(e) => setFName(e.target.value)}
-                className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+                className="panel-input"
                 placeholder="Ex: Distribuidora Zona Sul"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">
-                Telefone WhatsApp (com DDI, só dígitos)
-              </label>
+              <label className="panel-label">Telefone WhatsApp (com DDI, só dígitos)</label>
               <input
                 required
                 inputMode="numeric"
                 value={fPhone}
                 onChange={(e) => setFPhone(e.target.value)}
-                className="w-full rounded-lg border border-neutral-300 px-3 py-2 font-mono outline-none focus:border-neutral-900"
+                className="panel-input font-mono"
                 placeholder="5583991296874"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">
-                Código do link (opcional — gera automático)
-              </label>
-              <div className="flex items-stretch">
-                <span className="inline-flex items-center rounded-l-lg border border-r-0 border-neutral-300 bg-neutral-50 px-3 text-xs text-neutral-500">
+              <label className="panel-label">Código do link (opcional — gera automático)</label>
+              <div className="flex items-stretch overflow-hidden rounded-xl border border-white/10 bg-black/35">
+                <span className="panel-muted inline-flex items-center whitespace-nowrap px-3 text-[11px]">
                   {baseOrigin}/u/
                 </span>
                 <input
                   value={fCode}
                   onChange={(e) => setFCode(e.target.value)}
-                  className="w-full rounded-r-lg border border-neutral-300 px-3 py-2 font-mono outline-none focus:border-neutral-900"
+                  className="panel-input rounded-none border-0 border-l border-white/10 font-mono"
                   placeholder="auto"
                 />
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">
-                APK (arquivo .apk)
-              </label>
+              <label className="panel-label">APK (arquivo .apk)</label>
               <input
                 ref={fileRef}
                 type="file"
                 accept=".apk,application/vnd.android.package-archive"
                 onChange={(e) => setFApkFile(e.target.files?.[0] ?? null)}
-                className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
+                className="panel-input"
               />
               {editing?.apk_path && !fApkFile && (
-                <p className="mt-1 text-xs text-neutral-500">
+                <p className="panel-muted mt-1 text-xs">
                   Atual: {editing.apk_path.split("/").pop()} (selecione outro para substituir)
                 </p>
               )}
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-neutral-700">
-                Versão do APK (opcional)
-              </label>
+              <label className="panel-label">Versão do APK (opcional)</label>
               <input
                 value={fVersion}
                 onChange={(e) => setFVersion(e.target.value)}
-                className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+                className="panel-input"
                 placeholder="1.0.0"
               />
             </div>
             {!editing && (
               <>
-                <div className="sm:col-span-2 mt-2 rounded-lg border border-blue-200 bg-blue-50 p-3">
-                  <p className="text-xs font-black uppercase tracking-wider text-blue-900">Conta de login do cliente</p>
-                  <p className="mt-1 text-xs text-blue-800">Cria uma conta para o cliente acessar o próprio painel em <b>/painel</b> e editar telefone e APK.</p>
+                <div className="rounded-xl border border-sky-400/25 bg-sky-400/10 p-3 sm:col-span-2">
+                  <p className="text-[11px] font-black uppercase tracking-wider text-sky-300">Conta de login do cliente</p>
+                  <p className="mt-1 text-xs text-sky-100/80">
+                    Cria uma conta para o cliente acessar o próprio painel em <b>/painel</b> e editar telefone e APK.
+                  </p>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-neutral-700">Email do cliente</label>
+                  <label className="panel-label">Email do cliente</label>
                   <input
                     required
                     type="email"
                     value={fEmail}
                     onChange={(e) => setFEmail(e.target.value)}
-                    className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+                    className="panel-input"
                     placeholder="cliente@email.com"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-neutral-700">Senha inicial (mín. 6)</label>
+                  <label className="panel-label">Senha inicial (mín. 6)</label>
                   <input
                     required
                     minLength={6}
                     type="text"
                     value={fPassword}
                     onChange={(e) => setFPassword(e.target.value)}
-                    className="w-full rounded-lg border border-neutral-300 px-3 py-2 font-mono outline-none focus:border-neutral-900"
+                    className="panel-input font-mono"
                     placeholder="ex: cliente123"
                   />
                 </div>
@@ -614,26 +632,19 @@ export default function Admin() {
                 type="checkbox"
                 checked={fActive}
                 onChange={(e) => setFActive(e.target.checked)}
-                className="h-4 w-4"
+                className="h-4 w-4 accent-red-600"
               />
-              <label htmlFor="active" className="text-sm text-neutral-700">
+              <label htmlFor="active" className="text-sm text-zinc-300">
                 Ativo (link acessível ao público)
               </label>
             </div>
 
-            <div className="sm:col-span-2 flex gap-2">
-              <button
-                disabled={saving}
-                className="rounded-lg bg-neutral-900 px-6 py-2.5 text-sm font-black uppercase tracking-wider text-white disabled:opacity-60"
-              >
+            <div className="flex gap-2 sm:col-span-2">
+              <button disabled={saving} className="panel-btn">
                 {saving ? "Salvando..." : editing ? "Salvar alterações" : "Criar usuário"}
               </button>
               {editing && (
-                <button
-                  type="button"
-                  onClick={resetForm}
-                  className="rounded-lg border border-neutral-300 px-4 text-sm font-semibold text-neutral-700"
-                >
+                <button type="button" onClick={resetForm} className="panel-btn-ghost">
                   Novo em vez disso
                 </button>
               )}
@@ -642,79 +653,72 @@ export default function Admin() {
         </section>
 
         {/* Users list */}
-        <section className="mt-8 rounded-2xl border border-neutral-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-4">
-            <h2 className="text-base font-black text-neutral-900">Usuários ({tenants.length})</h2>
-            <button
-              onClick={loadTenants}
-              className="text-xs font-semibold text-neutral-500 hover:text-neutral-900"
-            >
+        <section>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="panel-title text-lg">Usuários ({tenants.length})</h2>
+            <button onClick={loadTenants} className="panel-btn-ghost">
               Atualizar
             </button>
           </div>
+
           {loadingList ? (
-            <p className="p-6 text-sm text-neutral-500">Carregando…</p>
+            <p className="panel-muted text-sm">Carregando…</p>
           ) : tenants.length === 0 ? (
-            <p className="p-6 text-sm text-neutral-500">Nenhum usuário criado ainda.</p>
+            <div className="panel-card accent-violet">
+              <p className="panel-muted text-sm">Nenhum usuário criado ainda.</p>
+            </div>
           ) : (
-            <ul className="divide-y divide-neutral-200">
-              {tenants.map((t) => {
+            <ul className="grid gap-4 lg:grid-cols-2">
+              {tenants.map((t, i) => {
                 const link = getTenantPublicUrl(t.code);
                 return (
-                  <li key={t.id} className="grid gap-3 px-6 py-4 sm:grid-cols-[1fr_auto] sm:items-center">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <p className="font-semibold text-neutral-900">{t.name}</p>
-                        {!t.active && (
-                          <span className="rounded-full bg-neutral-200 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-neutral-600">
-                            Inativo
-                          </span>
-                        )}
+                  <li
+                    key={t.id}
+                    className={`panel-card panel-in ${ACCENTS[i % ACCENTS.length]}`}
+                    style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="panel-title truncate text-base">{t.name}</p>
+                        <p className="mt-1 break-all font-mono text-xs text-zinc-400">{link}</p>
                       </div>
-                      <p className="mt-0.5 font-mono text-xs text-neutral-500">{link}</p>
-                      <p className="mt-0.5 text-xs text-neutral-500">
-                        WhatsApp: {t.phone} · APK:{" "}
-                        {t.apk_path ? (
-                          <span className="text-neutral-700">
-                            {t.apk_path.split("/").pop()}
-                            {t.apk_version ? ` (v${t.apk_version})` : ""}
-                          </span>
-                        ) : (
-                          <span className="text-neutral-400">nenhum</span>
-                        )}
-                      </p>
+                      <span className={`panel-badge ${t.active ? "on" : "off"}`}>{t.active ? "Ativo" : "Inativo"}</span>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        onClick={() => copyLink(t.code)}
-                        className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-50"
-                      >
+
+                    <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                      <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
+                        <p className="panel-label mb-0">WhatsApp</p>
+                        <p className="mt-1 font-mono text-zinc-200">{t.phone}</p>
+                      </div>
+                      <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
+                        <p className="panel-label mb-0">APK</p>
+                        <p className="mt-1 truncate text-zinc-200">
+                          {t.apk_path ? (
+                            <>
+                              {t.apk_path.split("/").pop()}
+                              {t.apk_version ? ` (v${t.apk_version})` : ""}
+                            </>
+                          ) : (
+                            <span className="panel-muted">nenhum</span>
+                          )}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <button onClick={() => copyLink(t.code)} className="panel-btn-ghost">
                         Copiar link
                       </button>
-                      <a
-                        href={link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-50"
-                      >
+                      <a href={link} target="_blank" rel="noreferrer" className="panel-btn-ghost">
                         Abrir
                       </a>
-                      <button
-                        onClick={() => toggleActive(t)}
-                        className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-50"
-                      >
+                      <button onClick={() => toggleActive(t)} className="panel-btn-ghost">
                         {t.active ? "Desativar" : "Ativar"}
                       </button>
-                      <button
-                        onClick={() => startEdit(t)}
-                        className="rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-semibold text-white"
-                      >
+                      <button onClick={() => startEdit(t)} className="panel-btn-ghost">
                         Editar
                       </button>
-                      <button
-                        onClick={() => removeTenant(t)}
-                        className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white"
-                      >
+                      <button onClick={() => removeTenant(t)} className="panel-btn-ghost danger">
                         Excluir
                       </button>
                     </div>
