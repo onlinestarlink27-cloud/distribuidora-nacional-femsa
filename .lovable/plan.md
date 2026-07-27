@@ -1,44 +1,43 @@
+
 ## O que vou fazer
 
-### 1. Botão flutuante fixo de "Baixar App"
-- Adicionar um botão flutuante fixo no canto da tela (junto do WhatsApp mobile que já existe), presente em toda a landing page.
-- Na home principal `/`: usa um APK global (novo campo em `site_settings`, chave `default_apk_path`) que o admin sobe uma vez.
-- Nas páginas `/u/código`: usa o APK do próprio tenant.
-- Se não houver APK configurado, o botão simplesmente não aparece (sem erro).
+### 1. Redesign dos painéis `/admin` e `/painel` (tema dark premium)
+Refazer o visual mantendo 100% da lógica atual (login, criação de tenants, upload de APK, edição, realtime, edge function). Só muda a camada de apresentação.
 
-### 2. Cada usuário com sua conta e painel próprio (`/painel`)
-- Adicionar coluna `owner_user_id` na tabela `tenants` (referência ao usuário logado dono do link).
-- Criar edge function `admin-create-tenant-user` (chamada só pelo admin) que:
-  - Cria a conta de login (email + senha) para o cliente usando a service role.
-  - Cria o tenant já vinculado a esse novo `owner_user_id`.
-- No `/admin`: o formulário passa a pedir também **email e senha** do novo usuário. Ao criar, o admin recebe as credenciais na tela para repassar ao cliente.
-- Nova rota `/painel`:
-  - O cliente entra com email/senha (mesmo formulário de login do admin, mas simplificado).
-  - Vê os dados do tenant dele: link, WhatsApp, APK atual, versão.
-  - Pode editar telefone, subir novo APK, mudar versão. **Não** pode mudar o código do link nem mexer em outros tenants.
-- RLS: cliente só lê/edita o tenant onde `owner_user_id = auth.uid()`. Admin continua com acesso total.
+- **Fundo dark**: gradiente escuro (`#0a0a0f` → `#12121a`) com blobs coloridos desfocados animados (blur + pulse) ao fundo.
+- **Cards coloridos animados**: cada card de tenant/seção com borda gradiente (vermelho Coca → âmbar → magenta), glow no hover, leve `translateY` e transição suave. Animação de entrada `fade+slide` escalonada.
+- **Header sticky** com logo, email do usuário e botão sair em pill.
+- **Formulários** em cards glassmorphism (`backdrop-blur`, borda sutil branca/10, inputs escuros com foco vermelho).
+- **Badges de status** (Ativo/Inativo) coloridos, botões primários com gradiente vermelho e sombra glow.
+- **Mensagens de sucesso/erro** em toast-card animado com ícone.
+- Tipografia display para títulos, mono para códigos/links.
+- Mantém 100% responsivo.
 
-### 3. Corrigir "não está criando usuários" no admin
-- Verificar via query se realmente há falha ou é só cache da versão publicada.
-- Confirmar que o role admin da conta `empresaonline43@gmail.com` está ativo (já foi feito em migration anterior, mas revalido).
-- Melhorar mensagens de erro para deixar claro qualquer motivo de falha.
+Arquivos: `src/routes/admin.tsx`, `src/routes/painel.tsx`, e algumas keyframes/utilities em `src/styles.css` (blob, glow, gradient-border).
 
-### 4. Verificação final antes de entregar
-- Rodar Playwright contra o preview: logar como admin, criar um tenant de teste com email/senha, abrir `/painel` naquela conta, editar telefone, abrir o link `/u/código` e confirmar que atualiza em tempo real.
-- Verificar que botão flutuante aparece.
-- Reportar screenshots e status.
+### 2. Fullscreen automático no mobile (site público)
+No `src/routes/index.tsx` e `src/routes/tenant.tsx`, adicionar:
+- Meta tags PWA-like no `index.html`: `apple-mobile-web-app-capable`, `mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style=black-translucent`, `theme-color`.
+- Hook que, ao detectar mobile + primeira interação do usuário (toque na tela), chama `document.documentElement.requestFullscreen()` automaticamente. Navegadores móveis exigem gesto do usuário — não dá pra abrir fullscreen "no load puro", então disparo no primeiro `touchstart`/`click` (transparente pro usuário).
+- Fallback silencioso se o browser recusar (ex.: iOS Safari não suporta Fullscreen API — nesse caso as meta tags PWA já dão efeito de tela cheia quando o site é adicionado à home).
+
+### 3. Verificação completa do sistema
+Rodar, antes de entregar:
+- `tsgo` (typecheck) + build para garantir 0 erros.
+- Checar via `supabase--read_query` que RLS de `tenants`, storage `apks` e `has_role` estão ok.
+- Testar via Playwright headless: abrir `/`, `/admin` (login com `empresaonline43@gmail.com`), criar tenant fake, abrir `/u/<code>`, clicar no botão BaixarApp e conferir que baixa (status 200). Screenshots em cada passo.
+- Confirmar meta tags e comportamento fullscreen no viewport mobile.
+
+### O que NÃO vou mexer
+- Lógica de auth, edge function, migrations de dados, schema do banco.
+- Landing page pública (só adiciono o hook de fullscreen + meta tags).
+- Cores/branding do site público — o redesign dark é só nos painéis admin/painel.
 
 ## Detalhes técnicos
 
-- Migration:
-  - `ALTER TABLE tenants ADD COLUMN owner_user_id uuid REFERENCES auth.users(id) ON DELETE SET NULL`
-  - Novas policies: tenant owner faz `SELECT`/`UPDATE` de linhas onde `owner_user_id = auth.uid()`.
-  - Inserção continua só pelo admin (via edge function com service role, para também criar o auth user).
-- Edge function `admin-create-tenant-user`:
-  - Valida chamador é admin (JWT + `has_role`).
-  - `auth.admin.createUser({ email, password, email_confirm: true })`.
-  - Insere tenant vinculado.
-- Nova rota `/painel` (arquivo `src/routes/painel.tsx`) + registro no `src/router.tsx`.
-- Botão flutuante: componente inline em `index.tsx`, `position: fixed`, canto inferior direito, escondido no scroll pra não sobrepor o botão WhatsApp mobile já existente (ou empilhado acima dele).
+- Animações via CSS puro (keyframes já existem no `styles.css`, adiciono `blob-float`, `glow-pulse`, `card-in`).
+- Tokens semânticos: adiciono `--panel-bg`, `--panel-card`, `--panel-border`, `--panel-glow` no `:root` (ou escopados em `.panel-dark`) pra não vazar dark no site público.
+- Fullscreen API: `element.requestFullscreen({ navigationUI: 'hide' })` com try/catch.
+- Meta tags novas ficam no `index.html` — seguras, não afetam SEO.
 
-Depois da sua aprovação, executo tudo e devolvo com os testes rodados.
+Confirma que posso seguir?
