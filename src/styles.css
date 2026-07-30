@@ -431,4 +431,7 @@
   -webkit-background-clip: text;
           background-clip: text;
   color: transparent;
-  animation: panel-title-shine 6s ease
+  animation: panel-title-shine 6s ease-in-out infinite;
+  text-shadow: 0 0 40px hsl(var(--p-accent, 0 90% 60%) / 0.3);
+}
+
