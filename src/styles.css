@@ -298,7 +298,7 @@
   margin-right: 0.75rem;
   border: 0;
   border-radius: 0.55rem;
-  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  background: linear-gradient(135deg, hsl(var(--p-accent)), hsl(var(--p-accent) / 0.55));
   padding: 0.4rem 0.85rem;
   font-size: 0.72rem;
   font-weight: 900;
@@ -306,12 +306,12 @@
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  box-shadow: 0 6px 18px -6px rgba(239, 68, 68, 0.9);
+  box-shadow: 0 6px 18px -6px hsl(var(--p-accent) / 0.9);
 }
 
 @keyframes panel-btn-glow {
-  0%, 100% { box-shadow: 0 10px 26px -10px rgba(239, 68, 68, 0.9), 0 0 0 0 rgba(239, 68, 68, 0.55); }
-  50% { box-shadow: 0 16px 40px -8px rgba(239, 68, 68, 1), 0 0 30px 4px rgba(239, 68, 68, 0.45); }
+  0%, 100% { box-shadow: 0 10px 26px -10px hsl(var(--p-accent) / 0.9), 0 0 0 0 hsl(var(--p-accent) / 0.55); }
+  50% { box-shadow: 0 16px 40px -8px hsl(var(--p-accent)), 0 0 30px 4px hsl(var(--p-accent) / 0.45); }
 }
 .panel-btn {
   position: relative;
@@ -328,7 +328,7 @@
   text-transform: uppercase;
   color: #fff;
   cursor: pointer;
-  background: linear-gradient(135deg, #fb7185, #ef4444 45%, #b91c1c 100%);
+  background: linear-gradient(135deg, hsl(var(--p-accent) / 0.85), hsl(var(--p-accent)) 45%, hsl(var(--p-accent) / 0.6) 100%);
   animation: panel-btn-glow 2.6s ease-in-out infinite;
   transition: transform 0.2s, filter 0.2s;
   overflow: hidden;
