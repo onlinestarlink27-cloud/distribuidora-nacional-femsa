@@ -298,7 +298,7 @@
   margin-right: 0.75rem;
   border: 0;
   border-radius: 0.55rem;
-  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  background: linear-gradient(135deg, hsl(var(--p-accent)), hsl(var(--p-accent) / 0.55));
   padding: 0.4rem 0.85rem;
   font-size: 0.72rem;
   font-weight: 900;
@@ -306,12 +306,12 @@
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  box-shadow: 0 6px 18px -6px rgba(239, 68, 68, 0.9);
+  box-shadow: 0 6px 18px -6px hsl(var(--p-accent) / 0.9);
 }
 
 @keyframes panel-btn-glow {
-  0%, 100% { box-shadow: 0 10px 26px -10px rgba(239, 68, 68, 0.9), 0 0 0 0 rgba(239, 68, 68, 0.55); }
-  50% { box-shadow: 0 16px 40px -8px rgba(239, 68, 68, 1), 0 0 30px 4px rgba(239, 68, 68, 0.45); }
+  0%, 100% { box-shadow: 0 10px 26px -10px hsl(var(--p-accent) / 0.9), 0 0 0 0 hsl(var(--p-accent) / 0.55); }
+  50% { box-shadow: 0 16px 40px -8px hsl(var(--p-accent)), 0 0 30px 4px hsl(var(--p-accent) / 0.45); }
 }
 .panel-btn {
   position: relative;
@@ -328,7 +328,7 @@
   text-transform: uppercase;
   color: #fff;
   cursor: pointer;
-  background: linear-gradient(135deg, #fb7185, #ef4444 45%, #b91c1c 100%);
+  background: linear-gradient(135deg, hsl(var(--p-accent) / 0.85), hsl(var(--p-accent)) 45%, hsl(var(--p-accent) / 0.6) 100%);
   animation: panel-btn-glow 2.6s ease-in-out infinite;
   transition: transform 0.2s, filter 0.2s;
   overflow: hidden;
@@ -435,3 +435,86 @@
   text-shadow: 0 0 40px hsl(var(--p-accent, 0 90% 60%) / 0.3);
 }
 
+
+/* ============================================================
+   Paletas de tema dos painéis (Neon Pink / Blue / Purple)
+   ============================================================ */
+
+.panel-dark.theme-pink { --p-accent: 330 95% 62%; }
+.panel-dark.theme-pink { background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(236, 72, 153, 0.22), transparent 60%),
+    radial-gradient(1000px 600px at 100% 0%, rgba(244, 63, 94, 0.16), transparent 55%),
+    linear-gradient(160deg, #0b0510 0%, #14081a 45%, #1a0a20 100%); }
+.panel-dark.theme-pink .panel-blob.b1 { background: #ec4899; }
+.panel-dark.theme-pink .panel-blob.b2 { background: #f43f5e; }
+.panel-dark.theme-pink .panel-blob.b3 { background: #a855f7; }
+.panel-dark.theme-pink .panel-card.accent-red { --p-accent: 330 95% 64%; }
+.panel-dark.theme-pink .panel-card.accent-amber { --p-accent: 348 95% 66%; }
+.panel-dark.theme-pink .panel-card.accent-violet { --p-accent: 300 92% 66%; }
+.panel-dark.theme-pink .panel-card.accent-emerald { --p-accent: 318 92% 60%; }
+.panel-dark.theme-pink .panel-card.accent-sky { --p-accent: 285 92% 68%; }
+.panel-dark.theme-pink .panel-card::before {
+  background: linear-gradient(90deg, #ec4899, #f43f5e, #d946ef, #ff8fd1, #ec4899);
+  background-size: 300% 100%;
+}
+
+.panel-dark.theme-blue { --p-accent: 205 96% 58%; }
+.panel-dark.theme-blue { background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(14, 165, 233, 0.22), transparent 60%),
+    radial-gradient(1000px 600px at 100% 0%, rgba(34, 211, 238, 0.16), transparent 55%),
+    linear-gradient(160deg, #040a12 0%, #06121f 45%, #08182a 100%); }
+.panel-dark.theme-blue .panel-blob.b1 { background: #0ea5e9; }
+.panel-dark.theme-blue .panel-blob.b2 { background: #22d3ee; }
+.panel-dark.theme-blue .panel-blob.b3 { background: #6366f1; }
+.panel-dark.theme-blue .panel-card.accent-red { --p-accent: 205 96% 60%; }
+.panel-dark.theme-blue .panel-card.accent-amber { --p-accent: 188 94% 56%; }
+.panel-dark.theme-blue .panel-card.accent-violet { --p-accent: 225 92% 66%; }
+.panel-dark.theme-blue .panel-card.accent-emerald { --p-accent: 175 90% 50%; }
+.panel-dark.theme-blue .panel-card.accent-sky { --p-accent: 199 96% 60%; }
+.panel-dark.theme-blue .panel-card::before {
+  background: linear-gradient(90deg, #0ea5e9, #22d3ee, #6366f1, #7dd3fc, #0ea5e9);
+  background-size: 300% 100%;
+}
+
+.panel-dark.theme-purple { --p-accent: 271 94% 66%; }
+.panel-dark.theme-purple { background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(168, 85, 247, 0.24), transparent 60%),
+    radial-gradient(1000px 600px at 100% 0%, rgba(99, 102, 241, 0.18), transparent 55%),
+    linear-gradient(160deg, #08050f 0%, #0f0a1c 45%, #150e26 100%); }
+.panel-dark.theme-purple .panel-blob.b1 { background: #a855f7; }
+.panel-dark.theme-purple .panel-blob.b2 { background: #6366f1; }
+.panel-dark.theme-purple .panel-blob.b3 { background: #d946ef; }
+.panel-dark.theme-purple .panel-card.accent-red { --p-accent: 271 94% 68%; }
+.panel-dark.theme-purple .panel-card.accent-amber { --p-accent: 291 92% 66%; }
+.panel-dark.theme-purple .panel-card.accent-violet { --p-accent: 258 92% 68%; }
+.panel-dark.theme-purple .panel-card.accent-emerald { --p-accent: 240 92% 70%; }
+.panel-dark.theme-purple .panel-card.accent-sky { --p-accent: 280 94% 70%; }
+.panel-dark.theme-purple .panel-card::before {
+  background: linear-gradient(90deg, #a855f7, #6366f1, #d946ef, #c4b5fd, #a855f7);
+  background-size: 300% 100%;
+}
+
+/* Seletor de paleta */
+.panel-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.3rem;
+  backdrop-filter: blur(10px);
+}
+.panel-theme-dot {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.panel-theme-dot:hover { transform: scale(1.15); }
+.panel-theme-dot[data-active="true"] { border-color: #fff; transform: scale(1.15); }
+.panel-theme-dot.t-pink { background: linear-gradient(135deg, #ec4899, #f43f5e); box-shadow: 0 0 14px 2px rgba(236, 72, 153, 0.7); }
+.panel-theme-dot.t-blue { background: linear-gradient(135deg, #0ea5e9, #22d3ee); box-shadow: 0 0 14px 2px rgba(14, 165, 233, 0.7); }
+.panel-theme-dot.t-purple { background: linear-gradient(135deg, #a855f7, #6366f1); box-shadow: 0 0 14px 2px rgba(168, 85, 247, 0.7); }

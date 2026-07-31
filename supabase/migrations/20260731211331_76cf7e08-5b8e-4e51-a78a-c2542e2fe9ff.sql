@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "public read all apks" ON storage.objects;
