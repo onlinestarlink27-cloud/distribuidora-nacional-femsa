@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { PanelThemeSwitch, usePanelTheme } from "@/components/panel-theme";
 import { getTenantPublicUrl } from "@/lib/public-url";
 
 type Tenant = {
@@ -146,7 +147,7 @@ export default function Painel() {
 
   if (!ready) {
     return (
-      <div className="panel-dark flex items-center justify-center">
+      <div className={`panel-dark ${themeClass} flex items-center justify-center`}>
         <Blobs />
         <p className="panel-muted text-sm">Carregando…</p>
       </div>
@@ -155,7 +156,7 @@ export default function Painel() {
 
   if (!session) {
     return (
-      <div className="panel-dark px-4 py-16">
+      <div className={`panel-dark ${themeClass} px-4 py-16`}>
         <Blobs />
         <div className="panel-card accent-violet panel-in mx-auto max-w-md">
           <div className="flex items-center justify-between">
@@ -193,7 +194,7 @@ export default function Painel() {
 
   if (notFound || !tenant) {
     return (
-      <div className="panel-dark flex items-center justify-center px-4">
+      <div className={`panel-dark ${themeClass} flex items-center justify-center px-4`}>
         <Blobs />
         <div className="panel-card accent-amber panel-in max-w-md text-center">
           <h1 className="panel-title text-2xl">Sem painel vinculado</h1>
@@ -211,7 +212,7 @@ export default function Painel() {
 
   const link = getTenantPublicUrl(tenant.code);
   return (
-    <div className="panel-dark">
+    <div className={`panel-dark ${themeClass}`}>
       <Blobs />
       <header className="sticky top-0 z-30 border-b border-white/10 bg-black/50 backdrop-blur-xl">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-5 py-4">
