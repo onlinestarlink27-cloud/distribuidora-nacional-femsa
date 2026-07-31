@@ -26,6 +26,7 @@ function Blobs() {
 
 export default function Painel() {
   const navigate = useNavigate();
+  const { theme, setTheme, themeClass } = usePanelTheme();
   const [ready, setReady] = useState(false);
   const [session, setSession] = useState<null | { userId: string; email: string }>(null);
   const [tenant, setTenant] = useState<Tenant | null>(null);
@@ -161,9 +162,12 @@ export default function Painel() {
         <div className="panel-card accent-violet panel-in mx-auto max-w-md">
           <div className="flex items-center justify-between">
             <h1 className="panel-title text-2xl">Meu Painel</h1>
-            <button type="button" onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
-              ← Site
-            </button>
+            <div className="flex items-center gap-2">
+              <PanelThemeSwitch theme={theme} onChange={setTheme} />
+              <button type="button" onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
+                ← Site
+              </button>
+            </div>
           </div>
           <p className="panel-muted mt-2 text-sm">Entre com o email e senha que o administrador criou para você.</p>
           <form onSubmit={handleLogin} className="mt-5 space-y-4">
@@ -225,9 +229,12 @@ export default function Painel() {
               <p className="panel-muted mt-1 text-[11px]">{session.email}</p>
             </div>
           </div>
-          <button onClick={handleLogout} className="panel-btn-ghost danger">
-            Sair
-          </button>
+          <div className="flex items-center gap-2">
+            <PanelThemeSwitch theme={theme} onChange={setTheme} />
+            <button onClick={handleLogout} className="panel-btn-ghost danger">
+              Sair
+            </button>
+          </div>
         </div>
       </header>
 

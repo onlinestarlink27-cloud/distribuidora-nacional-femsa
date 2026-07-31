@@ -36,6 +36,7 @@ function Blobs() {
 
 export default function Admin() {
   const navigate = useNavigate();
+  const { theme, setTheme, themeClass } = usePanelTheme();
   const [ready, setReady] = useState(false);
   const [session, setSession] = useState<null | { userId: string; email: string }>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -350,9 +351,12 @@ export default function Admin() {
         <div className="panel-card accent-red panel-in mx-auto max-w-md">
           <div className="flex items-center justify-between">
             <h1 className="panel-title text-2xl">Painel Admin</h1>
-            <button type="button" onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
-              ← Site
-            </button>
+            <div className="flex items-center gap-2">
+              <PanelThemeSwitch theme={theme} onChange={setTheme} />
+              <button type="button" onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
+                ← Site
+              </button>
+            </div>
           </div>
           <p className="panel-muted mt-2 text-sm">Acesso restrito à administração.</p>
           <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-black/30 p-1">
@@ -428,7 +432,8 @@ export default function Admin() {
               <p className="panel-muted mt-1 text-[11px]">{session.email}</p>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
+            <PanelThemeSwitch theme={theme} onChange={setTheme} />
             <button onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
               Site
             </button>
