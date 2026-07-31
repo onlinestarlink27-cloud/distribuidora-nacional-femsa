@@ -181,16 +181,35 @@
    Escopado em .panel-dark para não afetar o site público.
    ============================================================ */
 
+@property --p-hue {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes panel-hue-cycle {
+  from { --p-hue: 0; }
+  to { --p-hue: 360; }
+}
+
+@keyframes panel-bg-shift {
+  0%, 100% { background-position: 0% 50%, 100% 0%, 0% 100%; }
+  50% { background-position: 100% 50%, 0% 100%, 100% 0%; }
+}
+
 .panel-dark {
-  --p-accent: 0 84% 60%;
+  --p-hue: 0;
+  --p-accent: var(--p-hue) 92% 62%;
   position: relative;
   min-height: 100vh;
   isolation: isolate;
   color: #f4f4f5;
   background:
-    radial-gradient(1200px 600px at 15% -10%, rgba(220, 38, 38, 0.18), transparent 60%),
-    radial-gradient(1000px 600px at 100% 0%, rgba(168, 85, 247, 0.14), transparent 55%),
-    linear-gradient(160deg, #08080c 0%, #0d0d14 45%, #101018 100%);
+    radial-gradient(1200px 600px at 15% -10%, hsl(var(--p-hue) 90% 55% / 0.24), transparent 60%),
+    radial-gradient(1000px 600px at 100% 0%, hsl(calc(var(--p-hue) + 60) 90% 55% / 0.18), transparent 55%),
+    linear-gradient(160deg, #06060b 0%, #0b0b14 45%, #10101a 100%);
+  background-size: 200% 200%, 200% 200%, 100% 100%;
+  animation: panel-hue-cycle 24s linear infinite, panel-bg-shift 30s ease-in-out infinite;
 }
 
 .panel-dark .panel-blob {
