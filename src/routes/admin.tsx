@@ -35,7 +35,6 @@ function Blobs() {
 
 export default function Admin() {
   const navigate = useNavigate();
-  const { theme, setTheme, themeClass } = usePanelTheme();
   const [ready, setReady] = useState(false);
   const [session, setSession] = useState<null | { userId: string; email: string }>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -335,7 +334,7 @@ export default function Admin() {
 
   if (!ready) {
     return (
-      <div className={`panel-dark ${themeClass} flex items-center justify-center`}>
+      <div className={`panel-dark flex items-center justify-center`}>
         <Blobs />
         <p className="panel-muted text-sm">Carregando…</p>
       </div>
@@ -345,13 +344,12 @@ export default function Admin() {
   // Not signed in
   if (!session) {
     return (
-      <div className={`panel-dark ${themeClass} px-4 py-16`}>
+      <div className={`panel-dark px-4 py-16`}>
         <Blobs />
         <div className="panel-card accent-red panel-in mx-auto max-w-md">
           <div className="flex items-center justify-between">
             <h1 className="panel-title text-2xl">Painel Admin</h1>
             <div className="flex items-center gap-2">
-              <PanelThemeSwitch theme={theme} onChange={setTheme} />
               <button type="button" onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
                 ← Site
               </button>
@@ -401,7 +399,7 @@ export default function Admin() {
   // Signed in but not admin
   if (!isAdmin) {
     return (
-      <div className={`panel-dark ${themeClass} flex items-center justify-center px-4`}>
+      <div className={`panel-dark flex items-center justify-center px-4`}>
         <Blobs />
         <div className="panel-card accent-amber panel-in max-w-md text-center">
           <h1 className="panel-title text-2xl">Sem permissão</h1>
@@ -418,7 +416,7 @@ export default function Admin() {
 
   // Admin dashboard
   return (
-    <div className={`panel-dark ${themeClass}`}>
+    <div className="panel-dark">
       <Blobs />
       <header className="sticky top-0 z-30 border-b border-white/10 bg-black/50 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
@@ -432,7 +430,6 @@ export default function Admin() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <PanelThemeSwitch theme={theme} onChange={setTheme} />
             <button onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
               Site
             </button>
