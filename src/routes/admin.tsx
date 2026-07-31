@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { PanelThemeSwitch, usePanelTheme } from "@/components/panel-theme";
 import { getCustomerPanelUrl, getPublicOrigin, getTenantPublicUrl } from "@/lib/public-url";
 
 type Tenant = {
