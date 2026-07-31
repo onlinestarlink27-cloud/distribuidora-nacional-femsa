@@ -244,19 +244,23 @@
 
 .panel-card {
   position: relative;
+  --p-hue: 0;
+  --p-accent: var(--p-hue) 92% 62%;
+  animation: panel-hue-cycle 14s linear infinite;
   border-radius: 1.5rem;
   padding: 1.75rem;
   background:
-    radial-gradient(120% 80% at 0% 0%, hsl(var(--p-accent) / 0.18), transparent 55%),
-    radial-gradient(120% 80% at 100% 100%, hsl(var(--p-accent) / 0.12), transparent 60%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    radial-gradient(130% 90% at 0% 0%, hsl(var(--p-accent) / 0.30), transparent 58%),
+    radial-gradient(130% 90% at 100% 100%, hsl(calc(var(--p-hue) + 90) 92% 62% / 0.22), transparent 62%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid hsl(var(--p-accent) / 0.35);
+  border: 2px solid hsl(var(--p-accent) / 0.55);
   box-shadow:
     0 20px 60px -24px rgba(0, 0, 0, 0.95),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s, border-color 0.35s;
+    0 0 34px -12px hsl(var(--p-accent) / 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s;
   overflow: hidden;
 }
 .panel-card::before {
@@ -264,25 +268,32 @@
   position: absolute;
   inset-inline: 0;
   top: 0;
-  height: 4px;
-  background: linear-gradient(90deg, hsl(var(--p-accent)), #f59e0b, #a855f7, #22d3ee, hsl(var(--p-accent)));
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    hsl(var(--p-accent)),
+    hsl(calc(var(--p-hue) + 60) 95% 62%),
+    hsl(calc(var(--p-hue) + 140) 95% 62%),
+    hsl(calc(var(--p-hue) + 230) 95% 66%),
+    hsl(var(--p-accent))
+  );
   background-size: 300% 100%;
   animation: panel-sheen 5s linear infinite;
-  filter: drop-shadow(0 0 12px hsl(var(--p-accent) / 0.9));
+  filter: drop-shadow(0 0 14px hsl(var(--p-accent) / 0.95));
 }
 .panel-card:hover {
-  transform: translateY(-4px) scale(1.005);
-  border-color: hsl(var(--p-accent) / 0.7);
+  transform: translateY(-5px) scale(1.008);
   box-shadow:
-    0 30px 70px -20px hsl(var(--p-accent) / 0.55),
-    0 0 40px -8px hsl(var(--p-accent) / 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 30px 70px -20px hsl(var(--p-accent) / 0.65),
+    0 0 55px -6px hsl(var(--p-accent) / 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
-.panel-card.accent-red { --p-accent: 0 90% 62%; }
-.panel-card.accent-amber { --p-accent: 38 96% 58%; }
-.panel-card.accent-violet { --p-accent: 271 90% 66%; }
-.panel-card.accent-emerald { --p-accent: 160 90% 48%; }
-.panel-card.accent-sky { --p-accent: 199 92% 58%; }
+/* offsets de cor por card: mantém tudo mudando, mas nunca igual ao vizinho */
+.panel-card.accent-red { animation-delay: 0s; }
+.panel-card.accent-amber { animation-delay: -2.4s; }
+.panel-card.accent-violet { animation-delay: -5.6s; }
+.panel-card.accent-emerald { animation-delay: -8.4s; }
+.panel-card.accent-sky { animation-delay: -11.2s; }
 
 .panel-label {
   display: block;
