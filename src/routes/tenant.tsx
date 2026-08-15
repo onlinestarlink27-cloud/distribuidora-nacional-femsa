@@ -20,44 +20,34 @@ export default function TenantPage() {
   useEffect(() => {
     let alive = true;
     async function load() {
-      const { data, error } = await supabase
-        .from("tenants")
-        .select("name,phone,apk_path,apk_version,active")
-        .eq("code", code)
-        .maybeSingle();
+      const { data, error } = await supabase.rpc("get_tenant_public", { _code: code });
+      const row = Array.isArray(data) ? data[0] : null;
       if (!alive) return;
-      if (error || !data || !data.active) {
+      if (error || !row) {
         setState({ status: "notfound" });
         return;
       }
       let apkUrl: string | null = null;
-      if (data.apk_path) {
+      if (row.apk_path) {
         const { data: signed } = await supabase.storage
           .from("apks")
-          .createSignedUrl(data.apk_path, 60 * 60);
+          .createSignedUrl(row.apk_path, 60 * 60);
         apkUrl = signed?.signedUrl ?? null;
       }
       setState({
         status: "ok",
-        name: data.name,
-        phone: data.phone,
+        name: row.name,
+        phone: row.phone,
         apkUrl,
-        apkVersion: data.apk_version,
+        apkVersion: row.apk_version,
       });
-      document.title = `${data.name} · Coca-Cola`;
+      document.title = `${row.name} · Coca-Cola`;
     }
     load();
-    const channel = supabase
-      .channel(`tenant-${code}`)
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "tenants", filter: `code=eq.${code}` },
-        () => load(),
-      )
-      .subscribe();
+    const timer = setInterval(load, 60000);
     return () => {
       alive = false;
-      supabase.removeChannel(channel);
+      clearInterval(timer);
     };
   }, [code]);
 
@@ -89,6 +79,7 @@ export default function TenantPage() {
       tenantApkUrl={state.apkUrl}
       tenantApkVersion={state.apkVersion}
       tenantName={state.name}
+      tenantCode={code}
     />
   );
 }

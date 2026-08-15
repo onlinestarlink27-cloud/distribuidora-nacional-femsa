@@ -1,0 +1,165 @@
+import { useCallback, useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+export type Lead = {
+  id: string;
+  tenant_id: string | null;
+  tenant_code: string;
+  full_name: string;
+  phone: string;
+  doc: string;
+  business_name: string;
+  city: string;
+  address: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+};
+
+function timeAgo(iso: string) {
+  const s = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if (s < 60) return `${s}s`;
+  if (s < 3600) return `${Math.floor(s / 60)}min`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h`;
+  return `${Math.floor(s / 86400)}d`;
+}
+
+export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?: string | null; showCode?: boolean }) {
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [tick, setTick] = useState(0);
+  const [canDelete, setCanDelete] = useState(!tenantId);
+
+  const load = useCallback(async () => {
+    let q = supabase.from("leads").select("*").order("updated_at", { ascending: false }).limit(200);
+    if (tenantId) q = q.eq("tenant_id", tenantId);
+    const { data } = await q;
+    setLeads((data ?? []) as Lead[]);
+    setLoading(false);
+  }, [tenantId]);
+
+  useEffect(() => {
+    setCanDelete(!tenantId);
+    load();
+    const channel = supabase
+      .channel(`leads-monitor-${tenantId ?? "all"}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "leads" }, () => load())
+      .subscribe();
+    const t = setInterval(() => setTick((v) => v + 1), 15000);
+    return () => {
+      supabase.removeChannel(channel);
+      clearInterval(t);
+    };
+  }, [load, tenantId]);
+
+  useEffect(() => {
+    if (tick > 0) load();
+  }, [tick, load]);
+
+  async function remove(id: string) {
+    if (!confirm("Excluir este cadastro?")) return;
+    await supabase.from("leads").delete().eq("id", id);
+    load();
+  }
+
+  const typing = leads.filter((l) => l.status === "digitando").length;
+  const done = leads.filter((l) => l.status === "concluido").length;
+
+  return (
+    <section className="panel-card accent-sky panel-in">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="panel-title text-lg">Monitoramento de cadastros</h2>
+          <p className="panel-muted mt-1 text-xs">
+            Atualiza em tempo real conforme o cliente digita cada informação.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="panel-badge live">
+            <span className="panel-dot" /> ao vivo
+          </span>
+          <button onClick={load} className="panel-btn-ghost">
+            Atualizar
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-3 gap-3">
+        {[
+          { l: "Total", v: leads.length },
+          { l: "Preenchendo agora", v: typing },
+          { l: "Concluídos", v: done },
+        ].map((s) => (
+          <div key={s.l} className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
+            <p className="panel-muted text-[10px] font-bold uppercase tracking-wider">{s.l}</p>
+            <p className="mt-0.5 text-xl font-black text-zinc-100">{s.v}</p>
+          </div>
+        ))}
+      </div>
+
+      {loading ? (
+        <p className="panel-muted mt-4 text-sm">Carregando…</p>
+      ) : leads.length === 0 ? (
+        <p className="panel-muted mt-4 text-sm">Nenhum cadastro ainda.</p>
+      ) : (
+        <div className="mt-4 overflow-x-auto">
+          <table className="panel-table">
+            <thead>
+              <tr>
+                <th>Situação</th>
+                <th>Nome</th>
+                <th>WhatsApp</th>
+                <th>Doc</th>
+                <th>Estabelecimento</th>
+                <th>Cidade</th>
+                <th>Endereço</th>
+                {showCode && <th>Link</th>}
+                <th>Quando</th>
+                {canDelete && <th></th>}
+              </tr>
+            </thead>
+            <tbody>
+              {leads.map((l) => (
+                <tr key={l.id}>
+                  <td>
+                    <span className={`panel-badge ${l.status === "concluido" ? "on" : "live"}`}>
+                      {l.status === "concluido" ? "concluído" : "digitando"}
+                    </span>
+                  </td>
+                  <td className="font-semibold text-zinc-100">{l.full_name || "—"}</td>
+                  <td className="font-mono text-xs">
+                    {l.phone ? (
+                      <a
+                        href={`https://wa.me/${l.phone.length > 11 ? l.phone : `55${l.phone}`}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-emerald-300 underline decoration-emerald-500/40"
+                      >
+                        {l.phone}
+                      </a>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                  <td className="font-mono text-xs">{l.doc || "—"}</td>
+                  <td>{l.business_name || "—"}</td>
+                  <td>{l.city || "—"}</td>
+                  <td className="max-w-[16rem] text-xs">{l.address || "—"}</td>
+                  {showCode && <td className="font-mono text-xs">{l.tenant_code || "site"}</td>}
+                  <td className="panel-muted whitespace-nowrap text-xs">{timeAgo(l.updated_at)}</td>
+                  {canDelete && (
+                    <td>
+                      <button onClick={() => remove(l.id)} className="panel-btn-ghost danger">
+                        Excluir
+                      </button>
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
