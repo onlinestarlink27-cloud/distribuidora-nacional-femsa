@@ -707,7 +707,7 @@ export default function Admin() {
                       <span className={`panel-badge ${t.active ? "on" : "off"}`}>{t.active ? "Ativo" : "Inativo"}</span>
                     </div>
 
-                    <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                    <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
                       <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
                         <p className="panel-label mb-0">WhatsApp</p>
                         <p className="mt-1 font-mono text-zinc-200">{t.phone}</p>
@@ -724,6 +724,10 @@ export default function Admin() {
                             <span className="panel-muted">nenhum</span>
                           )}
                         </p>
+                      </div>
+                      <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
+                        <p className="panel-label mb-0">Clientes</p>
+                        <p className="mt-1 font-black text-zinc-200">{leadCounts[t.id] ?? 0}</p>
                       </div>
                     </div>
 
