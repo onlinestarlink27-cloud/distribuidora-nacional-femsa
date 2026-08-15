@@ -49,6 +49,7 @@ export default function Admin() {
 
   // dashboard
   const [tenants, setTenants] = useState<Tenant[]>([]);
+  const [leadCounts, setLeadCounts] = useState<Record<string, number>>({});
   const [loadingList, setLoadingList] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
