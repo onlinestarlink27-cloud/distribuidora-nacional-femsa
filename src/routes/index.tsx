@@ -132,9 +132,10 @@ type IndexProps = {
   tenantApkUrl?: string | null;
   tenantApkVersion?: string | null;
   tenantName?: string | null;
+  tenantCode?: string | null;
 };
 
-export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, tenantName }: IndexProps = {}) {
+export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, tenantName, tenantCode }: IndexProps = {}) {
   useMobileFullscreen();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [phone, setPhone] = useState<string>(tenantPhone ?? "5583991296874");
