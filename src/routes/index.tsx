@@ -178,6 +178,7 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
     ? `Olá ${tenantName}! Tenho interesse no programa Coca-Cola e gostaria de receber os equipamentos para o meu estabelecimento. Poderia me enviar mais informações, por favor?`
     : "Olá! Tenho interesse no programa Coca-Cola e gostaria de receber os equipamentos para o meu estabelecimento. Poderia me enviar mais informações, por favor?";
   const WHATS = `https://wa.me/${phone}?text=${encodeURIComponent(WHATS_MESSAGE)}`;
+  const cadastroHref = tenantCode ? `/cadastro?u=${encodeURIComponent(tenantCode)}` : "/cadastro";
 
 
   return (
