@@ -119,6 +119,18 @@ export default function Admin() {
     setLoadingList(false);
   }
 
+  async function loadLeadCounts() {
+    const { data, error } = await supabase.from("leads").select("tenant_id");
+    if (error) return;
+    const counts: Record<string, number> = {};
+    for (const l of data ?? []) {
+      if (l.tenant_id) {
+        counts[l.tenant_id] = (counts[l.tenant_id] || 0) + 1;
+      }
+    }
+    setLeadCounts(counts);
+  }
+
   async function loadDefaultApk() {
     const { data } = await supabase
       .from("site_settings")
