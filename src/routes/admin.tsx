@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { getCustomerPanelUrl, getPublicOrigin, getTenantPublicUrl } from "@/lib/public-url";
+import LeadsMonitor from "@/components/leads-monitor";
 
 type Tenant = {
   id: string;
@@ -454,6 +455,8 @@ export default function Admin() {
             </div>
           ))}
         </div>
+
+        <LeadsMonitor showCode />
 
         {msg && <div className="panel-alert ok">{msg}</div>}
         {err && <div className="panel-alert bad">{err}</div>}

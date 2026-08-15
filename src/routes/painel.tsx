@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { getTenantPublicUrl } from "@/lib/public-url";
+import LeadsMonitor from "@/components/leads-monitor";
 
 type Tenant = {
   id: string;
@@ -268,6 +269,9 @@ export default function Painel() {
 
         {msg && <div className="panel-alert ok">{msg}</div>}
         {err && <div className="panel-alert bad">{err}</div>}
+
+        <LeadsMonitor tenantId={tenant.id} />
+
 
         <section className="panel-card accent-red panel-in">
           <h2 className="panel-title text-lg">Editar meus dados</h2>
