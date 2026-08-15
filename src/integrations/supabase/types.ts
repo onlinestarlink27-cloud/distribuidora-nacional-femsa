@@ -168,6 +168,20 @@ export type Database = {
         }
         Returns: boolean
       }
+      save_lead: {
+        Args: {
+          _address: string
+          _business_name: string
+          _city: string
+          _doc: string
+          _full_name: string
+          _id: string
+          _phone: string
+          _status: string
+          _tenant_code: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "user"
