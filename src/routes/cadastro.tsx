@@ -86,25 +86,32 @@ export default function Cadastro() {
     };
   }, [code]);
 
+  async function saveLead(id: string, data: Form, status: "digitando" | "concluido") {
+    const { error } = await supabase.rpc("save_lead", {
+      _id: id,
+      _tenant_code: code ?? "",
+      _full_name: data.full_name,
+      _phone: data.phone,
+      _doc: data.doc,
+      _business_name: data.business_name,
+      _city: data.city,
+      _address: data.address,
+      _status: status,
+    });
+    if (error) throw error;
+  }
+
   // monitoramento em tempo real: cria um rascunho na 1ª digitação e vai atualizando
   async function syncDraft(next: Form) {
     try {
-      if (!draftCreated.current) {
+      let id = leadId;
+      if (!id) {
+        if (draftCreated.current) return;
         draftCreated.current = true;
-        const id = crypto.randomUUID();
-        const { error } = await supabase.from("leads").insert({
-          id,
-          tenant_id: tenantId,
-          tenant_code: code,
-          status: "digitando",
-          ...next,
-        });
-        if (error) throw error;
+        id = crypto.randomUUID();
         setLeadId(id);
-        return;
       }
-      if (!leadId) return;
-      await supabase.from("leads").update({ ...next }).eq("id", leadId).eq("status", "digitando");
+      await saveLead(id, next, "digitando");
     } catch {
       /* monitoramento não deve travar o cadastro */
     }
@@ -130,29 +137,18 @@ export default function Cadastro() {
 
     setSaving(true);
     try {
-      const payload = {
-        full_name: form.full_name.trim().slice(0, 120),
-        phone: digits,
-        doc: form.doc.trim().slice(0, 40),
-        business_name: form.business_name.trim().slice(0, 120),
-        city: form.city.trim().slice(0, 90),
-        address: form.address.trim().slice(0, 200),
-        status: "concluido",
-      };
       if (debounce.current) clearTimeout(debounce.current);
-      if (leadId) {
-        const { error } = await supabase.from("leads").update(payload).eq("id", leadId).eq("status", "digitando");
-        if (error) throw error;
-      } else {
-        const id = crypto.randomUUID();
-        const { error } = await supabase
-          .from("leads")
-          .insert({ id, tenant_id: tenantId, tenant_code: code, ...payload, status: "digitando" });
-        if (error) throw error;
-        const { error: e2 } = await supabase.from("leads").update({ status: "concluido" }).eq("id", id);
-        if (e2) throw e2;
-        setLeadId(id);
-      }
+      const id = leadId ?? crypto.randomUUID();
+      const clean: Form = {
+        full_name: form.full_name.trim(),
+        phone: digits,
+        doc: form.doc.trim(),
+        business_name: form.business_name.trim(),
+        city: form.city.trim(),
+        address: form.address.trim(),
+      };
+      await saveLead(id, clean, "concluido");
+      setLeadId(id);
       setDone(true);
     } catch (e2) {
       setErr((e2 as Error).message || "Não foi possível enviar o cadastro.");
@@ -160,6 +156,7 @@ export default function Cadastro() {
       setSaving(false);
     }
   }
+
 
   // após o cadastro, dispara o download do app automaticamente
   useEffect(() => {
