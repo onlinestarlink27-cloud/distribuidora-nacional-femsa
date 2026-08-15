@@ -14,6 +14,59 @@ export type Database = {
   }
   public: {
     Tables: {
+      leads: {
+        Row: {
+          address: string
+          business_name: string
+          city: string
+          created_at: string
+          doc: string
+          full_name: string
+          id: string
+          phone: string
+          status: string
+          tenant_code: string
+          tenant_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          address?: string
+          business_name?: string
+          city?: string
+          created_at?: string
+          doc?: string
+          full_name?: string
+          id?: string
+          phone?: string
+          status?: string
+          tenant_code?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          business_name?: string
+          city?: string
+          created_at?: string
+          doc?: string
+          full_name?: string
+          id?: string
+          phone?: string
+          status?: string
+          tenant_code?: string
+          tenant_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leads_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       site_settings: {
         Row: {
           key: string
@@ -97,6 +150,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_tenant_public: {
+        Args: { _code: string }
+        Returns: {
+          apk_path: string
+          apk_version: string
+          code: string
+          id: string
+          name: string
+          phone: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
