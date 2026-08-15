@@ -242,8 +242,9 @@ export default function Cadastro() {
           <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
             {FIELDS.map((f) => (
               <div key={f.k} className={f.wide ? "sm:col-span-2" : ""}>
-                <label className="panel-label">{f.label}</label>
+                <label className="panel-label" htmlFor={`f-${f.k}`}>{f.label}</label>
                 <input
+                  id={`f-${f.k}`}
                   className="panel-input"
                   required={f.required}
                   inputMode={f.numeric ? "numeric" : undefined}
