@@ -611,28 +611,22 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
         Falar no WhatsApp agora
       </a>
 
-      {/* APK — botão vermelho fixo (mobile acima do WhatsApp + desktop canto inferior direito) */}
+      {/* CADASTRO — botão vermelho fixo (mobile acima do WhatsApp + desktop canto inferior direito) */}
       <a
-        href={apkUrl ?? undefined}
-        download={apkAvailable}
-        aria-disabled={!apkAvailable}
-        onClick={(event) => { if (!apkAvailable) event.preventDefault(); }}
-        className={`fixed inset-x-3 bottom-[76px] z-50 flex items-center justify-center gap-2 rounded-xl py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden ${apkAvailable ? "" : "cursor-not-allowed opacity-70"}`}
+        href={cadastroHref}
+        className="fixed inset-x-3 bottom-[76px] z-50 flex items-center justify-center gap-2 rounded-xl py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden"
         style={{ backgroundColor: RED, boxShadow: "0 10px 30px -5px rgba(227,6,19,0.55)" }}
       >
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-        {apkAvailable ? `BaixarApp${apkVersion ? ` v${apkVersion}` : ""}` : "APK indisponível"}
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a3 3 0 100 6 3 3 0 000-6zM19 8v6M16 11h6"/></svg>
+        Cadastro do cliente
       </a>
       <a
-        href={apkUrl ?? undefined}
-        download={apkAvailable}
-        aria-disabled={!apkAvailable}
-        onClick={(event) => { if (!apkAvailable) event.preventDefault(); }}
-        className={`fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-full px-5 py-3 text-sm font-black uppercase tracking-wider text-white shadow-2xl transition sm:inline-flex ${apkAvailable ? "hover:scale-105" : "cursor-not-allowed opacity-70"}`}
+        href={cadastroHref}
+        className="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-full px-5 py-3 text-sm font-black uppercase tracking-wider text-white shadow-2xl transition hover:scale-105 sm:inline-flex"
         style={{ backgroundColor: RED, boxShadow: "0 10px 30px -5px rgba(227,6,19,0.55)" }}
       >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-        {apkAvailable ? `BaixarApp${apkVersion ? ` v${apkVersion}` : ""}` : "APK indisponível"}
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a3 3 0 100 6 3 3 0 000-6zM19 8v6M16 11h6"/></svg>
+        Cadastro do cliente
       </a>
 
     </main>
