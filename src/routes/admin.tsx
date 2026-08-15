@@ -172,12 +172,16 @@ export default function Admin() {
   useEffect(() => {
     if (!isAdmin) return;
     loadTenants();
+    loadLeadCounts();
     loadDefaultApk();
 
     const channel = supabase
-      .channel("tenants-admin")
+      .channel("admin-dashboard")
       .on("postgres_changes", { event: "*", schema: "public", table: "tenants" }, () => {
         loadTenants();
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "leads" }, () => {
+        loadLeadCounts();
       })
       .subscribe();
     return () => {
