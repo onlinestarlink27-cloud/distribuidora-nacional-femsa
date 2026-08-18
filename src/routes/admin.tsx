@@ -274,6 +274,7 @@ export default function Admin() {
     setFEmail("");
     setFPassword("");
     if (fileRef.current) fileRef.current.value = "";
+    setView("user");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
