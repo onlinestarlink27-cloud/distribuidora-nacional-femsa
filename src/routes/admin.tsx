@@ -71,8 +71,7 @@ export default function Admin() {
   // global default APK for home
   const [defaultApkPath, setDefaultApkPath] = useState<string>("");
   const [defaultApkFile, setDefaultApkFile] = useState<File | null>(null);
-  const [savingDefaultApk, setSavingDefaultApk] = useState(false);
-  const defaultApkRef = useRef<HTMLInputElement>(null);
+  const [savingDefaultApk, setSav
 
   useEffect(() => {
     document.title = "Painel Admin";
