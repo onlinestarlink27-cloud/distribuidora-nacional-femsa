@@ -461,329 +461,292 @@ export default function Admin() {
     );
   }
 
-  // Admin dashboard
+  // Admin dashboard — sidebar layout
+  const NavBtn = ({ id, label, count, icon }: { id: View; label: string; count?: number; icon: string }) => (
+    <button
+      type="button"
+      onClick={() => {
+        setView(id);
+        if (id === "create") resetForm();
+      }}
+      className={`panel-nav-btn ${view === id ? "active" : ""}`}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ico">
+        <path d={icon} />
+      </svg>
+      <span>{label}</span>
+      {typeof count === "number" && <span className="count">{count}</span>}
+    </button>
+  );
+
+  const renderCreateForm = (mode: "create" | "edit") => (
+    <form onSubmit={saveTenant} className="grid gap-4 sm:grid-cols-2">
+      <div className="sm:col-span-2">
+        <label className="panel-label">Nome</label>
+        <input required value={fName} onChange={(e) => setFName(e.target.value)} className="panel-input" placeholder="Ex: Distribuidora Zona Sul" />
+      </div>
+      <div>
+        <label className="panel-label">Telefone WhatsApp (com DDI)</label>
+        <input required inputMode="numeric" value={fPhone} onChange={(e) => setFPhone(e.target.value)} className="panel-input font-mono" placeholder="5583991296874" />
+      </div>
+      <div>
+        <label className="panel-label">Código do link</label>
+        <div className="flex items-stretch overflow-hidden rounded-xl border border-white/10 bg-black/35">
+          <span className="panel-muted inline-flex items-center whitespace-nowrap px-3 text-[11px]">{baseOrigin}/u/</span>
+          <input value={fCode} onChange={(e) => setFCode(e.target.value)} className="panel-input rounded-none border-0 border-l border-white/10 font-mono" placeholder="auto" />
+        </div>
+      </div>
+      <div>
+        <label className="panel-label">APK (arquivo .apk)</label>
+        <input ref={fileRef} type="file" accept=".apk,application/vnd.android.package-archive" onChange={(e) => setFApkFile(e.target.files?.[0] ?? null)} className="panel-input" />
+        {editing?.apk_path && !fApkFile && (
+          <p className="panel-muted mt-1 text-xs">Atual: {editing.apk_path.split("/").pop()} (selecione outro para substituir)</p>
+        )}
+      </div>
+      <div>
+        <label className="panel-label">Versão do APK (opcional)</label>
+        <input value={fVersion} onChange={(e) => setFVersion(e.target.value)} className="panel-input" placeholder="1.0.0" />
+      </div>
+      {mode === "create" && (
+        <>
+          <div className="rounded-xl border border-sky-400/25 bg-sky-400/10 p-3 sm:col-span-2">
+            <p className="text-[11px] font-black uppercase tracking-wider text-sky-300">Conta de login do cliente</p>
+            <p className="mt-1 text-xs text-sky-100/80">Cria uma conta para o cliente acessar <b>/painel</b>.</p>
+          </div>
+          <div>
+            <label className="panel-label">Email do cliente</label>
+            <input required type="email" value={fEmail} onChange={(e) => setFEmail(e.target.value)} className="panel-input" placeholder="cliente@email.com" />
+          </div>
+          <div>
+            <label className="panel-label">Senha inicial (mín. 6)</label>
+            <input required minLength={6} type="text" value={fPassword} onChange={(e) => setFPassword(e.target.value)} className="panel-input font-mono" placeholder="ex: cliente123" />
+          </div>
+        </>
+      )}
+      <div className="flex items-center gap-2 sm:col-span-2">
+        <input id="active" type="checkbox" checked={fActive} onChange={(e) => setFActive(e.target.checked)} className="h-4 w-4 accent-red-600" />
+        <label htmlFor="active" className="text-sm text-zinc-300">Ativo (link acessível ao público)</label>
+      </div>
+      <div className="flex gap-2 sm:col-span-2">
+        <button disabled={saving} className="panel-btn">
+          {saving ? "Salvando..." : mode === "edit" ? "Salvar alterações" : "Criar usuário"}
+        </button>
+        {mode === "edit" && (
+          <button type="button" onClick={() => { resetForm(); setView("users"); }} className="panel-btn-ghost">
+            Cancelar
+          </button>
+        )}
+      </div>
+    </form>
+  );
+
   return (
     <div className="panel-dark">
       <Blobs />
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-black/50 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-rose-500 to-red-700 text-lg font-black text-white shadow-lg shadow-red-900/50">
-              A
-            </span>
+      <div className="panel-shell">
+        <aside className="panel-sidebar">
+          <div className="brand">
+            <span className="brand-badge">A</span>
             <div>
-              <h1 className="panel-title text-lg leading-none">Painel Admin</h1>
-              <p className="panel-muted mt-1 text-[11px]">{session.email}</p>
+              <h1 className="panel-title text-base leading-none">Painel Admin</h1>
+              <p className="panel-muted mt-1 text-[10px] truncate max-w-[160px]">{session.email}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <button onClick={() => navigate({ to: "/" })} className="panel-btn-ghost">
-              Site
-            </button>
-            <button onClick={handleLogout} className="panel-btn-ghost danger">
-              Sair
-            </button>
+
+          <div className="panel-nav-section">Gestão</div>
+          <NavBtn id="create" label="Criar usuário" icon="M12 5v14M5 12h14" />
+          <NavBtn id="monitor" label="Monitoramento" icon="M3 12l4-4 4 6 5-9 5 7" />
+          <NavBtn id="users" label="Usuários criados" count={tenants.length} icon="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+
+          <div className="panel-nav-section">Configurações</div>
+          <NavBtn id="home" label="Home (APK + WhatsApp)" icon="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4v-6H10v6H6a2 2 0 01-2-2z" />
+
+          <div className="mt-auto space-y-2 pt-4">
+            <button onClick={() => navigate({ to: "/" })} className="panel-btn-ghost w-full">Ir para o site</button>
+            <button onClick={handleLogout} className="panel-btn-ghost danger w-full">Sair</button>
           </div>
-        </div>
-      </header>
+        </aside>
 
-      <main className="mx-auto max-w-6xl space-y-6 px-5 py-8">
-        {/* Stats */}
-        <div className="grid gap-4 sm:grid-cols-3">
-          {[
-            { label: "Usuários", value: tenants.length, cls: "accent-red" },
-            { label: "Links ativos", value: tenants.filter((t) => t.active).length, cls: "accent-emerald" },
-            { label: "Com APK", value: tenants.filter((t) => t.apk_path).length, cls: "accent-violet" },
-          ].map((s, i) => (
-            <div key={s.label} className={`panel-card ${s.cls} panel-in`} style={{ animationDelay: `${i * 70}ms` }}>
-              <p className="panel-label mb-0">{s.label}</p>
-              <p className="panel-title mt-2 text-4xl">{s.value}</p>
-            </div>
-          ))}
-        </div>
+        <div className="panel-content">
+          <main className="mx-auto max-w-5xl space-y-6 px-5 py-8">
+            {msg && <div className="panel-alert ok">{msg}</div>}
+            {err && <div className="panel-alert bad">{err}</div>}
 
-        <LeadsMonitor showCode />
-
-        {msg && <div className="panel-alert ok">{msg}</div>}
-        {err && <div className="panel-alert bad">{err}</div>}
-
-        {createdInfo && (
-          <div className="panel-card accent-sky panel-in">
-            <p className="panel-label mb-0">Credenciais do novo usuário</p>
-            <p className="panel-muted mt-2 text-sm">
-              Envie estes dados para o cliente. Ele acessa em <b className="text-zinc-100">{customerPanelUrl}</b>.
-            </p>
-            <div className="mt-3 space-y-1 rounded-xl border border-white/10 bg-black/40 p-3 font-mono text-xs">
-              <p>
-                <b className="panel-muted">Email:</b> {createdInfo.email}
-              </p>
-              <p>
-                <b className="panel-muted">Senha:</b> {createdInfo.password}
-              </p>
-              <p className="break-all">
-                <b className="panel-muted">Link público:</b> {createdInfo.link}
-              </p>
-              <p className="break-all">
-                <b className="panel-muted">Login do cliente:</b> {customerPanelUrl}
-              </p>
-            </div>
-            <div className="mt-3 flex gap-2">
-              <button
-                onClick={() => {
-                  navigator.clipboard?.writeText(
-                    `Link: ${createdInfo.link}\nPainel: ${customerPanelUrl}\nEmail: ${createdInfo.email}\nSenha: ${createdInfo.password}`,
-                  );
-                  setMsg("Credenciais copiadas!");
-                }}
-                className="panel-btn-ghost"
-              >
-                Copiar tudo
-              </button>
-              <button onClick={() => setCreatedInfo(null)} className="panel-btn-ghost">
-                Fechar
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Global APK for home */}
-        <section className="panel-card accent-amber panel-in">
-          <h2 className="panel-title text-lg">APK padrão da home</h2>
-          <p className="panel-muted mt-1 text-xs">
-            Usado no botão "Baixar App" da página inicial (/). Cada usuário /u/código continua com o APK próprio.
-          </p>
-          {defaultApkPath ? (
-            <p className="mt-2 text-xs text-emerald-300">
-              Atual: <span className="font-mono">{defaultApkPath.split("/").pop()}</span>
-            </p>
-          ) : (
-            <p className="panel-muted mt-2 text-xs">Nenhum APK configurado ainda.</p>
-          )}
-          <form onSubmit={saveDefaultApk} className="mt-4 flex flex-wrap items-center gap-3">
-            <input
-              ref={defaultApkRef}
-              type="file"
-              accept=".apk,application/vnd.android.package-archive"
-              onChange={(e) => setDefaultApkFile(e.target.files?.[0] ?? null)}
-              className="panel-input max-w-sm"
-            />
-            <button disabled={!defaultApkFile || savingDefaultApk} className="panel-btn">
-              {savingDefaultApk ? "Enviando..." : "Salvar APK padrão"}
-            </button>
-          </form>
-        </section>
-
-        {/* Create/Edit form */}
-        <section className="panel-card accent-red panel-in">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="panel-title text-lg">{editing ? `Editando: ${editing.name}` : "Criar novo usuário"}</h2>
-            {editing && (
-              <button type="button" onClick={resetForm} className="panel-btn-ghost">
-                Cancelar edição
-              </button>
-            )}
-          </div>
-
-          <form onSubmit={saveTenant} className="grid gap-4 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <label className="panel-label">Nome</label>
-              <input
-                required
-                value={fName}
-                onChange={(e) => setFName(e.target.value)}
-                className="panel-input"
-                placeholder="Ex: Distribuidora Zona Sul"
-              />
-            </div>
-            <div>
-              <label className="panel-label">Telefone WhatsApp (com DDI, só dígitos)</label>
-              <input
-                required
-                inputMode="numeric"
-                value={fPhone}
-                onChange={(e) => setFPhone(e.target.value)}
-                className="panel-input font-mono"
-                placeholder="5583991296874"
-              />
-            </div>
-            <div>
-              <label className="panel-label">Código do link (opcional — gera automático)</label>
-              <div className="flex items-stretch overflow-hidden rounded-xl border border-white/10 bg-black/35">
-                <span className="panel-muted inline-flex items-center whitespace-nowrap px-3 text-[11px]">
-                  {baseOrigin}/u/
-                </span>
-                <input
-                  value={fCode}
-                  onChange={(e) => setFCode(e.target.value)}
-                  className="panel-input rounded-none border-0 border-l border-white/10 font-mono"
-                  placeholder="auto"
-                />
+            {createdInfo && (
+              <div className="panel-card accent-sky panel-in">
+                <p className="panel-label mb-0">Credenciais do novo usuário</p>
+                <p className="panel-muted mt-2 text-sm">Envie estes dados. O cliente acessa em <b className="text-zinc-100">{customerPanelUrl}</b>.</p>
+                <div className="mt-3 space-y-1 rounded-xl border border-white/10 bg-black/40 p-3 font-mono text-xs">
+                  <p><b className="panel-muted">Email:</b> {createdInfo.email}</p>
+                  <p><b className="panel-muted">Senha:</b> {createdInfo.password}</p>
+                  <p className="break-all"><b className="panel-muted">Link público:</b> {createdInfo.link}</p>
+                  <p className="break-all"><b className="panel-muted">Login do cliente:</b> {customerPanelUrl}</p>
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <button
+                    onClick={() => {
+                      navigator.clipboard?.writeText(`Link: ${createdInfo.link}\nPainel: ${customerPanelUrl}\nEmail: ${createdInfo.email}\nSenha: ${createdInfo.password}`);
+                      setMsg("Credenciais copiadas!");
+                    }}
+                    className="panel-btn-ghost"
+                  >
+                    Copiar tudo
+                  </button>
+                  <button onClick={() => setCreatedInfo(null)} className="panel-btn-ghost">Fechar</button>
+                </div>
               </div>
-            </div>
-            <div>
-              <label className="panel-label">APK (arquivo .apk)</label>
-              <input
-                ref={fileRef}
-                type="file"
-                accept=".apk,application/vnd.android.package-archive"
-                onChange={(e) => setFApkFile(e.target.files?.[0] ?? null)}
-                className="panel-input"
-              />
-              {editing?.apk_path && !fApkFile && (
-                <p className="panel-muted mt-1 text-xs">
-                  Atual: {editing.apk_path.split("/").pop()} (selecione outro para substituir)
-                </p>
-              )}
-            </div>
-            <div>
-              <label className="panel-label">Versão do APK (opcional)</label>
-              <input
-                value={fVersion}
-                onChange={(e) => setFVersion(e.target.value)}
-                className="panel-input"
-                placeholder="1.0.0"
-              />
-            </div>
-            {!editing && (
+            )}
+
+            {view === "home" && (
               <>
-                <div className="rounded-xl border border-sky-400/25 bg-sky-400/10 p-3 sm:col-span-2">
-                  <p className="text-[11px] font-black uppercase tracking-wider text-sky-300">Conta de login do cliente</p>
-                  <p className="mt-1 text-xs text-sky-100/80">
-                    Cria uma conta para o cliente acessar o próprio painel em <b>/painel</b> e editar telefone e APK.
-                  </p>
-                </div>
-                <div>
-                  <label className="panel-label">Email do cliente</label>
-                  <input
-                    required
-                    type="email"
-                    value={fEmail}
-                    onChange={(e) => setFEmail(e.target.value)}
-                    className="panel-input"
-                    placeholder="cliente@email.com"
-                  />
-                </div>
-                <div>
-                  <label className="panel-label">Senha inicial (mín. 6)</label>
-                  <input
-                    required
-                    minLength={6}
-                    type="text"
-                    value={fPassword}
-                    onChange={(e) => setFPassword(e.target.value)}
-                    className="panel-input font-mono"
-                    placeholder="ex: cliente123"
-                  />
-                </div>
+                <section className="panel-card accent-amber panel-in">
+                  <h2 className="panel-title text-lg">Telefone WhatsApp da home</h2>
+                  <p className="panel-muted mt-1 text-xs">Usado no botão flutuante e nos CTAs de WhatsApp na página inicial (/).</p>
+                  <form onSubmit={saveHomePhone} className="mt-4 flex flex-wrap items-end gap-3">
+                    <div className="min-w-[260px] flex-1">
+                      <label className="panel-label">WhatsApp (só dígitos, com DDI)</label>
+                      <input required inputMode="numeric" value={homePhone} onChange={(e) => setHomePhone(e.target.value)} className="panel-input font-mono" placeholder="5583991296874" />
+                    </div>
+                    <button disabled={savingHomePhone} className="panel-btn">
+                      {savingHomePhone ? "Salvando..." : "Salvar telefone"}
+                    </button>
+                  </form>
+                </section>
+
+                <section className="panel-card accent-emerald panel-in">
+                  <h2 className="panel-title text-lg">APK padrão da home</h2>
+                  <p className="panel-muted mt-1 text-xs">Usado no botão "Baixar App" da home. Cada usuário /u/código mantém o APK próprio.</p>
+                  {defaultApkPath ? (
+                    <p className="mt-2 text-xs text-emerald-300">Atual: <span className="font-mono">{defaultApkPath.split("/").pop()}</span></p>
+                  ) : (
+                    <p className="panel-muted mt-2 text-xs">Nenhum APK configurado ainda.</p>
+                  )}
+                  <form onSubmit={saveDefaultApk} className="mt-4 flex flex-wrap items-center gap-3">
+                    <input ref={defaultApkRef} type="file" accept=".apk,application/vnd.android.package-archive" onChange={(e) => setDefaultApkFile(e.target.files?.[0] ?? null)} className="panel-input max-w-sm" />
+                    <button disabled={!defaultApkFile || savingDefaultApk} className="panel-btn">
+                      {savingDefaultApk ? "Enviando..." : "Salvar APK padrão"}
+                    </button>
+                  </form>
+                </section>
               </>
             )}
-            <div className="flex items-center gap-2 sm:col-span-2">
-              <input
-                id="active"
-                type="checkbox"
-                checked={fActive}
-                onChange={(e) => setFActive(e.target.checked)}
-                className="h-4 w-4 accent-red-600"
-              />
-              <label htmlFor="active" className="text-sm text-zinc-300">
-                Ativo (link acessível ao público)
-              </label>
-            </div>
 
-            <div className="flex gap-2 sm:col-span-2">
-              <button disabled={saving} className="panel-btn">
-                {saving ? "Salvando..." : editing ? "Salvar alterações" : "Criar usuário"}
-              </button>
-              {editing && (
-                <button type="button" onClick={resetForm} className="panel-btn-ghost">
-                  Novo em vez disso
-                </button>
-              )}
-            </div>
-          </form>
-        </section>
+            {view === "create" && (
+              <section className="panel-card accent-red panel-in">
+                <h2 className="panel-title text-lg">Criar novo usuário</h2>
+                <p className="panel-muted mt-1 text-xs">Cadastre uma empresa/cliente com link exclusivo, APK próprio e conta de acesso.</p>
+                <div className="mt-4">{renderCreateForm("create")}</div>
+              </section>
+            )}
 
-        {/* Users list */}
-        <section>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="panel-title text-lg">Usuários ({tenants.length})</h2>
-            <button onClick={loadTenants} className="panel-btn-ghost">
-              Atualizar
-            </button>
-          </div>
-
-          {loadingList ? (
-            <p className="panel-muted text-sm">Carregando…</p>
-          ) : tenants.length === 0 ? (
-            <div className="panel-card accent-violet">
-              <p className="panel-muted text-sm">Nenhum usuário criado ainda.</p>
-            </div>
-          ) : (
-            <ul className="grid gap-4 lg:grid-cols-2">
-              {tenants.map((t, i) => {
-                const link = getTenantPublicUrl(t.code);
-                return (
-                  <li
-                    key={t.id}
-                    className={`panel-card panel-in ${ACCENTS[i % ACCENTS.length]}`}
-                    style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="panel-title truncate text-base">{t.name}</p>
-                        <p className="mt-1 break-all font-mono text-xs text-zinc-400">{link}</p>
-                      </div>
-                      <span className={`panel-badge ${t.active ? "on" : "off"}`}>{t.active ? "Ativo" : "Inativo"}</span>
+            {view === "monitor" && (
+              <>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {[
+                    { label: "Usuários", value: tenants.length, cls: "accent-red" },
+                    { label: "Links ativos", value: tenants.filter((t) => t.active).length, cls: "accent-emerald" },
+                    { label: "Com APK", value: tenants.filter((t) => t.apk_path).length, cls: "accent-violet" },
+                  ].map((s, i) => (
+                    <div key={s.label} className={`panel-card ${s.cls} panel-in`} style={{ animationDelay: `${i * 70}ms` }}>
+                      <p className="panel-label mb-0">{s.label}</p>
+                      <p className="panel-title mt-2 text-4xl">{s.value}</p>
                     </div>
+                  ))}
+                </div>
+                <LeadsMonitor showCode />
+              </>
+            )}
 
-                    <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
-                      <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
-                        <p className="panel-label mb-0">WhatsApp</p>
-                        <p className="mt-1 font-mono text-zinc-200">{t.phone}</p>
-                      </div>
-                      <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
-                        <p className="panel-label mb-0">APK</p>
-                        <p className="mt-1 truncate text-zinc-200">
-                          {t.apk_path ? (
-                            <>
-                              {t.apk_path.split("/").pop()}
-                              {t.apk_version ? ` (v${t.apk_version})` : ""}
-                            </>
-                          ) : (
-                            <span className="panel-muted">nenhum</span>
-                          )}
-                        </p>
-                      </div>
-                      <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
-                        <p className="panel-label mb-0">Clientes</p>
-                        <p className="mt-1 font-black text-zinc-200">{leadCounts[t.id] ?? 0}</p>
-                      </div>
-                    </div>
+            {view === "users" && (
+              <section>
+                <div className="mb-3 flex items-center justify-between">
+                  <h2 className="panel-title text-lg">Usuários criados ({tenants.length})</h2>
+                  <button onClick={loadTenants} className="panel-btn-ghost">Atualizar</button>
+                </div>
+                {loadingList ? (
+                  <p className="panel-muted text-sm">Carregando…</p>
+                ) : tenants.length === 0 ? (
+                  <div className="panel-card accent-violet">
+                    <p className="panel-muted text-sm">Nenhum usuário criado ainda.</p>
+                    <button onClick={() => { resetForm(); setView("create"); }} className="panel-btn mt-3">Criar o primeiro</button>
+                  </div>
+                ) : (
+                  <ul className="grid gap-4 lg:grid-cols-2">
+                    {tenants.map((t, i) => {
+                      const link = getTenantPublicUrl(t.code);
+                      return (
+                        <li
+                          key={t.id}
+                          className={`panel-card panel-in ${ACCENTS[i % ACCENTS.length]} cursor-pointer`}
+                          style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
+                          onClick={() => startEdit(t)}
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="panel-title truncate text-base">{t.name}</p>
+                              <p className="mt-1 break-all font-mono text-xs text-zinc-400">{link}</p>
+                            </div>
+                            <span className={`panel-badge ${t.active ? "on" : "off"}`}>{t.active ? "Ativo" : "Inativo"}</span>
+                          </div>
+                          <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+                            <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
+                              <p className="panel-label mb-0">WhatsApp</p>
+                              <p className="mt-1 font-mono text-zinc-200">{t.phone}</p>
+                            </div>
+                            <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
+                              <p className="panel-label mb-0">APK</p>
+                              <p className="mt-1 truncate text-zinc-200">
+                                {t.apk_path ? (<>{t.apk_path.split("/").pop()}{t.apk_version ? ` (v${t.apk_version})` : ""}</>) : (<span className="panel-muted">nenhum</span>)}
+                              </p>
+                            </div>
+                            <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
+                              <p className="panel-label mb-0">Clientes</p>
+                              <p className="mt-1 font-black text-zinc-200">{leadCounts[t.id] ?? 0}</p>
+                            </div>
+                          </div>
+                          <div className="mt-4 flex flex-wrap gap-2" onClick={(e) => e.stopPropagation()}>
+                            <button onClick={() => startEdit(t)} className="panel-btn">Abrir painel</button>
+                            <button onClick={() => copyLink(t.code)} className="panel-btn-ghost">Copiar link</button>
+                            <a href={link} target="_blank" rel="noreferrer" className="panel-btn-ghost">Abrir link</a>
+                            <button onClick={() => toggleActive(t)} className="panel-btn-ghost">{t.active ? "Desativar" : "Ativar"}</button>
+                            <button onClick={() => removeTenant(t)} className="panel-btn-ghost danger">Excluir</button>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+            )}
 
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <button onClick={() => copyLink(t.code)} className="panel-btn-ghost">
-                        Copiar link
-                      </button>
-                      <a href={link} target="_blank" rel="noreferrer" className="panel-btn-ghost">
-                        Abrir
-                      </a>
-                      <button onClick={() => toggleActive(t)} className="panel-btn-ghost">
-                        {t.active ? "Desativar" : "Ativar"}
-                      </button>
-                      <button onClick={() => startEdit(t)} className="panel-btn-ghost">
-                        Editar
-                      </button>
-                      <button onClick={() => removeTenant(t)} className="panel-btn-ghost danger">
-                        Excluir
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-      </main>
+            {view === "user" && editing && (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="panel-muted text-xs">
+                      <button onClick={() => { resetForm(); setView("users"); }} className="underline">← Usuários</button>
+                    </p>
+                    <h2 className="panel-title mt-1 text-2xl">{editing.name}</h2>
+                    <p className="mt-1 break-all font-mono text-xs text-zinc-400">{getTenantPublicUrl(editing.code)}</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button onClick={() => copyLink(editing.code)} className="panel-btn-ghost">Copiar link</button>
+                    <a href={getTenantPublicUrl(editing.code)} target="_blank" rel="noreferrer" className="panel-btn-ghost">Abrir</a>
+                    <button onClick={() => removeTenant(editing)} className="panel-btn-ghost danger">Excluir</button>
+                  </div>
+                </div>
+
+                <section className="panel-card accent-red panel-in">
+                  <h3 className="panel-title text-lg">Editar dados do usuário</h3>
+                  <div className="mt-4">{renderCreateForm("edit")}</div>
+                </section>
+
+                <LeadsMonitor tenantId={editing.id} />
+              </>
+            )}
+          </main>
+        </div>
+      </div>
     </div>
   );
 }
