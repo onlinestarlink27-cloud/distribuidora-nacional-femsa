@@ -68,10 +68,17 @@ export default function Admin() {
   const [createdInfo, setCreatedInfo] = useState<null | { email: string; password: string; link: string }>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  // global default APK for home
+  // global home settings (APK padrão + telefone)
   const [defaultApkPath, setDefaultApkPath] = useState<string>("");
   const [defaultApkFile, setDefaultApkFile] = useState<File | null>(null);
-  const [savingDefaultApk, setSav
+  const [savingDefaultApk, setSavingDefaultApk] = useState(false);
+  const defaultApkRef = useRef<HTMLInputElement>(null);
+  const [homePhone, setHomePhone] = useState<string>("");
+  const [savingHomePhone, setSavingHomePhone] = useState(false);
+
+  // sidebar view
+  type View = "home" | "create" | "monitor" | "users" | "user";
+  const [view, setView] = useState<View>("users");
 
   useEffect(() => {
     document.title = "Painel Admin";
