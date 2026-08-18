@@ -193,6 +193,29 @@
   background: #0b0c10;
 }
 
+/* Coca-Cola splash background — nítido e presente */
+.panel-dark::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/__l5e/assets-v1/40320a0e-6911-42bd-947e-f491d691b357/cocacolla-bg.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: min(90vw, 1100px) auto;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.panel-dark::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(11,12,16,0.35) 0%, rgba(11,12,16,0.85) 70%, rgba(11,12,16,0.95) 100%);
+}
+
 /* blobs mantidos no markup, mas agora estáticos e discretos */
 .panel-dark .panel-blob {
   position: fixed;
