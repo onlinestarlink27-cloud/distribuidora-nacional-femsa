@@ -140,10 +140,32 @@ export default function Admin() {
   async function loadDefaultApk() {
     const { data } = await supabase
       .from("site_settings")
-      .select("value")
-      .eq("key", "default_apk_path")
-      .maybeSingle();
-    setDefaultApkPath(data?.value ?? "");
+      .select("key,value")
+      .in("key", ["default_apk_path", "whatsapp_phone"]);
+    const map = new Map((data ?? []).map((r) => [r.key, r.value]));
+    setDefaultApkPath(map.get("default_apk_path") ?? "");
+    setHomePhone(map.get("whatsapp_phone") ?? "");
+  }
+
+  async function saveHomePhone(e: React.FormEvent) {
+    e.preventDefault();
+    setSavingHomePhone(true);
+    setErr(null);
+    setMsg(null);
+    try {
+      const digits = homePhone.replace(/\D/g, "");
+      if (digits.length < 7 || digits.length > 15) throw new Error("Telefone inválido (7 a 15 dígitos).");
+      const { error } = await supabase
+        .from("site_settings")
+        .upsert({ key: "whatsapp_phone", value: digits }, { onConflict: "key" });
+      if (error) throw error;
+      setHomePhone(digits);
+      setMsg("Telefone da home atualizado.");
+    } catch (e2) {
+      setErr((e2 as Error).message);
+    } finally {
+      setSavingHomePhone(false);
+    }
   }
 
   async function saveDefaultApk(e: React.FormEvent) {
