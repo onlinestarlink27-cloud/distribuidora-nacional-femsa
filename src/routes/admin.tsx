@@ -143,10 +143,31 @@ export default function Admin() {
     const { data } = await supabase
       .from("site_settings")
       .select("key,value")
-      .in("key", ["default_apk_path", "whatsapp_phone"]);
+      .in("key", ["default_apk_path", "whatsapp_phone", "default_apk_url"]);
     const map = new Map((data ?? []).map((r) => [r.key, r.value]));
     setDefaultApkPath(map.get("default_apk_path") ?? "");
     setHomePhone(map.get("whatsapp_phone") ?? "");
+    setDefaultApkUrl(map.get("default_apk_url") ?? "");
+  }
+
+  async function saveDefaultApkUrl(e: React.FormEvent) {
+    e.preventDefault();
+    setSavingDefaultApkUrl(true);
+    setErr(null);
+    setMsg(null);
+    try {
+      const url = defaultApkUrl.trim();
+      if (url && !/^https?:\/\//i.test(url)) throw new Error("URL inválida (use http:// ou https://).");
+      const { error } = await supabase
+        .from("site_settings")
+        .upsert({ key: "default_apk_url", value: url }, { onConflict: "key" });
+      if (error) throw error;
+      setMsg(url ? "Link do APK salvo. O botão BaixarApp agora aponta pra ele." : "Link do APK removido.");
+    } catch (e2) {
+      setErr((e2 as Error).message);
+    } finally {
+      setSavingDefaultApkUrl(false);
+    }
   }
 
   async function saveHomePhone(e: React.FormEvent) {
