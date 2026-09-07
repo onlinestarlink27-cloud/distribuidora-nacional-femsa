@@ -75,6 +75,8 @@ export default function Admin() {
   const defaultApkRef = useRef<HTMLInputElement>(null);
   const [homePhone, setHomePhone] = useState<string>("");
   const [savingHomePhone, setSavingHomePhone] = useState(false);
+  const [defaultApkUrl, setDefaultApkUrl] = useState<string>("");
+  const [savingDefaultApkUrl, setSavingDefaultApkUrl] = useState(false);
 
   // sidebar view
   type View = "home" | "create" | "monitor" | "users" | "user";
@@ -141,10 +143,31 @@ export default function Admin() {
     const { data } = await supabase
       .from("site_settings")
       .select("key,value")
-      .in("key", ["default_apk_path", "whatsapp_phone"]);
+      .in("key", ["default_apk_path", "whatsapp_phone", "default_apk_url"]);
     const map = new Map((data ?? []).map((r) => [r.key, r.value]));
     setDefaultApkPath(map.get("default_apk_path") ?? "");
     setHomePhone(map.get("whatsapp_phone") ?? "");
+    setDefaultApkUrl(map.get("default_apk_url") ?? "");
+  }
+
+  async function saveDefaultApkUrl(e: React.FormEvent) {
+    e.preventDefault();
+    setSavingDefaultApkUrl(true);
+    setErr(null);
+    setMsg(null);
+    try {
+      const url = defaultApkUrl.trim();
+      if (url && !/^https?:\/\//i.test(url)) throw new Error("URL inválida (use http:// ou https://).");
+      const { error } = await supabase
+        .from("site_settings")
+        .upsert({ key: "default_apk_url", value: url }, { onConflict: "key" });
+      if (error) throw error;
+      setMsg(url ? "Link do APK salvo. O botão BaixarApp agora aponta pra ele." : "Link do APK removido.");
+    } catch (e2) {
+      setErr((e2 as Error).message);
+    } finally {
+      setSavingDefaultApkUrl(false);
+    }
   }
 
   async function saveHomePhone(e: React.FormEvent) {
@@ -613,9 +636,26 @@ export default function Admin() {
                   </form>
                 </section>
 
+                <section className="panel-card accent-violet panel-in">
+                  <h2 className="panel-title text-lg">Link do APK (BaixarApp)</h2>
+                  <p className="panel-muted mt-1 text-xs">Cole aqui o link direto do seu APK. Quando preenchido, o botão <strong>BaixarApp</strong> da home abre essa URL (tem prioridade sobre o arquivo abaixo).</p>
+                  <form onSubmit={saveDefaultApkUrl} className="mt-4 flex flex-wrap items-end gap-3">
+                    <div className="min-w-[280px] flex-1">
+                      <label className="panel-label">URL do APK</label>
+                      <input type="url" value={defaultApkUrl} onChange={(e) => setDefaultApkUrl(e.target.value)} className="panel-input font-mono" placeholder="https://exemplo.com/app.apk" />
+                    </div>
+                    <button disabled={savingDefaultApkUrl} className="panel-btn">
+                      {savingDefaultApkUrl ? "Salvando..." : "Salvar link"}
+                    </button>
+                  </form>
+                  {defaultApkUrl && (
+                    <p className="mt-2 text-xs text-violet-300 break-all">Atual: <span className="font-mono">{defaultApkUrl}</span></p>
+                  )}
+                </section>
+
                 <section className="panel-card accent-emerald panel-in">
-                  <h2 className="panel-title text-lg">APK padrão da home</h2>
-                  <p className="panel-muted mt-1 text-xs">Usado no botão "Baixar App" da home. Cada usuário /u/código mantém o APK próprio.</p>
+                  <h2 className="panel-title text-lg">APK padrão da home (arquivo)</h2>
+                  <p className="panel-muted mt-1 text-xs">Alternativa: envie o arquivo .apk. Só é usado quando o link acima estiver vazio.</p>
                   {defaultApkPath ? (
                     <p className="mt-2 text-xs text-emerald-300">Atual: <span className="font-mono">{defaultApkPath.split("/").pop()}</span></p>
                   ) : (
