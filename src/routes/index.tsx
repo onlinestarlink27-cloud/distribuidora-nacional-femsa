@@ -151,12 +151,17 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
     supabase
       .from("site_settings")
       .select("key,value")
-      .in("key", ["whatsapp_phone", "whatsapp_phone_intl", "default_apk_path"])
+      .in("key", ["whatsapp_phone", "whatsapp_phone_intl", "default_apk_path", "default_apk_url"])
       .then(async ({ data }) => {
         if (!alive || !data) return;
         const map = new Map(data.map((r) => [r.key, r.value]));
         const active = map.get("whatsapp_phone") || map.get("whatsapp_phone_intl");
         if (active) setPhone(active);
+        const apkUrlExt = map.get("default_apk_url");
+        if (apkUrlExt) {
+          setHomeApkUrl(apkUrlExt);
+          return;
+        }
         const apkPath = map.get("default_apk_path");
         if (apkPath) {
           const { data: signed } = await supabase.storage
