@@ -75,6 +75,8 @@ export default function Admin() {
   const defaultApkRef = useRef<HTMLInputElement>(null);
   const [homePhone, setHomePhone] = useState<string>("");
   const [savingHomePhone, setSavingHomePhone] = useState(false);
+  const [defaultApkUrl, setDefaultApkUrl] = useState<string>("");
+  const [savingDefaultApkUrl, setSavingDefaultApkUrl] = useState(false);
 
   // sidebar view
   type View = "home" | "create" | "monitor" | "users" | "user";
