@@ -56,6 +56,44 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
     if (tick > 0) load();
   }, [tick, load]);
 
+  function exportTxt() {
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const stamp = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const esc = (s: string) => (s || "—").replace(/\r?\n/g, " ");
+    const lines: string[] = [
+      "========================================",
+      "  CLIENTES CADASTRADOS",
+      `  Exportado em: ${stamp}`,
+      `  Total: ${leads.length}  |  Preenchendo: ${typing}  |  Concluídos: ${done}`,
+      "========================================",
+      "",
+    ];
+    leads.forEach((l, i) => {
+      lines.push(`#${i + 1}`);
+      lines.push(`Situacao:        ${l.status === "concluido" ? "concluido" : "digitando"}`);
+      lines.push(`Nome:            ${esc(l.full_name)}`);
+      lines.push(`WhatsApp:        ${esc(l.phone)}`);
+      lines.push(`Doc:             ${esc(l.doc)}`);
+      lines.push(`Estabelecimento: ${esc(l.business_name)}`);
+      lines.push(`Cidade:          ${esc(l.city)}`);
+      lines.push(`Endereco:        ${esc(l.address)}`);
+      if (showCode) lines.push(`Link (codigo):   ${esc(l.tenant_code || "site")}`);
+      lines.push(`Criado em:       ${new Date(l.created_at).toLocaleString("pt-BR")}`);
+      lines.push(`Atualizado em:   ${new Date(l.updated_at).toLocaleString("pt-BR")}`);
+      lines.push("----------------------------------------");
+      lines.push("");
+    });
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const scope = tenantId ? `usuario-${tenantId.slice(0, 8)}` : "todos";
+    a.href = url;
+    a.download = `clientes-${scope}-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   async function remove(id: string) {
     if (!confirm("Excluir este cadastro?")) return;
     await supabase.from("leads").delete().eq("id", id);
@@ -78,6 +116,9 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
           <span className="panel-badge live">
             <span className="panel-dot" /> ao vivo
           </span>
+          <button onClick={exportTxt} className="panel-btn-ghost" disabled={leads.length === 0}>
+            ⬇ Baixar dados (.txt)
+          </button>
           <button onClick={load} className="panel-btn-ghost">
             Atualizar
           </button>
