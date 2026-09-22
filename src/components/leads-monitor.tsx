@@ -116,6 +116,9 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
           <span className="panel-badge live">
             <span className="panel-dot" /> ao vivo
           </span>
+          <button onClick={exportTxt} className="panel-btn-ghost" disabled={leads.length === 0}>
+            ⬇ Baixar dados (.txt)
+          </button>
           <button onClick={load} className="panel-btn-ghost">
             Atualizar
           </button>
