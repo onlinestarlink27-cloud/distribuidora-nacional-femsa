@@ -358,7 +358,17 @@ export default function Admin() {
             active: fActive,
           },
         });
-        if (error) throw new Error(error.message);
+        if (error) {
+          let detail = error.message;
+          try {
+            const ctx = (error as { context?: Response }).context;
+            if (ctx && typeof ctx.json === "function") {
+              const b = await ctx.json();
+              if (b?.error) detail = b.error;
+            }
+          } catch { /* ignore */ }
+          throw new Error(detail);
+        }
         if (data && (data as { error?: string }).error) throw new Error((data as { error: string }).error);
 
         const link = getTenantPublicUrl(code);
