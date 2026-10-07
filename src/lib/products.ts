@@ -1,0 +1,48 @@
+import coca from "@/assets/p-coca.jpg";
+import fanta from "@/assets/p-fanta.jpg";
+import sprite from "@/assets/p-sprite.jpg";
+import water from "@/assets/p-water.jpg";
+import banner from "@/assets/bar-coca.jpg";
+import kitMadeira from "@/assets/kit-coca-madeira.jpg";
+import kit from "@/assets/kit-coca.jpg";
+
+const ASSETS: Record<string, string> = {
+  coca,
+  fanta,
+  sprite,
+  water,
+  banner,
+  kit,
+  kitmadeira: kitMadeira,
+  freezer: "/__l5e/assets-v1/69fe09bc-fdfc-4e96-af63-3435e2f8f931/freezer.jpg",
+};
+
+export const PRODUCT_CATEGORIES = [
+  "Refrigerantes",
+  "Sucos e Águas",
+  "Energéticos",
+  "Equipamentos",
+  "Material de divulgação",
+];
+
+export type Product = {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  price: number | null;
+  image_url: string;
+  sort_order: number;
+  active: boolean;
+};
+
+export function productImage(url: string): string {
+  if (!url) return coca;
+  if (url.startsWith("asset:")) return ASSETS[url.slice(6)] ?? coca;
+  return url;
+}
+
+export function formatPrice(p: number | null) {
+  if (p == null) return "";
+  return Number(p).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
