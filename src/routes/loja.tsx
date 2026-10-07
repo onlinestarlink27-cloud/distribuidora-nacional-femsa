@@ -13,7 +13,7 @@ export default function Loja() {
   const [loading, setLoading] = useState(true);
   const [cat, setCat] = useState("Todos");
   const [cart, setCart] = useState<Record<string, number>>({});
-  const [phone, setPhone] = useState("5583991296874");
+  const [phone, setPhone] = useState("");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -104,7 +104,7 @@ export default function Loja() {
         {shown.map((p) => (
           <article key={p.id} className="flex flex-col overflow-hidden rounded-lg bg-card shadow-sm ring-1 ring-border">
             <div className="aspect-square bg-card">
-              <img src={images[p.image_url] ?? productImage(p.image_url)} alt={p.name} loading="lazy" className="h-full w-full object-cover" />
+              <img src={images[p.image_url] ?? productImage(p.image_url)} alt={p.name} loading="lazy" width={768} height={768} className="h-full w-full object-contain" />
             </div>
             <div className="flex flex-1 flex-col p-3">
               <p className="text-primary text-[10px] font-bold uppercase tracking-normal">{p.category}</p>

@@ -39,6 +39,7 @@ export type Product = {
 
 export function productImage(url: string): string {
   if (!url) return coca;
+  if (url.startsWith("storage:")) return coca;
   if (url.startsWith("asset:")) return ASSETS[url.slice(6)] ?? coca;
   return url;
 }
@@ -53,5 +54,9 @@ export async function resolveProductImages(products: Product[]) {
   if (!paths.length) return {} as Record<string, string>;
   const { data, error } = await supabase.storage.from("product-images").createSignedUrls(paths, 3600);
   if (error) throw error;
-  return Object.fromEntries((data ?? []).filter(item => item.signedUrl).map(item => [`storage:${item.path}`, item.signedUrl]));
+  const resolved: Record<string, string> = {};
+  for (const item of data ?? []) {
+    if (item.path && item.signedUrl) resolved[`storage:${item.path}`] = item.signedUrl;
+  }
+  return resolved;
 }
