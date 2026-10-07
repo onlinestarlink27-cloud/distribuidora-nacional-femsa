@@ -1,10 +1,15 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { PRODUCT_CATEGORIES, formatPrice, productImage, type Product } from "@/lib/products";
+import { PRODUCT_CATEGORIES, formatPrice, productImage, resolveProductImages, type Product } from "@/lib/products";
+
+import { Button } from "@/components/ui/button";
+import { Pencil, Eye, EyeOff, Trash2 } from "lucide-react";
 
 const empty = { id: "", name: "", category: PRODUCT_CATEGORIES[0], description: "", price: "", image_url: "", sort_order: "0", active: true };
 
 export default function ProductsManager() {
+  const [images, setImages] = useState<Record<string, string>>({});
+  const [preview, setPreview] = useState("");
   const [list, setList] = useState<Product[]>([]);
   const [f, setF] = useState(empty);
   const [file, setFile] = useState<File | null>(null);
@@ -12,8 +17,18 @@ export default function ProductsManager() {
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
 
-  const load = () =>
-    supabase.from("products").select("*").order("sort_order").then(({ data }) => setList((data as Product[]) ?? []));
+  const load = async () => {
+    const { data, error } = await supabase.from("products").select("*").order("sort_order");
+    if (error) { setErr(error.message); return; }
+    const rows = (data as Product[]) ?? [];
+    setList(rows);
+    try { setImages(await resolveProductImages(rows)); } catch { setErr("Erro ao carregar fotos."); }
+  };
+  useEffect(() => {
+    if (!file) { setPreview(""); return; }
+    const url = URL.createObjectURL(file); setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
 
   useEffect(() => {
     load();
@@ -36,15 +51,17 @@ export default function ProductsManager() {
     e.preventDefault();
     setBusy(true); setErr(""); setMsg("");
     try {
+      if (!f.name.trim()) throw new Error("Informe o nome do produto.");
+      const parsedPrice = f.price.trim() === "" ? null : Number(f.price.replace(",", "."));
+      if (parsedPrice !== null && (!Number.isFinite(parsedPrice) || parsedPrice < 0)) throw new Error("Informe um preço válido, igual ou maior que zero.");
       let image_url = f.image_url;
       if (file) {
+        if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) throw new Error("Escolha uma imagem de até 10 MB.");
         const ext = file.name.split(".").pop() || "jpg";
         const path = `${crypto.randomUUID()}.${ext}`;
         const up = await supabase.storage.from("product-images").upload(path, file, { contentType: file.type });
         if (up.error) throw up.error;
-        const s = await supabase.storage.from("product-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
-        if (s.error) throw s.error;
-        image_url = s.data.signedUrl;
+        image_url = `storage:${path}`;
       }
       const price = f.price.trim() === "" ? null : Number(f.price.replace(",", "."));
       const row = { name: f.name.trim(), category: f.category, description: f.description.trim(), price, image_url, sort_order: Number(f.sort_order) || 0, active: f.active };
@@ -52,20 +69,22 @@ export default function ProductsManager() {
       if (res.error) throw res.error;
       setMsg(f.id ? "Produto atualizado!" : "Produto criado!");
       setF(empty); setFile(null); load();
-    } catch (e: any) {
-      setErr(e.message ?? "Erro ao salvar");
+    } catch (e: unknown) {
+      setErr(e instanceof Error ? e.message : "Erro ao salvar");
     } finally {
       setBusy(false);
     }
   };
 
   const toggle = async (p: Product) => {
-    await supabase.from("products").update({ active: !p.active }).eq("id", p.id);
+    const { error } = await supabase.from("products").update({ active: !p.active }).eq("id", p.id);
+    if (error) { setErr(error.message); return; }
     load();
   };
   const remove = async (p: Product) => {
     if (!confirm(`Excluir "${p.name}"?`)) return;
-    await supabase.from("products").delete().eq("id", p.id);
+    const { error } = await supabase.from("products").delete().eq("id", p.id);
+    if (error) { setErr(error.message); return; }
     load();
   };
 
@@ -73,34 +92,34 @@ export default function ProductsManager() {
     <div className="space-y-6">
       <section className="panel-card accent-red panel-in">
         <h2 className="panel-title text-lg">{f.id ? "Editar produto" : "Novo produto"}</h2>
-        <p className="panel-muted mt-1 text-xs">Os produtos aparecem na página "Começar a comprar" (/loja).</p>
+        <p className="panel-muted mt-1 text-xs"></p>
         {msg && <div className="panel-alert ok mt-3">{msg}</div>}
         {err && <div className="panel-alert bad mt-3">{err}</div>}
         <form onSubmit={save} className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div><label className="panel-label">Nome</label><input required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className="panel-input" /></div>
+          <div><label htmlFor="product-name" className="panel-label">Nome</label><input id="product-name" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className="panel-input" /></div>
           <div>
             <label className="panel-label">Categoria</label>
             <select value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })} className="panel-input">
               {PRODUCT_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
-          <div className="sm:col-span-2"><label className="panel-label">Descrição</label><input value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className="panel-input" /></div>
-          <div><label className="panel-label">Preço (R$) — deixe vazio para ocultar</label><input inputMode="decimal" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} className="panel-input" placeholder="Ex: 39,90" /></div>
+          <div className="sm:col-span-2"><label htmlFor="product-description" className="panel-label">Descrição</label><input id="product-description" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className="panel-input" /></div>
+          <div><label htmlFor="product-price" className="panel-label">Preço (R$) — deixe vazio para ocultar</label><input id="product-price" inputMode="decimal" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} className="panel-input" placeholder="Ex: 39,90" /></div>
           <div><label className="panel-label">Ordem de exibição</label><input type="number" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: e.target.value })} className="panel-input" /></div>
           <div className="sm:col-span-2">
-            <label className="panel-label">Foto</label>
+            <label htmlFor="product-photo" className="panel-label">Foto</label>
             <div className="flex items-center gap-3">
-              <img src={file ? URL.createObjectURL(file) : productImage(f.image_url)} alt="" className="h-16 w-16 rounded-lg object-cover" />
-              <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="panel-input" />
+              <img src={preview || images[f.image_url] || productImage(f.image_url)} alt="" className="h-16 w-16 rounded-lg object-cover" />
+              <input id="product-photo" key={f.id + msg} type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="panel-input" />
             </div>
           </div>
-          <label className="flex items-center gap-2 text-sm text-zinc-300">
+          <label className="flex items-center gap-2 text-sm text-primary-foreground">
             <input type="checkbox" checked={f.active} onChange={(e) => setF({ ...f, active: e.target.checked })} className="h-4 w-4 accent-red-600" />
             Visível na loja
           </label>
           <div className="flex gap-2 sm:col-span-2">
-            <button disabled={busy} className="panel-btn">{busy ? "Salvando..." : f.id ? "Salvar alterações" : "Adicionar produto"}</button>
-            {f.id && <button type="button" onClick={() => { setF(empty); setFile(null); }} className="panel-btn-ghost">Cancelar</button>}
+            <Button disabled={busy} className="panel-btn">{busy ? "Salvando..." : f.id ? "Salvar alterações" : "Adicionar produto"}</Button>
+            {f.id && <Button type="button" onClick={() => { setF(empty); setFile(null); }} className="panel-btn-ghost">Cancelar</Button>}
           </div>
         </form>
       </section>
@@ -109,15 +128,15 @@ export default function ProductsManager() {
         <h2 className="panel-title text-lg">Produtos ({list.length})</h2>
         <div className="mt-4 space-y-2">
           {list.map((p) => (
-            <div key={p.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/30 p-2">
-              <img src={productImage(p.image_url)} alt="" className="h-12 w-12 rounded-lg object-cover" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold text-zinc-100">{p.name} {!p.active && <span className="text-xs text-amber-400">(oculto)</span>}</p>
+            <div key={p.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted/10 p-2">
+              <img src={images[p.image_url] ?? productImage(p.image_url)} alt="" className="h-12 w-12 rounded-lg object-cover" />
+              <div className="min-w-[120px] flex-1">
+                <p className="truncate text-sm font-bold text-primary-foreground">{p.name} {!p.active && <span className="text-xs text-muted-foreground">(oculto)</span>}</p>
                 <p className="panel-muted text-xs">{p.category}{p.price != null ? ` · ${formatPrice(p.price)}` : ""}</p>
               </div>
-              <button onClick={() => edit(p)} className="panel-btn-ghost">Editar</button>
-              <button onClick={() => toggle(p)} className="panel-btn-ghost">{p.active ? "Ocultar" : "Mostrar"}</button>
-              <button onClick={() => remove(p)} className="panel-btn-ghost danger">Excluir</button>
+              <Button aria-label={`Editar ${p.name}`} title="Editar" size="icon" variant="ghost" onClick={() => edit(p)} className="panel-btn-ghost"><Pencil /></Button>
+              <Button aria-label={`${p.active ? "Ocultar" : "Mostrar"} ${p.name}`} title={p.active ? "Ocultar" : "Mostrar"} size="icon" variant="ghost" onClick={() => toggle(p)} className="panel-btn-ghost">{p.active ? <Eye /> : <EyeOff />}</Button>
+              <Button aria-label={`Excluir ${p.name}`} title="Excluir" size="icon" variant="ghost" onClick={() => remove(p)} className="panel-btn-ghost danger"><Trash2 /></Button>
             </div>
           ))}
         </div>

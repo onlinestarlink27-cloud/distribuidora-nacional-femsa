@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { getCustomerPanelUrl, getPublicOrigin, getTenantPublicUrl } from "@/lib/public-url";
 import LeadsMonitor from "@/components/leads-monitor";
+import ProductsManager from "@/components/products-manager";
 
 type Tenant = {
   id: string;
@@ -79,7 +80,7 @@ export default function Admin() {
   const [savingDefaultApkUrl, setSavingDefaultApkUrl] = useState(false);
 
   // sidebar view
-  type View = "home" | "create" | "monitor" | "users" | "user";
+  type View = "home" | "create" | "monitor" | "users" | "user" | "products";
   const [view, setView] = useState<View>("users");
 
   useEffect(() => {
@@ -587,6 +588,7 @@ export default function Admin() {
           </div>
 
           <div className="panel-nav-section">Gestão</div>
+          <NavBtn id="products" label="Produtos da loja" icon="M3 3h2l3 12h11l3-9H6M9 21h.01M19 21h.01" />
           <NavBtn id="create" label="Criar usuário" icon="M12 5v14M5 12h14" />
           <NavBtn id="monitor" label="Monitoramento" icon="M3 12l4-4 4 6 5-9 5 7" />
           <NavBtn id="users" label="Usuários criados" count={tenants.length} icon="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
@@ -630,6 +632,7 @@ export default function Admin() {
               </div>
             )}
 
+            {view === "products" && <ProductsManager />}
             {view === "home" && (
               <>
                 <section className="panel-card accent-amber panel-in">

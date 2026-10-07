@@ -5,6 +5,7 @@ import water from "@/assets/p-water.jpg";
 import banner from "@/assets/bar-coca.jpg";
 import kitMadeira from "@/assets/kit-coca-madeira.jpg";
 import kit from "@/assets/kit-coca.jpg";
+import { supabase } from "@/integrations/supabase/client";
 
 const ASSETS: Record<string, string> = {
   coca,
@@ -38,6 +39,7 @@ export type Product = {
 
 export function productImage(url: string): string {
   if (!url) return coca;
+  if (url.startsWith("storage:")) return coca;
   if (url.startsWith("asset:")) return ASSETS[url.slice(6)] ?? coca;
   return url;
 }
@@ -45,4 +47,16 @@ export function productImage(url: string): string {
 export function formatPrice(p: number | null) {
   if (p == null) return "";
   return Number(p).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+export async function resolveProductImages(products: Product[]) {
+  const paths = [...new Set(products.map(p => p.image_url).filter(url => url.startsWith("storage:")).map(url => url.slice(8)))];
+  if (!paths.length) return {} as Record<string, string>;
+  const { data, error } = await supabase.storage.from("product-images").createSignedUrls(paths, 3600);
+  if (error) throw error;
+  const resolved: Record<string, string> = {};
+  for (const item of data ?? []) {
+    if (item.path && item.signedUrl) resolved[`storage:${item.path}`] = item.signedUrl;
+  }
+  return resolved;
 }

@@ -10,6 +10,7 @@ import Admin from "./routes/admin";
 import TenantPage from "./routes/tenant";
 import Painel from "./routes/painel";
 import Cadastro from "./routes/cadastro";
+import Loja from "./routes/loja";
 
 function NotFound() {
   return (
@@ -60,7 +61,8 @@ const cadastroRoute = createRoute({
   component: Cadastro,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, adminRoute, painelRoute, tenantRoute, cadastroRoute]);
+const lojaRoute = createRoute({ getParentRoute: () => rootRoute, path: "/loja", component: Loja });
+const routeTree = rootRoute.addChildren([indexRoute, adminRoute, painelRoute, tenantRoute, cadastroRoute, lojaRoute]);
 
 
 export const router = createRouter({
