@@ -7,7 +7,11 @@ import kitMadeira from "@/assets/kit-coca-madeira.jpg";
 import kit from "@/assets/kit-coca.jpg";
 import { supabase } from "@/integrations/supabase/client";
 
+const catalogAssets = import.meta.glob<{ default: { url: string } }>("../assets/catalog/*.asset.json", { eager: true });
+const catalogImages = Object.fromEntries(Object.entries(catalogAssets).map(([path, asset]) => [path.split("/").pop()?.replace(".jpg.asset.json", ""), asset.default.url]));
+
 const ASSETS: Record<string, string> = {
+  ...catalogImages,
   coca,
   fanta,
   sprite,
@@ -21,7 +25,10 @@ const ASSETS: Record<string, string> = {
 export const PRODUCT_CATEGORIES = [
   "Refrigerantes",
   "Sucos e Águas",
+  "Chás",
+  "Isotônicos",
   "Energéticos",
+  "Cervejas",
   "Equipamentos",
   "Material de divulgação",
 ];
