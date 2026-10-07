@@ -135,12 +135,10 @@ type IndexProps = {
   tenantCode?: string | null;
 };
 
-export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, tenantName, tenantCode }: IndexProps = {}) {
+export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProps = {}) {
   useMobileFullscreen();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [phone, setPhone] = useState<string>(tenantPhone ?? "5583991296874");
-  const [homeApkUrl, setHomeApkUrl] = useState<string | null>(null);
-  const [homeApkVersion] = useState<string | null>(null);
 
   useEffect(() => {
     if (tenantPhone) {
@@ -151,33 +149,18 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
     supabase
       .from("site_settings")
       .select("key,value")
-      .in("key", ["whatsapp_phone", "whatsapp_phone_intl", "default_apk_path", "default_apk_url"])
-      .then(async ({ data }) => {
+      .in("key", ["whatsapp_phone", "whatsapp_phone_intl"])
+      .then(({ data }) => {
         if (!alive || !data) return;
         const map = new Map(data.map((r) => [r.key, r.value]));
         const active = map.get("whatsapp_phone") || map.get("whatsapp_phone_intl");
         if (active) setPhone(active);
-        const apkUrlExt = map.get("default_apk_url");
-        if (apkUrlExt) {
-          setHomeApkUrl(apkUrlExt);
-          return;
-        }
-        const apkPath = map.get("default_apk_path");
-        if (apkPath) {
-          const { data: signed } = await supabase.storage
-            .from("apks")
-            .createSignedUrl(apkPath, 60 * 60);
-          if (alive && signed?.signedUrl) setHomeApkUrl(signed.signedUrl);
-        }
       });
     return () => {
       alive = false;
     };
   }, [tenantPhone]);
 
-  const apkUrl = tenantApkUrl ?? homeApkUrl;
-  const apkAvailable = Boolean(apkUrl);
-  const apkVersion = tenantApkVersion ?? homeApkVersion;
 
   const WHATS_MESSAGE = tenantName
     ? `Olá ${tenantName}! Tenho interesse no programa Coca-Cola e gostaria de receber os equipamentos para o meu estabelecimento. Poderia me enviar mais informações, por favor?`
@@ -291,17 +274,7 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
               <Icon d={I.whats} className="h-5 w-5" />
               Falar no WhatsApp
             </a>
-            {apkUrl && (
-              <a
-                href={apkUrl}
-                download
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border-2 border-neutral-900 bg-neutral-900 py-4 text-[14px] font-black uppercase tracking-wider text-white shadow-md transition hover:brightness-110"
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-                Baixar App{apkVersion ? ` v${apkVersion}` : ""}
-              </a>
-            )}
-            <div className="mt-4 overflow-hidden rounded-lg border border-neutral-200 bg-white">
+                        <div className="mt-4 overflow-hidden rounded-lg border border-neutral-200 bg-white">
               <div className="flex items-center gap-2 border-b border-neutral-200 bg-neutral-50 px-3 py-2">
                 <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5" style={{ color: RED }}><path d="M12 8v5l3 2M12 22a10 10 0 100-20 10 10 0 000 20z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
                 <p className="text-[11px] font-black uppercase tracking-wider text-neutral-700">Como funciona o programa</p>
@@ -559,17 +532,7 @@ export default function Index({ tenantPhone, tenantApkUrl, tenantApkVersion, ten
               <Icon d={I.whats} className="h-5 w-5" />
               Chamar no WhatsApp
             </a>
-            {apkUrl && (
-              <a
-                href={apkUrl}
-                download
-                className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-white bg-white px-8 py-4 text-[14px] font-black uppercase tracking-wider text-neutral-900 shadow-lg transition hover:brightness-95"
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-                Baixar App{apkVersion ? ` v${apkVersion}` : ""}
-              </a>
-            )}
-          </div>
+                      </div>
         </div>
       </section>
 
