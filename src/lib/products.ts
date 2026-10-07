@@ -21,7 +21,10 @@ const ASSETS: Record<string, string> = {
 export const PRODUCT_CATEGORIES = [
   "Refrigerantes",
   "Sucos e Águas",
+  "Chás",
+  "Isotônicos",
   "Energéticos",
+  "Cervejas",
   "Equipamentos",
   "Material de divulgação",
 ];
