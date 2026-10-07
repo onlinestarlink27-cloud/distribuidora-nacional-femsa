@@ -1,0 +1,1 @@
+CREATE POLICY "public read store payment settings" ON public.site_settings FOR SELECT TO anon, authenticated USING (key = 'store_payment_settings');

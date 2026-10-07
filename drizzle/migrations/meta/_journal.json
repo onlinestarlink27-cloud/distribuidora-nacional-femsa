@@ -15,6 +15,13 @@
       "when": 1791366003626,
       "tag": "0001_product_image_reads_and_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791407453481,
+      "tag": "0002_manual_store_payment_settings",
+      "breakpoints": true
     }
   ]
 }
