@@ -8,6 +8,8 @@ import conveniencia from "@/assets/bar-coca.jpg";
 import lanchonete from "@/assets/padaria-coca.jpg";
 import { supabase } from "@/integrations/supabase/client";
 import { useMobileFullscreen } from "@/hooks/use-mobile-fullscreen";
+import { Button } from "@/components/ui/button";
+import { ShoppingCart } from "lucide-react";
 
 const RED = "#C8102E";
 const RED_DARK = "#7A0A1C";
@@ -569,6 +571,9 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
       </footer>
 
       {/* MOBILE STICKY CTA */}
+      <Button asChild className="fixed inset-x-3 bottom-[132px] z-50 h-11 bg-primary text-primary-foreground font-black uppercase sm:inset-x-auto sm:bottom-20 sm:right-6">
+        <a href="/loja"><ShoppingCart />Começar a comprar</a>
+      </Button>
       <a
         href={WHATS}
         target="_blank"

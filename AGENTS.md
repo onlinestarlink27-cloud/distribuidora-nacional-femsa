@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep product data and image resolution in a shared products module so the storefront and admin use the same catalog.
+- Store uploaded product image paths, not long-lived signed URLs; generate temporary read URLs under product-aware storage policies.
