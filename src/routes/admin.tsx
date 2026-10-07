@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getCustomerPanelUrl, getPublicOrigin, getTenantPublicUrl } from "@/lib/public-url";
 import LeadsMonitor from "@/components/leads-monitor";
 import ProductsManager from "@/components/products-manager";
+import StorePaymentsManager from "@/components/store-payments-manager";
 
 type Tenant = {
   id: string;
@@ -632,7 +633,7 @@ export default function Admin() {
               </div>
             )}
 
-            {view === "products" && <ProductsManager />}
+            {view === "products" && <div className="space-y-6"><ProductsManager /><StorePaymentsManager /></div>}
             {view === "home" && (
               <>
                 <section className="panel-card accent-amber panel-in">
