@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { PRODUCT_CATEGORIES, formatPrice, productImage, type Product } from "@/lib/products";
+import { PRODUCT_CATEGORIES, formatPrice, productImage, resolveProductImages, type Product } from "@/lib/products";
 
-const RED = "#E30613";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, ShoppingCart, Plus, Minus, X } from "lucide-react";
 
 export default function Loja() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [images, setImages] = useState<Record<string, string>>({});
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [cat, setCat] = useState("Todos");
   const [cart, setCart] = useState<Record<string, number>>({});
@@ -14,16 +17,16 @@ export default function Loja() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const load = () =>
-      supabase
-        .from("products")
-        .select("*")
-        .eq("active", true)
-        .order("sort_order")
-        .then(({ data }) => {
-          setProducts((data as Product[]) ?? []);
-          setLoading(false);
-        });
+    let alive = true;
+    const load = async () => {
+      const { data, error } = await supabase.from("products").select("*").eq("active", true).order("sort_order");
+      if (!alive) return;
+      if (error) { setError("Não foi possível carregar os produtos."); setLoading(false); return; }
+      const rows = (data as Product[]) ?? [];
+      setProducts(rows); setError(""); setLoading(false);
+      try { const resolved = await resolveProductImages(rows); if (alive) setImages(resolved); }
+      catch { if (alive) setError("Algumas fotos não carregaram. Tente atualizar a página."); }
+    };
     load();
     supabase
       .from("site_settings")
@@ -35,7 +38,10 @@ export default function Loja() {
       .channel("loja-products")
       .on("postgres_changes", { event: "*", schema: "public", table: "products" }, load)
       .subscribe();
+    const refresh = setInterval(load, 50 * 60 * 1000);
     return () => {
+      alive = false;
+      clearInterval(refresh);
       supabase.removeChannel(ch);
     };
   }, []);
@@ -63,57 +69,59 @@ export default function Loja() {
 
   const finish = () => {
     const lines = items.map((p) => `• ${cart[p.id]}x ${p.name}${p.price != null ? ` (${formatPrice(p.price)})` : ""}`);
+    if (!phone.replace(/\D/g, "")) { setError("Contato indisponível no momento."); return; }
     const msg = `Olá! Quero fazer este pedido:\n\n${lines.join("\n")}${total > 0 ? `\n\nTotal estimado: ${formatPrice(total)}` : ""}`;
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    window.open(`https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <main className="min-h-screen bg-neutral-50 pb-28">
-      <header className="sticky top-0 z-40 text-white shadow-lg" style={{ backgroundColor: RED }}>
+    <main className="min-h-screen bg-muted pb-28">
+      <header className="sticky top-0 z-40 bg-primary text-primary-foreground shadow-lg">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <Link to="/" className="text-sm font-bold opacity-90 hover:opacity-100">← Início</Link>
-          <h1 className="text-lg font-black uppercase tracking-wider">Loja Coca-Cola</h1>
-          <button onClick={() => setOpen(true)} className="rounded-full bg-white/20 px-3 py-1 text-sm font-bold">
-            🛒 {totalQty}
-          </button>
+          <Link to="/" className="text-sm font-bold opacity-90 hover:opacity-100"><ArrowLeft className="inline h-4 w-4" /> Início</Link>
+          <h1 className="text-lg font-black uppercase tracking-normal">Loja Coca-Cola</h1>
+          <Button onClick={() => setOpen(true)} className="rounded-md bg-primary-foreground/20 px-3 py-1 text-sm font-bold">
+            <ShoppingCart /> {totalQty}
+          </Button>
         </div>
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3">
           {cats.map((c) => (
-            <button
+            <Button
               key={c}
               onClick={() => setCat(c)}
-              className={`whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold uppercase transition ${cat === c ? "bg-white text-red-600" : "bg-white/15 text-white"}`}
+              className={`whitespace-nowrap rounded-md px-4 py-1.5 text-xs font-bold uppercase transition ${cat === c ? "bg-card text-primary" : "bg-primary-foreground/15 text-primary-foreground"}`}
             >
               {c}
-            </button>
+            </Button>
           ))}
         </div>
       </header>
 
       <section className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 py-6 sm:grid-cols-3 lg:grid-cols-4">
-        {loading && <p className="col-span-full text-center text-neutral-500">Carregando produtos...</p>}
-        {!loading && shown.length === 0 && <p className="col-span-full text-center text-neutral-500">Nenhum produto disponível.</p>}
+        {error && <p role="alert" className="col-span-full text-destructive">{error}</p>}
+        {loading && <p className="col-span-full text-center text-muted-foreground">Carregando produtos...</p>}
+        {!loading && shown.length === 0 && <p className="col-span-full text-center text-muted-foreground">Nenhum produto disponível.</p>}
         {shown.map((p) => (
-          <article key={p.id} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-neutral-200">
-            <div className="aspect-square bg-white">
-              <img src={productImage(p.image_url)} alt={p.name} loading="lazy" className="h-full w-full object-cover" />
+          <article key={p.id} className="flex flex-col overflow-hidden rounded-lg bg-card shadow-sm ring-1 ring-border">
+            <div className="aspect-square bg-card">
+              <img src={images[p.image_url] ?? productImage(p.image_url)} alt={p.name} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div className="flex flex-1 flex-col p-3">
-              <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: RED }}>{p.category}</p>
-              <h2 className="mt-0.5 text-sm font-black leading-tight text-neutral-900">{p.name}</h2>
-              {p.description && <p className="mt-1 text-xs text-neutral-500">{p.description}</p>}
-              {p.price != null && <p className="mt-2 text-base font-black text-neutral-900">{formatPrice(p.price)}</p>}
+              <p className="text-primary text-[10px] font-bold uppercase tracking-normal">{p.category}</p>
+              <h2 className="mt-0.5 text-sm font-black leading-tight text-foreground">{p.name}</h2>
+              {p.description && <p className="mt-1 text-xs text-muted-foreground">{p.description}</p>}
+              {p.price != null && <p className="mt-2 text-base font-black text-foreground">{formatPrice(p.price)}</p>}
               <div className="mt-auto pt-3">
                 {cart[p.id] ? (
-                  <div className="flex items-center justify-between rounded-xl border-2 px-2 py-1" style={{ borderColor: RED }}>
-                    <button onClick={() => add(p.id, -1)} className="px-2 text-lg font-black" style={{ color: RED }}>−</button>
+                  <div className="flex items-center justify-between rounded-lg border-2 border-primary px-2 py-1">
+                    <Button aria-label={`Diminuir ${p.name}`} variant="ghost" size="icon" onClick={() => add(p.id, -1)} className="px-2 text-lg font-black"><Minus /></Button>
                     <span className="font-black">{cart[p.id]}</span>
-                    <button onClick={() => add(p.id, 1)} className="px-2 text-lg font-black" style={{ color: RED }}>+</button>
+                    <Button aria-label={`Aumentar ${p.name}`} variant="ghost" size="icon" onClick={() => add(p.id, 1)} className="px-2 text-lg font-black"><Plus /></Button>
                   </div>
                 ) : (
-                  <button onClick={() => add(p.id, 1)} className="w-full rounded-xl py-2 text-xs font-black uppercase text-white" style={{ backgroundColor: RED }}>
+                  <Button onClick={() => add(p.id, 1)} className="w-full bg-primary rounded-lg py-2 text-xs font-black uppercase text-primary-foreground">
                     Adicionar
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -122,47 +130,47 @@ export default function Loja() {
       </section>
 
       {totalQty > 0 && (
-        <button
+        <Button
           onClick={() => setOpen(true)}
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-md items-center justify-between rounded-xl px-5 py-4 text-sm font-black uppercase text-white shadow-2xl"
-          style={{ backgroundColor: RED }}
+          className="bg-primary fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-md items-center justify-between rounded-lg px-5 py-4 text-sm font-black uppercase text-primary-foreground shadow-2xl"
+         
         >
           <span>Ver carrinho ({totalQty})</span>
           <span>{total > 0 ? formatPrice(total) : "→"}</span>
-        </button>
+        </Button>
       )}
 
       {open && (
-        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 sm:items-center" onClick={() => setOpen(false)}>
-          <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-5 sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-foreground/50 sm:items-center" onClick={() => setOpen(false)}>
+          <div role="dialog" aria-modal="true" aria-label="Seu pedido" className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-t-lg bg-card p-5 sm:rounded-lg" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-black">Seu pedido</h3>
-              <button onClick={() => setOpen(false)} className="text-neutral-500">✕</button>
+              <Button aria-label="Fechar carrinho" variant="ghost" size="icon" onClick={() => setOpen(false)} className="text-muted-foreground"><X /></Button>
             </div>
             {items.length === 0 ? (
-              <p className="py-6 text-center text-neutral-500">Carrinho vazio.</p>
+              <p className="py-6 text-center text-muted-foreground">Carrinho vazio.</p>
             ) : (
               <ul className="mt-4 space-y-3">
                 {items.map((p) => (
                   <li key={p.id} className="flex items-center gap-3">
-                    <img src={productImage(p.image_url)} alt="" className="h-12 w-12 rounded-lg object-cover" />
-                    <div className="flex-1 text-sm font-bold">{p.name}</div>
-                    <button onClick={() => add(p.id, -1)} className="px-2 font-black" style={{ color: RED }}>−</button>
+                    <img src={images[p.image_url] ?? productImage(p.image_url)} alt="" className="h-12 w-12 rounded-lg object-cover" />
+                    <div className="min-w-0 flex-1 text-sm font-bold">{p.name}</div>
+                    <Button aria-label={`Diminuir ${p.name}`} variant="ghost" size="icon" onClick={() => add(p.id, -1)} className="px-2 font-black"><Minus /></Button>
                     <span className="w-5 text-center font-black">{cart[p.id]}</span>
-                    <button onClick={() => add(p.id, 1)} className="px-2 font-black" style={{ color: RED }}>+</button>
+                    <Button aria-label={`Aumentar ${p.name}`} variant="ghost" size="icon" onClick={() => add(p.id, 1)} className="px-2 font-black"><Plus /></Button>
                   </li>
                 ))}
               </ul>
             )}
             {total > 0 && <p className="mt-4 text-right font-black">Total: {formatPrice(total)}</p>}
-            <button
+            <Button
               disabled={items.length === 0}
               onClick={finish}
-              className="mt-5 w-full rounded-xl py-4 text-sm font-black uppercase text-white disabled:opacity-50"
-              style={{ backgroundColor: "#25D366" }}
+              className="bg-primary mt-5 h-12 w-full rounded-lg py-4 text-sm font-black uppercase text-primary-foreground disabled:opacity-50"
+              
             >
               Finalizar pedido no WhatsApp
-            </button>
+            </Button>
           </div>
         </div>
       )}
