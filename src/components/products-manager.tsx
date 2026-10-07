@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { PRODUCT_CATEGORIES, formatPrice, productImage, resolveProductImages, type Product } from "@/lib/products";
 
 import { Button } from "@/components/ui/button";
+import { isWebUrl } from "@/lib/store-payments";
 import { Pencil, Eye, EyeOff, Trash2 } from "lucide-react";
 
 const empty = { id: "", name: "", category: PRODUCT_CATEGORIES[0], description: "", price: "", image_url: "", sort_order: "0", active: true };
@@ -55,6 +56,7 @@ export default function ProductsManager() {
       const parsedPrice = f.price.trim() === "" ? null : Number(f.price.replace(",", "."));
       if (parsedPrice !== null && (!Number.isFinite(parsedPrice) || parsedPrice < 0)) throw new Error("Informe um preço válido, igual ou maior que zero.");
       let image_url = f.image_url;
+      if (!file && image_url && !image_url.startsWith("asset:") && !image_url.startsWith("storage:") && !isWebUrl(image_url)) throw new Error("Informe uma URL de imagem começando com https:// ou http://.");
       if (file) {
         if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) throw new Error("Escolha uma imagem de até 10 MB.");
         const ext = file.name.split(".").pop() || "jpg";
@@ -106,11 +108,14 @@ export default function ProductsManager() {
           <div><label htmlFor="product-price" className="panel-label">Preço (R$) — deixe vazio para ocultar</label><input id="product-price" inputMode="decimal" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} className="panel-input" placeholder="Ex: 39,90" /></div>
           <div><label htmlFor="product-order" className="panel-label">Ordem de exibição</label><input id="product-order" type="number" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: e.target.value })} className="panel-input" /></div>
           <div className="sm:col-span-2">
+             <label htmlFor="product-photo-url" className="panel-label">Link da imagem (URL)</label>
+             <input id="product-photo-url" type="url" value={f.image_url.startsWith("asset:") || f.image_url.startsWith("storage:") ? "" : f.image_url} placeholder="https://exemplo.com/foto.jpg" onChange={(e) => { setF({ ...f, image_url: e.target.value }); setFile(null); }} className="panel-input mb-3" />
             <label htmlFor="product-photo" className="panel-label">Foto</label>
             <div className="flex items-center gap-3">
               <img src={preview || images[f.image_url] || productImage(f.image_url)} alt="" className="h-16 w-16 rounded-lg object-cover" />
               <input id="product-photo" key={f.id + msg} type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="panel-input min-w-0" />
             </div>
+             <p className="panel-muted mt-2 text-xs">Envie uma foto ou use seu link direto de imagem. Um arquivo escolhido tem prioridade sobre o link.</p>
           </div>
           <label className="flex items-center gap-2 text-sm text-primary-foreground">
             <input type="checkbox" checked={f.active} onChange={(e) => setF({ ...f, active: e.target.checked })} className="h-4 w-4 accent-red-600" />
