@@ -7,11 +7,12 @@ import { emptyPayments, isWebUrl, loadStorePayments, PAYMENT_SETTINGS_KEY } from
 export default function StorePaymentsManager() {
   const [settings, setSettings] = useState({ ...emptyPayments });
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   useEffect(() => {
-    loadStorePayments().then(setSettings).catch(() => setError("Não foi possível carregar os pagamentos. Reabra esta aba para tentar novamente.")).finally(() => setLoading(false));
+    loadStorePayments().then(data => { setSettings(data); setLoaded(true); }).catch(() => setError("Não foi possível carregar os pagamentos. Reabra esta aba para tentar novamente.")).finally(() => setLoading(false));
   }, []);
   async function save(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(""); setMessage("");
@@ -39,7 +40,7 @@ export default function StorePaymentsManager() {
       <div><label htmlFor="boleto-url" className="panel-label">Link para emitir ou consultar boleto</label><input id="boleto-url" type="url" className="panel-input" placeholder="https://" value={settings.boletoUrl} onChange={e => setSettings({ ...settings, boletoUrl: e.target.value })} /></div>
       <p className="panel-muted text-xs sm:col-span-2">Use um link que emita o boleto correto para cada compra, não um boleto fixo reutilizado para vários pedidos.</p>
       <div className="sm:col-span-2"><label htmlFor="payment-instructions" className="panel-label">Orientações de pagamento (opcional)</label><textarea id="payment-instructions" rows={3} maxLength={2000} className="panel-input" value={settings.instructions} onChange={e => setSettings({ ...settings, instructions: e.target.value })} /></div>
-      <Button type="submit" disabled={busy || loading || (!!error && loading)} className="panel-btn sm:col-span-2"><Save />{busy ? "Salvando..." : loading ? "Carregando..." : "Salvar pagamentos"}</Button>
+      <Button type="submit" disabled={busy || loading || !loaded} className="panel-btn sm:col-span-2"><Save />{busy ? "Salvando..." : loading ? "Carregando..." : "Salvar pagamentos"}</Button>
     </form>
   </section>;
 }
