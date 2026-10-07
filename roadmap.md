@@ -1,4 +1,6 @@
 # Loja
+- [ ] Ampliar catálogo com as marcas e apresentações identificáveis na imagem enviada, sem alterar produtos personalizados.
+- [ ] Conferir fotos, busca e carrinho dos produtos adicionados.
 - [x] Conectar botão inicial, loja e aba de produtos do admin.
 - [x] Validar cadastro, edição, foto, visibilidade e exclusão de produtos com uma sessão admin.
 - [x] Validar carrinho e página no celular e computador.
