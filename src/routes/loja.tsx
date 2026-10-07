@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { PRODUCT_CATEGORIES, formatPrice, productImage, resolveProductImages, type Product } from "@/lib/products";
-
+import { emptyPayments, loadStorePayments } from "@/lib/store-payments";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ShoppingCart, Plus, Minus, X } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2 } from "lucide-react";
 
 export default function Loja() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -12,9 +13,14 @@ export default function Loja() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [cat, setCat] = useState("Todos");
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("catalog");
   const [cart, setCart] = useState<Record<string, number>>({});
   const [phone, setPhone] = useState("");
   const [open, setOpen] = useState(false);
+  const [payments, setPayments] = useState({ ...emptyPayments });
+  const [paymentError, setPaymentError] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -28,152 +34,116 @@ export default function Loja() {
       catch { if (alive) setError("Algumas fotos não carregaram. Tente atualizar a página."); }
     };
     load();
-    supabase
-      .from("site_settings")
-      .select("value")
-      .eq("key", "whatsapp_phone")
-      .maybeSingle()
-      .then(({ data }) => data?.value && setPhone(data.value));
-    const ch = supabase
-      .channel("loja-products")
-      .on("postgres_changes", { event: "*", schema: "public", table: "products" }, load)
-      .subscribe();
+    supabase.from("site_settings").select("value").eq("key", "whatsapp_phone").maybeSingle().then(({ data }) => { if (alive && data?.value) setPhone(data.value); });
+    const ch = supabase.channel("loja-products").on("postgres_changes", { event: "*", schema: "public", table: "products" }, load).subscribe();
     const refresh = setInterval(load, 50 * 60 * 1000);
-    return () => {
-      alive = false;
-      clearInterval(refresh);
-      supabase.removeChannel(ch);
-    };
+    return () => { alive = false; clearInterval(refresh); supabase.removeChannel(ch); };
   }, []);
 
-  const cats = useMemo(() => {
-    const used = new Set(products.map((p) => p.category));
-    const ordered = PRODUCT_CATEGORIES.filter((c) => used.has(c));
-    used.forEach((c) => !ordered.includes(c) && ordered.push(c));
-    return ["Todos", ...ordered];
-  }, [products]);
+  useEffect(() => {
+    if (!open) return;
+    let alive = true;
+    setPaymentError(""); setCopied(false); setPayments({ ...emptyPayments });
+    loadStorePayments().then(data => { if (alive) setPayments(data); }).catch(() => { if (alive) setPaymentError("Não foi possível consultar os pagamentos. Confirme pelo WhatsApp."); });
+    return () => { alive = false; };
+  }, [open]);
 
-  const shown = cat === "Todos" ? products : products.filter((p) => p.category === cat);
-  const items = products.filter((p) => cart[p.id]);
+  const cats = useMemo(() => {
+    const used = new Set(products.map(p => p.category));
+    return ["Todos", ...PRODUCT_CATEGORIES.filter(c => used.has(c)), ...[...used].filter(c => !PRODUCT_CATEGORIES.includes(c))];
+  }, [products]);
+  const shown = useMemo(() => {
+    const rows = products.filter(p => (cat === "Todos" || p.category === cat) && `${p.name} ${p.description}`.toLocaleLowerCase("pt-BR").includes(search.toLocaleLowerCase("pt-BR").trim()));
+    if (sort === "name") rows.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    if (sort === "price") rows.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+    return rows;
+  }, [products, cat, search, sort]);
+  const items = products.filter(p => cart[p.id]);
   const totalQty = items.reduce((s, p) => s + cart[p.id], 0);
   const total = items.reduce((s, p) => s + (p.price ?? 0) * cart[p.id], 0);
-
-  const add = (id: string, d: number) =>
-    setCart((c) => {
-      const n = Math.max(0, (c[id] ?? 0) + d);
-      const next = { ...c };
-      if (n === 0) delete next[id];
-      else next[id] = n;
-      return next;
-    });
-
+  const needsQuote = items.some(p => p.price == null);
+  const canPay = items.length > 0 && !needsQuote && total > 0;
+  const hasPayments = payments.pixKey || payments.paymentUrl || payments.boletoUrl;
+  const add = (id: string, delta: number) => setCart(c => {
+    const next = { ...c }; const n = Math.max(0, (c[id] ?? 0) + delta);
+    if (n === 0) delete next[id]; else next[id] = n;
+    return next;
+  });
   const finish = () => {
-    const lines = items.map((p) => `• ${cart[p.id]}x ${p.name}${p.price != null ? ` (${formatPrice(p.price)})` : ""}`);
-    if (!phone.replace(/\D/g, "")) { setError("Contato indisponível no momento."); return; }
-    const msg = `Olá! Quero fazer este pedido:\n\n${lines.join("\n")}${total > 0 ? `\n\nTotal estimado: ${formatPrice(total)}` : ""}`;
+    if (!phone.replace(/\D/g, "")) { setPaymentError("Contato indisponível no momento."); return; }
+    const lines = items.map(p => `• ${cart[p.id]}x ${p.name}${p.price != null ? ` (${formatPrice(p.price)})` : " (a consultar)"}`);
+    const msg = `Olá! Quero confirmar este pedido:\n\n${lines.join("\n")}${total > 0 ? `\n\n${needsQuote ? "Subtotal dos itens com preço" : "Total dos produtos"}: ${formatPrice(total)}` : ""}\n\nQuero confirmar disponibilidade, entrega e pagamento.`;
     window.open(`https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
   };
+  async function copyPix() {
+    try { await navigator.clipboard.writeText(payments.pixKey); setCopied(true); }
+    catch { setPaymentError("Não foi possível copiar. Selecione e copie a chave Pix abaixo."); }
+  }
 
-  return (
-    <main className="min-h-screen bg-muted pb-28">
-      <header className="sticky top-0 z-40 bg-primary text-primary-foreground shadow-lg">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <Link to="/" className="text-sm font-bold opacity-90 hover:opacity-100"><ArrowLeft className="inline h-4 w-4" /> Início</Link>
-          <h1 className="text-lg font-black uppercase tracking-normal">Loja Coca-Cola</h1>
-          <Button onClick={() => setOpen(true)} className="rounded-md bg-primary-foreground/20 px-3 py-1 text-sm font-bold">
-            <ShoppingCart /> {totalQty}
-          </Button>
+  return <main className="min-h-screen bg-muted pb-28">
+    <header className="border-b border-border bg-card">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
+        <Link to="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Voltar ao início</span></Link>
+        <span className="text-lg font-black text-primary">Coca-Cola <span className="font-normal text-foreground">| Loja</span></span>
+        <Button variant="outline" aria-label={`Abrir carrinho, ${totalQty} itens`} onClick={() => setOpen(true)}><ShoppingCart /><span>{totalQty}</span></Button>
+      </div>
+    </header>
+    <section className="bg-foreground text-background">
+      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
+        <p className="mb-3 text-xs font-bold uppercase text-background/65">Bebidas · Equipamentos · Divulgação</p>
+        <h1 className="text-3xl font-black sm:text-5xl">Loja Coca-Cola</h1>
+        <p className="mt-3 max-w-xl text-sm text-background/80 sm:text-base">Os clássicos da sua geladeira. Tudo para o seu negócio.</p>
+      </div>
+    </section>
+    <div className="sticky top-0 z-30 border-b border-border bg-card">
+      <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3 sm:px-8">
+        {cats.map(c => <Button key={c} variant={cat === c ? "default" : "ghost"} aria-pressed={cat === c} onClick={() => setCat(c)} size="sm" className="shrink-0">{c}</Button>)}
+      </div>
+    </div>
+    <section className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div><h2 className="text-xl font-bold">{cat === "Todos" ? "Nosso catálogo" : cat}</h2><p className="mt-1 text-xs text-muted-foreground">{loading ? "Carregando..." : `${shown.length} produtos`}</p></div>
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+          <div className="relative min-w-0 flex-1 sm:w-64"><Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" /><input aria-label="Buscar produtos" value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar produtos" className="h-10 w-full rounded-md border border-input bg-card pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-ring" /></div>
+          <select aria-label="Ordenar produtos" value={sort} onChange={e => setSort(e.target.value)} className="h-10 rounded-md border border-input bg-card px-2 text-xs"><option value="catalog">Ordem do catálogo</option><option value="name">Nome A–Z</option><option value="price">Menor preço</option></select>
         </div>
-        <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3">
-          {cats.map((c) => (
-            <Button
-              key={c}
-              onClick={() => setCat(c)}
-              className={`whitespace-nowrap rounded-md px-4 py-1.5 text-xs font-bold uppercase transition ${cat === c ? "bg-card text-primary" : "bg-primary-foreground/15 text-primary-foreground"}`}
-            >
-              {c}
-            </Button>
-          ))}
-        </div>
-      </header>
-
-      <section className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 py-6 sm:grid-cols-3 lg:grid-cols-4">
-        {error && <p role="alert" className="col-span-full text-destructive">{error}</p>}
-        {loading && <p className="col-span-full text-center text-muted-foreground">Carregando produtos...</p>}
-        {!loading && shown.length === 0 && <p className="col-span-full text-center text-muted-foreground">Nenhum produto disponível.</p>}
-        {shown.map((p) => (
-          <article key={p.id} className="flex flex-col overflow-hidden rounded-lg bg-card shadow-sm ring-1 ring-border">
-            <div className="aspect-square bg-card">
-              <img src={images[p.image_url] ?? productImage(p.image_url)} alt={p.name} loading="lazy" width={768} height={768} className="h-full w-full object-contain" />
+      </div>
+      {error && <p role="alert" className="mb-4 text-destructive">{error}</p>}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+        {loading && Array.from({ length: 8 }, (_, i) => <div key={i} className="aspect-[3/4] animate-pulse rounded-lg bg-border motion-reduce:animate-none" />)}
+        {!loading && shown.length === 0 && <div className="col-span-full py-16 text-center text-muted-foreground"><Package className="mx-auto mb-3 h-8 w-8" />Nenhum produto encontrado.</div>}
+        {shown.map(p => <article key={p.id} className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-lg">
+          <div className="aspect-square overflow-hidden bg-card p-3 sm:p-5"><img src={images[p.image_url] ?? productImage(p.image_url)} alt={p.name} loading="lazy" width={768} height={768} onError={e => { if (e.currentTarget.src !== productImage("")) e.currentTarget.src = productImage(""); }} className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none" /></div>
+          <div className="flex flex-1 flex-col border-t border-border p-3 sm:p-4">
+            <p className="text-[10px] font-semibold uppercase text-primary">{p.category}</p>
+            <h3 className="mt-2 min-h-10 break-words text-sm font-bold leading-5 sm:text-base">{p.name}</h3>
+            {p.description && <p className="mt-1 text-xs leading-5 text-muted-foreground">{p.description}</p>}
+            <div className="mt-auto pt-4"><p className={`mb-3 ${p.price != null ? "text-lg font-black" : "text-sm font-semibold text-muted-foreground"}`}>{p.price != null ? formatPrice(p.price) : "Preço sob consulta"}</p>
+              {cart[p.id] ? <div className="flex h-10 items-center justify-between rounded-md border border-primary"><Button aria-label={`Diminuir ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, -1)}><Minus /></Button><span className="text-sm font-bold">{cart[p.id]}</span><Button aria-label={`Aumentar ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, 1)}><Plus /></Button></div> : <Button onClick={() => add(p.id, 1)} className="h-10 w-full text-xs sm:text-sm"><Plus />Adicionar</Button>}
             </div>
-            <div className="flex flex-1 flex-col p-3">
-              <p className="text-primary text-[10px] font-bold uppercase tracking-normal">{p.category}</p>
-              <h2 className="mt-0.5 text-sm font-black leading-tight text-foreground">{p.name}</h2>
-              {p.description && <p className="mt-1 text-xs text-muted-foreground">{p.description}</p>}
-              {p.price != null && <p className="mt-2 text-base font-black text-foreground">{formatPrice(p.price)}</p>}
-              <div className="mt-auto pt-3">
-                {cart[p.id] ? (
-                  <div className="flex items-center justify-between rounded-lg border-2 border-primary px-2 py-1">
-                    <Button aria-label={`Diminuir ${p.name}`} variant="ghost" size="icon" onClick={() => add(p.id, -1)} className="px-2 text-lg font-black"><Minus /></Button>
-                    <span className="font-black">{cart[p.id]}</span>
-                    <Button aria-label={`Aumentar ${p.name}`} variant="ghost" size="icon" onClick={() => add(p.id, 1)} className="px-2 text-lg font-black"><Plus /></Button>
-                  </div>
-                ) : (
-                  <Button onClick={() => add(p.id, 1)} className="w-full bg-primary rounded-lg py-2 text-xs font-black uppercase text-primary-foreground">
-                    Adicionar
-                  </Button>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      {totalQty > 0 && (
-        <Button
-          onClick={() => setOpen(true)}
-          className="bg-primary fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-md items-center justify-between rounded-lg px-5 py-4 text-sm font-black uppercase text-primary-foreground shadow-2xl"
-         
-        >
-          <span>Ver carrinho ({totalQty})</span>
-          <span>{total > 0 ? formatPrice(total) : "→"}</span>
-        </Button>
-      )}
-
-      {open && (
-        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-foreground/50 sm:items-center" onClick={() => setOpen(false)}>
-          <div role="dialog" aria-modal="true" aria-label="Seu pedido" className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-t-lg bg-card p-5 sm:rounded-lg" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-black">Seu pedido</h3>
-              <Button aria-label="Fechar carrinho" variant="ghost" size="icon" onClick={() => setOpen(false)} className="text-muted-foreground"><X /></Button>
-            </div>
-            {items.length === 0 ? (
-              <p className="py-6 text-center text-muted-foreground">Carrinho vazio.</p>
-            ) : (
-              <ul className="mt-4 space-y-3">
-                {items.map((p) => (
-                  <li key={p.id} className="flex items-center gap-3">
-                    <img src={images[p.image_url] ?? productImage(p.image_url)} alt="" className="h-12 w-12 rounded-lg object-cover" />
-                    <div className="min-w-0 flex-1 text-sm font-bold">{p.name}</div>
-                    <Button aria-label={`Diminuir ${p.name}`} variant="ghost" size="icon" onClick={() => add(p.id, -1)} className="px-2 font-black"><Minus /></Button>
-                    <span className="w-5 text-center font-black">{cart[p.id]}</span>
-                    <Button aria-label={`Aumentar ${p.name}`} variant="ghost" size="icon" onClick={() => add(p.id, 1)} className="px-2 font-black"><Plus /></Button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {total > 0 && <p className="mt-4 text-right font-black">Total: {formatPrice(total)}</p>}
-            <Button
-              disabled={items.length === 0}
-              onClick={finish}
-              className="bg-primary mt-5 h-12 w-full rounded-lg py-4 text-sm font-black uppercase text-primary-foreground disabled:opacity-50"
-              
-            >
-              Finalizar pedido no WhatsApp
-            </Button>
           </div>
-        </div>
-      )}
-    </main>
-  );
+        </article>)}
+      </div>
+    </section>
+    {totalQty > 0 && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-5 py-3 shadow-lg"><div className="mx-auto flex max-w-7xl items-center justify-between gap-3"><div><p className="text-xs text-muted-foreground">{totalQty} {totalQty === 1 ? "item" : "itens"} no pedido</p><p className="font-black">{total > 0 ? formatPrice(total) : "Sob consulta"}{needsQuote && total > 0 && <span className="ml-2 text-xs font-normal text-muted-foreground">+ itens a consultar</span>}</p></div><Button onClick={() => setOpen(true)} className="h-11"><ShoppingCart />Ver pedido<ArrowUpRight /></Button></div></div>}
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg p-5 sm:p-6">
+        <DialogTitle className="text-xl font-black tracking-normal">Seu pedido</DialogTitle>
+        <DialogDescription>{totalQty} {totalQty === 1 ? "item selecionado" : "itens selecionados"}</DialogDescription>
+        {items.length === 0 ? <p className="py-8 text-center text-muted-foreground">Seu carrinho está vazio.</p> : <>
+          <ul className="divide-y divide-border">{items.map(p => <li key={p.id} className="flex flex-wrap items-center gap-3 py-3"><img src={images[p.image_url] ?? productImage(p.image_url)} alt="" className="h-14 w-14 rounded-md object-contain" /><div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold">{p.name}</p><p className="mt-1 text-xs text-muted-foreground">{p.price == null ? "Sob consulta" : formatPrice(p.price * cart[p.id])}</p></div><div className="flex items-center"><Button aria-label={`Diminuir ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, -1)}><Minus /></Button><span className="w-6 text-center text-sm font-bold">{cart[p.id]}</span><Button aria-label={`Aumentar ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, 1)}><Plus /></Button><Button aria-label={`Remover ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, -cart[p.id])}><Trash2 className="text-muted-foreground" /></Button></div></li>)}</ul>
+          <div className="border-t border-border pt-4"><div className="flex justify-between gap-3 font-bold"><span>{needsQuote ? "Subtotal informado" : "Total dos produtos"}</span><span>{total > 0 ? formatPrice(total) : "Sob consulta"}</span></div><p className="mt-2 text-xs text-muted-foreground">Confirme disponibilidade e valor da entrega antes de pagar.{needsQuote && " Há produtos com preço sob consulta."}</p></div>
+          {canPay && hasPayments && <section className="space-y-3 border-t border-border pt-4"><h3 className="flex items-center gap-2 font-bold"><CreditCard className="h-4 w-4" />Formas de pagamento</h3>
+            {payments.pixKey && <div className="border-l-2 border-primary pl-3"><div className="flex items-center justify-between"><strong className="text-sm">Pix</strong><Button size="sm" variant="outline" onClick={copyPix}><Copy />{copied ? "Copiado" : "Copiar chave"}</Button></div><p className="mt-2 break-all text-sm">{payments.pixKey}</p><p className="mt-1 text-xs text-muted-foreground">Beneficiário: {payments.beneficiary}</p></div>}
+            {payments.paymentUrl && <Button asChild variant="outline" className="w-full"><a href={payments.paymentUrl} target="_blank" rel="noopener noreferrer"><CreditCard />Abrir link de pagamento<ArrowUpRight /></a></Button>}
+            {payments.boletoUrl && <Button asChild variant="outline" className="w-full"><a href={payments.boletoUrl} target="_blank" rel="noopener noreferrer"><Barcode />Abrir boleto<ArrowUpRight /></a></Button>}
+            <p className="text-xs leading-5 text-muted-foreground">Confira o beneficiário e o valor antes de pagar. O site não confirma o pagamento automaticamente. Envie seu pedido e comprovante pelo WhatsApp.</p>
+            {payments.instructions && <p className="whitespace-pre-wrap break-words text-sm">{payments.instructions}</p>}
+          </section>}
+          {paymentError && <p role="alert" className="text-sm text-destructive">{paymentError}</p>}
+          <Button onClick={finish} className="h-11 w-full"><MessageCircle />{canPay && hasPayments ? "Enviar pedido e comprovante" : "Confirmar pedido no WhatsApp"}</Button>
+        </>}
+      </DialogContent>
+    </Dialog>
+  </main>;
 }
