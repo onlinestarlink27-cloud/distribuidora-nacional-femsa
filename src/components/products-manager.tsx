@@ -92,25 +92,24 @@ export default function ProductsManager() {
     <div className="space-y-6">
       <section className="panel-card accent-red panel-in">
         <h2 className="panel-title text-lg">{f.id ? "Editar produto" : "Novo produto"}</h2>
-        <p className="panel-muted mt-1 text-xs"></p>
         {msg && <div className="panel-alert ok mt-3">{msg}</div>}
         {err && <div className="panel-alert bad mt-3">{err}</div>}
         <form onSubmit={save} className="mt-4 grid gap-3 sm:grid-cols-2">
           <div><label htmlFor="product-name" className="panel-label">Nome</label><input id="product-name" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className="panel-input" /></div>
           <div>
-            <label className="panel-label">Categoria</label>
-            <select value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })} className="panel-input">
+            <label htmlFor="product-category" className="panel-label">Categoria</label>
+            <select id="product-category" value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })} className="panel-input">
               {PRODUCT_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           <div className="sm:col-span-2"><label htmlFor="product-description" className="panel-label">Descrição</label><input id="product-description" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className="panel-input" /></div>
           <div><label htmlFor="product-price" className="panel-label">Preço (R$) — deixe vazio para ocultar</label><input id="product-price" inputMode="decimal" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} className="panel-input" placeholder="Ex: 39,90" /></div>
-          <div><label className="panel-label">Ordem de exibição</label><input type="number" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: e.target.value })} className="panel-input" /></div>
+          <div><label htmlFor="product-order" className="panel-label">Ordem de exibição</label><input id="product-order" type="number" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: e.target.value })} className="panel-input" /></div>
           <div className="sm:col-span-2">
             <label htmlFor="product-photo" className="panel-label">Foto</label>
             <div className="flex items-center gap-3">
               <img src={preview || images[f.image_url] || productImage(f.image_url)} alt="" className="h-16 w-16 rounded-lg object-cover" />
-              <input id="product-photo" key={f.id + msg} type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="panel-input" />
+              <input id="product-photo" key={f.id + msg} type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="panel-input min-w-0" />
             </div>
           </div>
           <label className="flex items-center gap-2 text-sm text-primary-foreground">
