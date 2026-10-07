@@ -1,43 +1,27 @@
+# Loja "Começar a comprar" + catálogo editável no admin
 
-## O que vou fazer
+## O que o cliente vai ver
+- Na tela inicial, um botão vermelho **"Começar a comprar"** junto aos botões de WhatsApp e Cadastro (celular e computador).
+- O botão abre a nova página **Loja** (`/loja`) com:
+  - Filtro por categoria: Refrigerantes, Sucos e Águas, Energéticos, Equipamentos (freezer expositor, kit mesa e cadeira), Material de divulgação (banner, placas).
+  - Card de cada produto com foto, nome, descrição, preço (opcional) e botão "Adicionar".
+  - Carrinho simples; ao finalizar, abre o WhatsApp com a lista de itens e quantidades já escrita.
+- Visual no estilo atual da home (vermelho Coca-Cola).
 
-### 1. Redesign dos painéis `/admin` e `/painel` (tema dark premium)
-Refazer o visual mantendo 100% da lógica atual (login, criação de tenants, upload de APK, edição, realtime, edge function). Só muda a camada de apresentação.
+## Produtos já cadastrados de início
+Coca-Cola (lata, 600ml, 1L, 2L), Coca-Cola Zero, Fanta Laranja, Fanta Uva, Fanta Guaraná, Sprite, Kuat, Schweppes, Del Valle, Crystal (água), Powerade, Monster, Freezer expositor, Kit mesa e cadeira, Kit mesa de madeira, Banner, Placa de fachada. Fotos dos equipamentos usam as imagens que já existem no projeto; as bebidas recebem imagens geradas.
 
-- **Fundo dark**: gradiente escuro (`#0a0a0f` → `#12121a`) com blobs coloridos desfocados animados (blur + pulse) ao fundo.
-- **Cards coloridos animados**: cada card de tenant/seção com borda gradiente (vermelho Coca → âmbar → magenta), glow no hover, leve `translateY` e transição suave. Animação de entrada `fade+slide` escalonada.
-- **Header sticky** com logo, email do usuário e botão sair em pill.
-- **Formulários** em cards glassmorphism (`backdrop-blur`, borda sutil branca/10, inputs escuros com foco vermelho).
-- **Badges de status** (Ativo/Inativo) coloridos, botões primários com gradiente vermelho e sombra glow.
-- **Mensagens de sucesso/erro** em toast-card animado com ícone.
-- Tipografia display para títulos, mono para códigos/links.
-- Mantém 100% responsivo.
+## No painel admin
+Nova aba na lateral **"Produtos da loja"**:
+- Lista de todos os produtos com editar, ativar/ocultar e excluir.
+- Criar produto: nome, categoria, descrição, preço, foto (upload), ordem de exibição.
+- Mudanças aparecem na loja na hora.
 
-Arquivos: `src/routes/admin.tsx`, `src/routes/painel.tsx`, e algumas keyframes/utilities em `src/styles.css` (blob, glow, gradient-border).
-
-### 2. Fullscreen automático no mobile (site público)
-No `src/routes/index.tsx` e `src/routes/tenant.tsx`, adicionar:
-- Meta tags PWA-like no `index.html`: `apple-mobile-web-app-capable`, `mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style=black-translucent`, `theme-color`.
-- Hook que, ao detectar mobile + primeira interação do usuário (toque na tela), chama `document.documentElement.requestFullscreen()` automaticamente. Navegadores móveis exigem gesto do usuário — não dá pra abrir fullscreen "no load puro", então disparo no primeiro `touchstart`/`click` (transparente pro usuário).
-- Fallback silencioso se o browser recusar (ex.: iOS Safari não suporta Fullscreen API — nesse caso as meta tags PWA já dão efeito de tela cheia quando o site é adicionado à home).
-
-### 3. Verificação completa do sistema
-Rodar, antes de entregar:
-- `tsgo` (typecheck) + build para garantir 0 erros.
-- Checar via `supabase--read_query` que RLS de `tenants`, storage `apks` e `has_role` estão ok.
-- Testar via Playwright headless: abrir `/`, `/admin` (login com `empresaonline43@gmail.com`), criar tenant fake, abrir `/u/<code>`, clicar no botão BaixarApp e conferir que baixa (status 200). Screenshots em cada passo.
-- Confirmar meta tags e comportamento fullscreen no viewport mobile.
-
-### O que NÃO vou mexer
-- Lógica de auth, edge function, migrations de dados, schema do banco.
-- Landing page pública (só adiciono o hook de fullscreen + meta tags).
-- Cores/branding do site público — o redesign dark é só nos painéis admin/painel.
+Nada mais do site é alterado.
 
 ## Detalhes técnicos
-
-- Animações via CSS puro (keyframes já existem no `styles.css`, adiciono `blob-float`, `glow-pulse`, `card-in`).
-- Tokens semânticos: adiciono `--panel-bg`, `--panel-card`, `--panel-border`, `--panel-glow` no `:root` (ou escopados em `.panel-dark`) pra não vazar dark no site público.
-- Fullscreen API: `element.requestFullscreen({ navigationUI: 'hide' })` com try/catch.
-- Meta tags novas ficam no `index.html` — seguras, não afetam SEO.
-
-Confirma que posso seguir?
+- Tabela `products` (name, category, description, price numeric nullable, image_url, sort_order, active) com GRANTs, RLS: leitura pública só de `active = true`; escrita só admin via `has_role`.
+- Bucket público `product-images` com upload só para admin.
+- Seed com os produtos acima; imagens das bebidas em `src/assets` ou storage.
+- Nova rota `/loja` registrada no router; carrinho em estado local; WhatsApp usa `whatsapp_phone` de `site_settings`.
+- Nova seção em `src/routes/admin.tsx` na sidebar existente, com Realtime.
