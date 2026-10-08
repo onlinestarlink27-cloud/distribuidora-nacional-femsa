@@ -1,0 +1,3 @@
+CREATE POLICY "Public read chosen home image setting" ON public.site_settings FOR SELECT TO anon, authenticated USING (key = 'home_image');
+CREATE POLICY "Admins manage home images" ON storage.objects FOR ALL TO authenticated USING (bucket_id = 'home-images' AND public.has_role(auth.uid(), 'admin'::public.app_role)) WITH CHECK (bucket_id = 'home-images' AND public.has_role(auth.uid(), 'admin'::public.app_role));
+CREATE POLICY "Visitors read chosen home image" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'home-images' AND EXISTS (SELECT 1 FROM public.site_settings s WHERE s.key = 'home_image' AND s.value = 'storage:' || name));
