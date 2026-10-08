@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useMobileFullscreen } from "@/hooks/use-mobile-fullscreen";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart } from "lucide-react";
+import { HOME_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
 
 const RED = "#C8102E";
 const RED_DARK = "#7A0A1C";
@@ -141,6 +142,17 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
   useMobileFullscreen();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [phone, setPhone] = useState<string>(tenantPhone ?? "5583991296874");
+  const [homeImage, setHomeImage] = useState("");
+
+  useEffect(() => {
+    let alive = true;
+    const refresh = () => loadHomeImage().then(image => { if (alive) setHomeImage(image.url); }).catch(() => {});
+    void refresh();
+    const channel = supabase.channel("home-image-settings").on("postgres_changes", { event: "*", schema: "public", table: "site_settings", filter: `key=eq.${HOME_IMAGE_KEY}` }, refresh).subscribe();
+    const timer = setInterval(refresh, 45 * 60 * 1000);
+    window.addEventListener("focus", refresh);
+    return () => { alive = false; clearInterval(timer); window.removeEventListener("focus", refresh); void supabase.removeChannel(channel); };
+  }, []);
 
   useEffect(() => {
     if (tenantPhone) {
@@ -236,8 +248,9 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
           {/* Center: image with badge */}
           <div className="relative order-1 flex items-center justify-center lg:order-none">
             <img
-              src={kit}
-              alt="Kit Coca-Cola: mesa e cadeiras de madeira com freezer vertical"
+              src={homeImage || kit}
+              alt={homeImage ? "Imagem da tela inicial" : "Kit Coca-Cola: mesa e cadeiras de madeira com freezer vertical"}
+              onError={() => setHomeImage("")}
               width={1408}
               height={1200}
               className="h-auto w-full max-w-[360px] object-contain sm:max-w-[520px]"

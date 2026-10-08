@@ -1,4 +1,6 @@
 # Loja
+- [ ] Permitir trocar a imagem inicial pelo admin e verificar a foto salva na home.
+- [ ] Adicionar Pagar nos produtos usando os pagamentos manuais configurados e verificar o fluxo.
 - [x] Ampliar catálogo: 59 produtos novos com fotos reais, preservando preços e itens personalizados.
 - [x] Conferir 80 itens, fotos públicas, filtros e carrinho dos produtos adicionados; sem erros de execução.
 - [ ] Burn da referência: falta uma foto individual verificável e confirmação do volume da embalagem; não substituir por outra marca.

@@ -22,6 +22,13 @@
       "when": 1791407453481,
       "tag": "0002_manual_store_payment_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791452067992,
+      "tag": "0003_home_image_settings_and_storage",
+      "breakpoints": true
     }
   ]
 }

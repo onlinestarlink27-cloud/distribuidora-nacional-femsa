@@ -69,6 +69,10 @@ export default function Loja() {
     if (n === 0) delete next[id]; else next[id] = n;
     return next;
   });
+  const payProduct = (id: string) => {
+    setCart(c => ({ ...c, [id]: c[id] || 1 }));
+    setOpen(true);
+  };
   const finish = () => {
     if (!phone.replace(/\D/g, "")) { setPaymentError("Contato indisponível no momento."); return; }
     const lines = items.map(p => `• ${cart[p.id]}x ${p.name}${p.price != null ? ` (${formatPrice(p.price)})` : " (a consultar)"}`);
@@ -120,6 +124,7 @@ export default function Loja() {
             {p.description && <p className="mt-1 text-xs leading-5 text-muted-foreground">{p.description}</p>}
             <div className="mt-auto pt-4"><p className={`mb-3 ${p.price != null ? "text-lg font-black" : "text-sm font-semibold text-muted-foreground"}`}>{p.price != null ? formatPrice(p.price) : "Preço sob consulta"}</p>
               {cart[p.id] ? <div className="flex h-10 items-center justify-between rounded-md border border-primary"><Button aria-label={`Diminuir ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, -1)}><Minus /></Button><span className="text-sm font-bold">{cart[p.id]}</span><Button aria-label={`Aumentar ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, 1)}><Plus /></Button></div> : <Button onClick={() => add(p.id, 1)} className="h-10 w-full text-xs sm:text-sm"><Plus />Adicionar</Button>}
+              <Button variant="outline" className="mt-2 h-10 w-full text-xs sm:text-sm" aria-label={`Pagar ${p.name}`} onClick={() => payProduct(p.id)}><CreditCard />Pagar</Button>
             </div>
           </div>
         </article>)}
@@ -140,6 +145,7 @@ export default function Loja() {
             <p className="text-xs leading-5 text-muted-foreground">Confira o beneficiário e o valor antes de pagar. O site não confirma o pagamento automaticamente. Envie seu pedido e comprovante pelo WhatsApp.</p>
             {payments.instructions && <p className="whitespace-pre-wrap break-words text-sm">{payments.instructions}</p>}
           </section>}
+          {!paymentError && (!canPay || !hasPayments) && <p className="text-xs text-muted-foreground">{needsQuote ? "Confirme o preço pelo WhatsApp para receber os dados de pagamento." : "Solicite os dados de pagamento pelo WhatsApp."}</p>}
           {paymentError && <p role="alert" className="text-sm text-destructive">{paymentError}</p>}
           <Button onClick={finish} className="h-11 w-full"><MessageCircle />{canPay && hasPayments ? "Enviar pedido e comprovante" : "Confirmar pedido no WhatsApp"}</Button>
         </>}

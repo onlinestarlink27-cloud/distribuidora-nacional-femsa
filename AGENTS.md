@@ -13,3 +13,4 @@
 - Resolve seeded catalog photos through CDN asset pointers in the shared product module; stable asset keys keep catalog data independent of delivery URLs.
 - Store uploaded product image paths, not long-lived signed URLs; generate temporary read URLs under product-aware storage policies.
 - Store manual checkout settings as one public allowlisted site_settings entry with admin-only writes; never infer payment confirmation or process money from these settings.
+- Store the chosen homepage image in an allowlisted site_settings entry and resolve uploaded paths with temporary URLs through a shared helper; only the selected upload is publicly readable.

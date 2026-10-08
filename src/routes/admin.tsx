@@ -5,6 +5,7 @@ import { getCustomerPanelUrl, getPublicOrigin, getTenantPublicUrl } from "@/lib/
 import LeadsMonitor from "@/components/leads-monitor";
 import ProductsManager from "@/components/products-manager";
 import StorePaymentsManager from "@/components/store-payments-manager";
+import HomeImageManager from "@/components/home-image-manager";
 
 type Tenant = {
   id: string;
@@ -595,7 +596,7 @@ export default function Admin() {
           <NavBtn id="users" label="Usuários criados" count={tenants.length} icon="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
 
           <div className="panel-nav-section">Configurações</div>
-          <NavBtn id="home" label="Home (APK + WhatsApp)" icon="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4v-6H10v6H6a2 2 0 01-2-2z" />
+          <NavBtn id="home" label="Tela inicial" icon="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4v-6H10v6H6a2 2 0 01-2-2z" />
 
           <div className="mt-auto space-y-2 pt-4">
             <button onClick={() => navigate({ to: "/" })} className="panel-btn-ghost w-full">Ir para o site</button>
@@ -636,6 +637,7 @@ export default function Admin() {
             {view === "products" && <div className="space-y-6"><ProductsManager /><StorePaymentsManager /></div>}
             {view === "home" && (
               <>
+                <HomeImageManager />
                 <section className="panel-card accent-amber panel-in">
                   <h2 className="panel-title text-lg">Telefone WhatsApp da home</h2>
                   <p className="panel-muted mt-1 text-xs">Usado no botão flutuante e nos CTAs de WhatsApp na página inicial (/).</p>
