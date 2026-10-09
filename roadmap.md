@@ -1,6 +1,6 @@
 # Loja
-- [ ] Permitir trocar a imagem inicial pelo admin e verificar a foto salva na home.
-- [ ] Adicionar Pagar nos produtos usando os pagamentos manuais configurados e verificar o fluxo.
+- [x] Permitir trocar a imagem inicial pelo admin; conferir upload, URL, releitura, home pública e restauração; dados originais restaurados.
+- [x] Adicionar Pagar nos produtos; conferir Pix copiado, link aberto, quantidades e total no celular/computador; itens sem preço exigem consulta.
 - [x] Ampliar catálogo: 59 produtos novos com fotos reais, preservando preços e itens personalizados.
 - [x] Conferir 80 itens, fotos públicas, filtros e carrinho dos produtos adicionados; sem erros de execução.
 - [ ] Burn da referência: falta uma foto individual verificável e confirmação do volume da embalagem; não substituir por outra marca.
@@ -11,3 +11,4 @@
 - [x] Configurar Pix, link de pagamento e boleto manualmente no admin e exibir no carrinho.
 - [x] Validar edição, preços, carrinho, chave Pix e links com sessão admin; restaurar dados após testes.
 - [ ] Alerta de fotos públicas: aguarda aprovação para reconhecer como intencional o acesso apenas às imagens de produtos ativos.
+- [ ] Alerta da foto inicial pública: aguarda aprovação para reconhecer como intencional o acesso apenas ao upload escolhido; upload desmarcado teve leitura pública negada no teste.
