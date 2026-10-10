@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { selectedHomePath } from "./selected-path.ts";
 
 // Public endpoint: accepts no file path and signs only the admin-selected photo.
 Deno.serve(async (req) => {
@@ -17,8 +18,8 @@ Deno.serve(async (req) => {
     if (error) return reply({ error: "Não foi possível consultar a foto." }, 503);
     const value = data?.value ?? "";
     if (!value.startsWith("storage:")) return reply({ url: "", value });
-    const path = value.slice(8);
-    if (!/^home\/[0-9a-f-]+\.(jpg|png|webp)$/i.test(path)) return reply({ error: "Foto inválida." }, 400);
+    const path = selectedHomePath(value);
+    if (!path) return reply({ error: "Foto inválida." }, 400);
     const signed = await client.storage.from("home-images").createSignedUrl(path, 3600);
     if (signed.error) return reply({ error: "Não foi possível carregar a foto." }, 503);
     return reply({ url: signed.data.signedUrl, value });

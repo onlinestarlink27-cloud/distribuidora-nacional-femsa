@@ -11,4 +11,4 @@
 - [x] Configurar Pix, link de pagamento e boleto manualmente no admin e exibir no carrinho.
 - [x] Validar edição, preços, carrinho, chave Pix e links com sessão admin; restaurar dados após testes.
 - [ ] Alerta de fotos públicas: aguarda aprovação para reconhecer como intencional o acesso apenas às imagens de produtos ativos.
-- [ ] Corrigir o alerta da foto inicial mantendo uploads privados e entregando somente a foto escolhida por URL temporária; validar exibição pública e bloqueio de acesso direto.
+- [x] Corrigir o alerta da foto inicial: removida leitura pública direta; serviço entrega somente a foto escolhida com URL temporária. Exibição pública e bloqueio de caminhos arbitrários verificados; conta atual não permite repetir teste de upload admin.
