@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Visitors read chosen home image" ON storage.objects;

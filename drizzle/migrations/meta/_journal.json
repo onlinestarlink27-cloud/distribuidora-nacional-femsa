@@ -29,6 +29,13 @@
       "when": 1791452067992,
       "tag": "0003_home_image_settings_and_storage",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791592393009,
+      "tag": "0004_private_home_image_reads",
+      "breakpoints": true
     }
   ]
 }

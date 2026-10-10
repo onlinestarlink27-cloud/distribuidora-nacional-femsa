@@ -8,9 +8,10 @@ export async function resolveHomeImage(value: string): Promise<string> {
   if (!value) return "";
   if (isWebUrl(value)) return value;
   if (!value.startsWith("storage:")) return "";
-  const { data, error } = await supabase.storage.from(HOME_IMAGE_BUCKET).createSignedUrl(value.slice(8), 3600);
+  const { data, error } = await supabase.functions.invoke("home-image-url", { body: {} });
   if (error) throw error;
-  return data.signedUrl;
+  if (data?.error) throw new Error(data.error);
+  return data?.value === value && typeof data?.url === "string" ? data.url : "";
 }
 
 export async function loadHomeImage() {
