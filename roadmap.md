@@ -1,4 +1,5 @@
 # Loja
+- [ ] Ampliar somente a foto principal, preservando proporção e qualidade; verificar exibição pública em telas largas e estreitas.
 - [x] Aplicar 73 preços por fardo da lista enviada; conferir todos os valores e quantidades; dois fardos Coca-Cola 350ml totalizam R$ 79,00 no pedido. Itens sem valor informado preservados.
 - [x] Permitir trocar a imagem inicial pelo admin; conferir upload, URL, releitura, home pública e restauração; dados originais restaurados.
 - [x] Adicionar Pagar nos produtos; conferir Pix copiado, link aberto, quantidades e total no celular/computador; itens sem preço exigem consulta.

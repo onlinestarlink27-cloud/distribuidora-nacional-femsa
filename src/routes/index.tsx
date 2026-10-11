@@ -217,9 +217,9 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
       {/* HERO */}
       <section id="top" className="relative overflow-hidden bg-white">
         <div className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 bg-gradient-to-l from-red-50/40 to-transparent" />
-        <div className="mx-auto grid max-w-[1400px] items-center gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1fr_auto_400px] lg:gap-6 lg:px-10 lg:py-16">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(340px,1fr)] lg:gap-x-10 lg:gap-y-6 lg:px-10 lg:py-10">
           {/* Left: copy + benefits */}
-          <div className="relative z-10 order-2 text-center lg:order-none lg:text-left">
+          <div className="relative z-10 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-1 lg:text-left">
             <span
               className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-wider"
               style={{ borderColor: RED, color: RED }}
@@ -246,17 +246,17 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
           </div>
 
           {/* Center: image with badge */}
-          <div className="relative order-1 flex items-center justify-center lg:order-none">
+          <div className="relative order-1 flex w-full min-w-0 items-center justify-center lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <img
               src={homeImage || kit}
               alt={homeImage ? "Imagem da tela inicial" : "Kit Coca-Cola: mesa e cadeiras de madeira com freezer vertical"}
               onError={() => setHomeImage("")}
               width={1408}
               height={1200}
-              className="h-auto w-full max-w-[360px] object-contain sm:max-w-[520px]"
+              className="h-auto w-full object-contain"
             />
             <div
-              className="absolute left-1 top-1 grid h-20 w-20 place-items-center rounded-full border-[3px] bg-white text-center shadow-xl sm:left-4 sm:top-4 sm:h-32 sm:w-32 lg:h-40 lg:w-40"
+              className="absolute left-1 top-1 grid h-20 w-20 place-items-center rounded-full border-[3px] bg-white text-center shadow-xl sm:left-4 sm:top-4 sm:h-24 sm:w-24"
               style={{ borderColor: RED }}
             >
               <div className="px-2">
@@ -274,7 +274,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
           {/* Right: form */}
           <div
             id="form"
-            className="relative z-10 order-3 rounded-2xl border border-neutral-200 bg-white p-5 text-center shadow-[0_20px_60px_-20px_rgba(0,0,0,0.15)] sm:p-6 lg:order-none lg:text-left"
+            className="relative z-10 order-3 rounded-2xl border border-neutral-200 bg-white p-5 text-center shadow-[0_20px_60px_-20px_rgba(0,0,0,0.15)] sm:p-6 lg:order-none lg:col-start-2 lg:row-start-2 lg:text-left"
           >
             <p className="text-[18px] font-black leading-tight text-neutral-900 sm:text-[20px]">Solicite o seu kit</p>
             <p className="text-[18px] font-black leading-tight sm:text-[20px]" style={{ color: RED }}>direto no WhatsApp</p>
