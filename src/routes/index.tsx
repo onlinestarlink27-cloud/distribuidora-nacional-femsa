@@ -583,38 +583,24 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
         </div>
       </footer>
 
-      {/* MOBILE STICKY CTA */}
-      <Button asChild className="fixed inset-x-3 bottom-[132px] z-50 h-11 bg-primary text-primary-foreground font-black uppercase sm:inset-x-auto sm:bottom-20 sm:right-6">
-        <a href="/loja"><ShoppingCart />Começar a comprar</a>
-      </Button>
-      <a
-        href={WHATS}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed inset-x-3 bottom-3 z-50 flex items-center justify-center gap-2 rounded-xl py-4 text-[14px] font-black uppercase tracking-wider text-white shadow-2xl transition active:scale-[0.98] sm:hidden"
-        style={{ backgroundColor: RED, boxShadow: "0 10px 30px -5px rgba(227,6,19,0.55)" }}
-      >
-        <Icon d={I.whats} className="h-5 w-5" />
-        Falar no WhatsApp agora
-      </a>
-
-      {/* CADASTRO — botão vermelho fixo (mobile acima do WhatsApp + desktop canto inferior direito) */}
-      <a
-        href={cadastroHref}
-        className="fixed inset-x-3 bottom-[76px] z-50 flex items-center justify-center gap-2 rounded-xl py-3 text-[13px] font-black uppercase tracking-wider text-white shadow-2xl sm:hidden"
-        style={{ backgroundColor: RED, boxShadow: "0 10px 30px -5px rgba(227,6,19,0.55)" }}
-      >
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a3 3 0 100 6 3 3 0 000-6zM19 8v6M16 11h6"/></svg>
-        Cadastro do cliente
-      </a>
-      <a
-        href={cadastroHref}
-        className="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-full px-5 py-3 text-sm font-black uppercase tracking-wider text-white shadow-2xl transition hover:scale-105 sm:inline-flex"
-        style={{ backgroundColor: RED, boxShadow: "0 10px 30px -5px rgba(227,6,19,0.55)" }}
-      >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a3 3 0 100 6 3 3 0 000-6zM19 8v6M16 11h6"/></svg>
-        Cadastro do cliente
-      </a>
+      {/* Compact floating actions; preserve the existing destinations. */}
+      <div className="fixed bottom-3 right-3 z-50 grid w-[220px] max-w-[calc(100%-24px)] gap-2 sm:bottom-6 sm:right-6">
+        <Button asChild className="h-9 text-xs font-semibold">
+          <a href="/loja"><ShoppingCart />Começar a comprar</a>
+        </Button>
+        <Button asChild className="h-9 text-xs font-semibold sm:hidden">
+          <a href={WHATS} target="_blank" rel="noopener noreferrer">
+            <Icon d={I.whats} className="h-4 w-4" />
+            Falar no WhatsApp agora
+          </a>
+        </Button>
+        <Button asChild className="h-9 text-xs font-semibold">
+          <a href={cadastroHref}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a3 3 0 100 6 3 3 0 000-6zM19 8v6M16 11h6"/></svg>
+            Cadastro do cliente
+          </a>
+        </Button>
+      </div>
 
     </main>
   );
