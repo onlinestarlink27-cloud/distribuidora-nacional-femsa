@@ -1,4 +1,5 @@
 # Loja
+- [ ] Medir abertura do pedido no WhatsApp com a conversão fornecida, consentimento regional e política de privacidade; verificar bloqueio, aceitação e retirada.
 - [x] Ampliar somente a foto principal: 714 px em tela de 1280 px e 786 px em tela de 834 px, usando o original de 1600 × 900; proporção e exibição pública verificadas também em tela de 390 px, sem erros.
 - [x] Aplicar 73 preços por fardo da lista enviada; conferir todos os valores e quantidades; dois fardos Coca-Cola 350ml totalizam R$ 79,00 no pedido. Itens sem valor informado preservados.
 - [x] Permitir trocar a imagem inicial pelo admin; conferir upload, URL, releitura, home pública e restauração; dados originais restaurados.
