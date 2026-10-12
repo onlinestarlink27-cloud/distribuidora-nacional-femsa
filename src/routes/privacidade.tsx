@@ -1,0 +1,15 @@
+import { CONSENT_NOTICE } from "@/lib/ads";
+
+export default function Privacidade() {
+  return <main className="min-h-screen bg-background px-5 py-10 text-foreground">
+    <article className="mx-auto max-w-3xl space-y-6">
+      <a href="/" className="text-sm text-primary underline">Voltar ao início</a>
+      <h1 className="text-3xl font-bold">Política de privacidade</h1>
+      <p className="text-sm text-muted-foreground">Atualizada em 12 de outubro de 2026</p>
+      <section className="space-y-3"><h2 className="text-xl font-semibold">Cadastro e pedidos</h2><p>Os dados informados no cadastro e nos pedidos são usados para atendimento, acompanhamento do cadastro, disponibilidade de produtos, entrega e contato. Os responsáveis autorizados pelo atendimento têm acesso a esses dados no painel. Ao abrir um pedido no WhatsApp, os produtos, quantidades e valores são incluídos na mensagem para o contato da loja; o WhatsApp também aplica sua própria política de privacidade.</p></section>
+      <section className="space-y-3"><h2 className="text-xl font-semibold">Google Ads e cookies de publicidade</h2><p>{CONSENT_NOTICE}</p><p>A conversão mede a abertura do pedido no WhatsApp. Ela não confirma o envio da mensagem, o recebimento do pedido nem o pagamento. Não atribuímos um valor monetário a essa ação. O Google pode usar cookies e identificadores de publicidade para relacionar essa ação a anúncios, conforme <a className="text-primary underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">sua política de uso de dados</a>.</p></section>
+      <section className="space-y-3"><h2 className="text-xl font-semibold">Suas escolhas</h2><p>Nas regiões que exigem consentimento, o rastreamento permanece bloqueado até sua aceitação. Quando a região não puder ser identificada, também pedimos sua escolha. Em outras regiões, a medição pode estar habilitada, respeitando sua recusa e sinais de opt-out do navegador.</p><p>Use “Privacidade e cookies”, no rodapé de qualquer página, para recusar ou retirar sua aceitação a qualquer momento. A alteração é aplicada imediatamente, inclusive em outras abas abertas. A retirada impede novas medições; não apaga dados anteriormente recebidos pelo Google. Eventos bloqueados não são enviados depois.</p><p>Guardamos neste navegador um identificador aleatório, o horário de cada escolha, sua versão e o texto apresentado, preservando a aceitação anterior quando você a retira. Esses registros não são enviados ao Google. Ao limpar os dados do navegador, esse histórico deixa de estar disponível; em outro dispositivo, a escolha deve ser feita novamente.</p></section>
+      <section className="space-y-3"><h2 className="text-xl font-semibold">Contato e direitos</h2><p>Para solicitar acesso, correção ou exclusão de dados de cadastro e pedidos, use o contato de atendimento disponível na página inicial. Os responsáveis pela loja devem manter os dados apenas pelo período necessário ao atendimento e às obrigações aplicáveis.</p></section>
+    </article>
+  </main>;
+}

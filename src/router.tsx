@@ -11,6 +11,8 @@ import TenantPage from "./routes/tenant";
 import Painel from "./routes/painel";
 import Cadastro from "./routes/cadastro";
 import Loja from "./routes/loja";
+import Privacidade from "./routes/privacidade";
+import { AdvertisingConsent } from "./components/advertising-consent";
 
 function NotFound() {
   return (
@@ -27,7 +29,7 @@ function NotFound() {
 }
 
 const rootRoute = createRootRoute({
-  component: () => <Outlet />,
+  component: () => <><Outlet /><AdvertisingConsent /></>,
   notFoundComponent: NotFound,
 });
 
@@ -62,7 +64,8 @@ const cadastroRoute = createRoute({
 });
 
 const lojaRoute = createRoute({ getParentRoute: () => rootRoute, path: "/loja", component: Loja });
-const routeTree = rootRoute.addChildren([indexRoute, adminRoute, painelRoute, tenantRoute, cadastroRoute, lojaRoute]);
+const privacyRoute = createRoute({ getParentRoute: () => rootRoute, path: "/privacidade", component: Privacidade });
+const routeTree = rootRoute.addChildren([indexRoute, adminRoute, painelRoute, tenantRoute, cadastroRoute, lojaRoute, privacyRoute]);
 
 
 export const router = createRouter({

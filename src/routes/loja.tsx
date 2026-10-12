@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { PRODUCT_CATEGORIES, formatPrice, productImage, resolveProductImages, type Product } from "@/lib/products";
 import { emptyPayments, loadStorePayments } from "@/lib/store-payments";
+import { trackWhatsAppOrder } from "@/lib/ads";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2 } from "lucide-react";
@@ -74,10 +75,16 @@ export default function Loja() {
     setOpen(true);
   };
   const finish = () => {
+    if (!items.length) return;
     if (!phone.replace(/\D/g, "")) { setPaymentError("Contato indisponível no momento."); return; }
     const lines = items.map(p => `• ${cart[p.id]}x ${p.name}${p.price != null ? ` (${formatPrice(p.price)})` : " (a consultar)"}`);
     const msg = `Olá! Quero confirmar este pedido:\n\n${lines.join("\n")}${total > 0 ? `\n\n${needsQuote ? "Subtotal dos itens com preço" : "Total dos produtos"}: ${formatPrice(total)}` : ""}\n\nQuero confirmar disponibilidade, entrega e pagamento.`;
-    window.open(`https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    const destination = `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
+    const orderWindow = window.open("about:blank", "_blank");
+    if (!orderWindow) { setPaymentError("Permita abrir o WhatsApp no seu navegador e tente novamente."); return; }
+    orderWindow.opener = null;
+    orderWindow.location.replace(destination);
+    trackWhatsAppOrder(crypto.randomUUID());
   };
   async function copyPix() {
     try { await navigator.clipboard.writeText(payments.pixKey); setCopied(true); }
