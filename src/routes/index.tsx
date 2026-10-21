@@ -220,6 +220,20 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
         <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(340px,1fr)] lg:gap-x-10 lg:gap-y-6 lg:px-10 lg:py-10">
           {/* Left: copy + benefits */}
           <div className="relative z-10 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-1 lg:text-left">
+            <div
+              className="mx-auto grid h-20 w-20 place-items-center rounded-full border-[3px] bg-white text-center shadow-xl sm:h-24 sm:w-24 lg:h-28 lg:w-28 lg:mx-0 lg:mb-6"
+              style={{ borderColor: RED }}
+            >
+              <div className="px-2">
+                <div className="mx-auto mb-1 grid h-5 w-5 place-items-center sm:h-8 sm:w-8" style={{ color: RED }}>
+                  <Icon d={I.gift} className="h-4 w-4 sm:h-7 sm:w-7" />
+                </div>
+                <p className="text-[7px] font-black uppercase tracking-wider text-neutral-800 sm:text-[10px]">Você Ganha</p>
+                <p className="mt-0.5 text-[7px] font-black uppercase leading-tight sm:mt-1 sm:text-[10px]" style={{ color: RED }}>
+                  Mesa + Cadeiras<br />+ Freezer
+                </p>
+              </div>
+            </div>
             <span
               className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-wider"
               style={{ borderColor: RED, color: RED }}
@@ -245,7 +259,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
 
           </div>
 
-          {/* Center: image with badge */}
+          {/* Center: image */}
           <div className="relative order-1 flex w-full min-w-0 items-center justify-center lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <img
               src={homeImage || kit}
@@ -255,20 +269,6 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
               height={1200}
               className="h-auto w-full object-contain"
             />
-            <div
-              className="absolute left-1 top-1 grid h-20 w-20 place-items-center rounded-full border-[3px] bg-white text-center shadow-xl sm:left-4 sm:top-4 sm:h-24 sm:w-24"
-              style={{ borderColor: RED }}
-            >
-              <div className="px-2">
-                <div className="mx-auto mb-1 grid h-5 w-5 place-items-center sm:h-8 sm:w-8" style={{ color: RED }}>
-                  <Icon d={I.gift} className="h-4 w-4 sm:h-7 sm:w-7" />
-                </div>
-                <p className="text-[7px] font-black uppercase tracking-wider text-neutral-800 sm:text-[10px]">Você Ganha</p>
-                <p className="mt-0.5 text-[7px] font-black uppercase leading-tight sm:mt-1 sm:text-[10px]" style={{ color: RED }}>
-                  Mesa + Cadeiras<br />+ Freezer
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Right: form */}
