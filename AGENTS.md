@@ -15,4 +15,4 @@
 - Store manual checkout settings as one public allowlisted site_settings entry with admin-only writes; never infer payment confirmation or process money from these settings.
 - Store the chosen homepage image in an allowlisted site_settings entry and resolve uploaded paths with temporary URLs through a shared helper; only the selected upload is publicly readable.
 - Issue homepage photo URLs through a public edge function that derives the selected path server-side and accepts no caller-selected file; keep direct storage reads admin-only to prevent arbitrary signing or listing.
-- Centralize advertising consent and tag loading in a shared module, with versioned browser choice history and cross-tab withdrawal; report conversion only at the store WhatsApp handoff because manual payment is not confirmation.
+- Keep WhatsApp checkout independent of advertising integrations so removing tracking never interrupts order handoff.
