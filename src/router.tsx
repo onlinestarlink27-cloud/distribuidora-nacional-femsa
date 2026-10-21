@@ -12,7 +12,6 @@ import Painel from "./routes/painel";
 import Cadastro from "./routes/cadastro";
 import Loja from "./routes/loja";
 import Privacidade from "./routes/privacidade";
-import { AdvertisingConsent } from "./components/advertising-consent";
 
 function NotFound() {
   return (
@@ -29,7 +28,7 @@ function NotFound() {
 }
 
 const rootRoute = createRootRoute({
-  component: () => <><Outlet /><AdvertisingConsent /></>,
+  component: () => <><Outlet /><footer className="relative z-40 border-t border-border bg-card px-4 py-3 text-center text-xs text-muted-foreground"><Link to="/privacidade" className="underline">Política de privacidade</Link></footer></>,
   notFoundComponent: NotFound,
 });
 
