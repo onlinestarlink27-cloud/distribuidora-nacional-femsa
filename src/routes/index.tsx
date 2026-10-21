@@ -221,7 +221,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
           {/* Left: copy + benefits */}
           <div className="relative z-10 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-1 lg:text-left">
             <div
-              className="mx-auto grid h-20 w-20 place-items-center rounded-full border-[3px] bg-white text-center shadow-xl sm:h-24 sm:w-24 lg:mx-0 lg:mb-3"
+              className="mx-auto grid h-20 w-20 place-items-center rounded-full border-[3px] bg-white text-center shadow-xl sm:h-24 sm:w-24 lg:h-28 lg:w-28 lg:mx-0 lg:mb-6"
               style={{ borderColor: RED }}
             >
               <div className="px-2">
