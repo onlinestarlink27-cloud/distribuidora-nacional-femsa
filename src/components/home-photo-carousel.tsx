@@ -34,7 +34,7 @@ export default function HomePhotoCarousel({ photos, fallback }: { photos: string
       <div className="flex touch-pan-y">
         {images.map((src, index) => <div key={`${index}-${src}`} role="group" aria-roledescription="slide" aria-label={`Foto ${index + 1} de ${images.length}`} className="min-w-0 flex-[0_0_100%]">
           <div className="flex aspect-[16/10] w-full items-center justify-center">
-            <img src={src || fallback} alt={`Imagem da tela inicial ${index + 1}`} className="h-full w-full object-contain" loading={index === 0 ? "eager" : "lazy"} onError={event => { if (event.currentTarget.getAttribute("src") !== fallback) event.currentTarget.src = fallback; }} />
+            <img src={src || fallback} alt={`Imagem da tela inicial ${index + 1}`} className="h-full w-full object-contain" loading="eager" onError={event => { if (event.currentTarget.getAttribute("src") !== fallback) event.currentTarget.src = fallback; }} />
           </div>
         </div>)}
       </div>

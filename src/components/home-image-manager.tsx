@@ -103,7 +103,7 @@ export default function HomeImageManager() {
       {photos.map((photo, index) => <li key={photo.id} className="min-w-0">
         {photo.url ? <img src={photo.url} alt={`Prévia da foto ${index + 1}`} className="aspect-video w-full rounded-lg border border-border bg-card object-contain" /> : <div className="flex aspect-video items-center justify-center rounded-lg border border-border bg-card text-sm text-muted-foreground">Imagem original</div>}
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <span className="mr-auto text-sm text-foreground">{index === 0 ? "Foto principal" : `Foto ${index + 1}`}</span>
+          <span className="panel-label mr-auto">{index === 0 ? "Foto principal" : `Foto ${index + 1}`}</span>
           <Button type="button" variant="outline" size="icon" className="h-8 w-8" disabled={disabled || index === 0} aria-label={`Mover foto ${index + 1} antes`} title="Mover antes" onClick={() => move(index, -1)}><ArrowUp className="h-4 w-4" /></Button>
           <Button type="button" variant="outline" size="icon" className="h-8 w-8" disabled={disabled || index === photos.length - 1} aria-label={`Mover foto ${index + 1} depois`} title="Mover depois" onClick={() => move(index, 1)}><ArrowDown className="h-4 w-4" /></Button>
           <Button type="button" variant="outline" size="icon" className="h-8 w-8 text-destructive" disabled={disabled} aria-label={`Remover foto ${index + 1}`} title="Remover foto" onClick={() => { setPhotos(current => current.filter(item => item.id !== photo.id)); setMessage(""); }}><Trash2 className="h-4 w-4" /></Button>
