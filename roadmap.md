@@ -1,5 +1,5 @@
 # Loja
-- [ ] Adicionar fotos no admin junto da principal, com carrossel automático; conferir salvamento e exibição pública.
+- [x] Adicionar fotos no admin junto da principal, com carrossel automático; upload múltiplo, salvamento, releitura, troca automática, pausa, ordem e remoção verificados no computador e celular; fotos originais preservadas.
 - [x] Cancelar a tag do Google Ads e remover medição e aviso de consentimento associado, preservando pedidos pelo WhatsApp.
 - [x] Ampliar somente a foto principal: 714 px em tela de 1280 px e 786 px em tela de 834 px, usando o original de 1600 × 900; proporção e exibição pública verificadas também em tela de 390 px, sem erros.
 - [x] Aplicar 73 preços por fardo da lista enviada; conferir todos os valores e quantidades; dois fardos Coca-Cola 350ml totalizam R$ 79,00 no pedido. Itens sem valor informado preservados.
