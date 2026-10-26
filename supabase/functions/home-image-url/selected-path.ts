@@ -3,3 +3,13 @@ export function selectedHomePath(value: string): string | null {
   const path = value.slice(8);
   return /^home\/[0-9a-f-]+\.(jpg|png|webp)$/i.test(path) ? path : null;
 }
+
+// Empty first value preserves the site's original main photo.
+export function selectedHomeValues(value: string): string[] {
+  if (!value.startsWith("[")) return [value];
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!Array.isArray(parsed) || !parsed.every(item => typeof item === "string")) return [""];
+    return parsed.length ? [...new Set(parsed)] : [""];
+  } catch { return [""]; }
+}

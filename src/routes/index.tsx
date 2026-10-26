@@ -11,6 +11,7 @@ import { useMobileFullscreen } from "@/hooks/use-mobile-fullscreen";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart } from "lucide-react";
 import { HOME_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
+import HomePhotoCarousel from "@/components/home-photo-carousel";
 
 const RED = "#C8102E";
 const RED_DARK = "#7A0A1C";
@@ -142,11 +143,11 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
   useMobileFullscreen();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [phone, setPhone] = useState<string>(tenantPhone ?? "5583991296874");
-  const [homeImage, setHomeImage] = useState("");
+  const [homePhotos, setHomePhotos] = useState<string[]>([]);
 
   useEffect(() => {
     let alive = true;
-    const refresh = () => loadHomeImage().then(image => { if (alive) setHomeImage(image.url); }).catch(() => {});
+    const refresh = () => loadHomeImage().then(image => { if (alive) setHomePhotos(image.images.map(photo => photo.url)); }).catch(() => {});
     void refresh();
     const channel = supabase.channel("home-image-settings").on("postgres_changes", { event: "*", schema: "public", table: "site_settings", filter: `key=eq.${HOME_IMAGE_KEY}` }, refresh).subscribe();
     const timer = setInterval(refresh, 45 * 60 * 1000);
@@ -261,14 +262,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
 
           {/* Center: image */}
           <div className="relative order-1 flex w-full min-w-0 items-center justify-center lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <img
-              src={homeImage || kit}
-              alt={homeImage ? "Imagem da tela inicial" : "Kit Coca-Cola: mesa e cadeiras de madeira com freezer vertical"}
-              onError={() => setHomeImage("")}
-              width={1408}
-              height={1200}
-              className="h-auto w-full object-contain"
-            />
+            <HomePhotoCarousel photos={homePhotos} fallback={kit} />
           </div>
 
           {/* Right: form */}
