@@ -6,6 +6,8 @@ import LeadsMonitor from "@/components/leads-monitor";
 import ProductsManager from "@/components/products-manager";
 import StorePaymentsManager from "@/components/store-payments-manager";
 import HomeImageManager from "@/components/home-image-manager";
+import { CATALOG_IMAGE_KEY } from "@/lib/home-image";
+import catalogBanner from "@/assets/catalog-banner.png.asset.json";
 
 type Tenant = {
   id: string;
@@ -634,7 +636,7 @@ export default function Admin() {
               </div>
             )}
 
-            {view === "products" && <div className="space-y-6"><ProductsManager /><StorePaymentsManager /></div>}
+            {view === "products" && <div className="space-y-6"><HomeImageManager galleryKey={CATALOG_IMAGE_KEY} title="Fotos do catálogo" fallback={catalogBanner.url} /><ProductsManager /><StorePaymentsManager /></div>}
             {view === "home" && (
               <>
                 <HomeImageManager />

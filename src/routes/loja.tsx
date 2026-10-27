@@ -3,11 +3,28 @@ import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { PRODUCT_CATEGORIES, formatPrice, productImage, resolveProductImages, type Product } from "@/lib/products";
 import { emptyPayments, loadStorePayments } from "@/lib/store-payments";
+import { CATALOG_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
+import HomePhotoCarousel from "@/components/home-photo-carousel";
+import catalogBanner from "@/assets/catalog-banner.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2 } from "lucide-react";
 
 export default function Loja() {
+  const [catalogPhotos, setCatalogPhotos] = useState<string[]>([]);
+  useEffect(() => {
+    let alive = true;
+    const load = async () => {
+      try {
+        const gallery = await loadHomeImage(CATALOG_IMAGE_KEY);
+        if (alive) setCatalogPhotos(gallery.images.map(photo => photo.url || catalogBanner.url));
+      } catch { /* Preserve the original catalog photo if refresh fails. */ }
+    };
+    void load();
+    const channel = supabase.channel("catalog-gallery").on("postgres_changes", { event: "*", schema: "public", table: "site_settings", filter: `key=eq.${CATALOG_IMAGE_KEY}` }, load).subscribe();
+    const timer = window.setInterval(load, 45 * 60 * 1000);
+    return () => { alive = false; window.clearInterval(timer); void supabase.removeChannel(channel); };
+  }, []);
   const [products, setProducts] = useState<Product[]>([]);
   const [images, setImages] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
@@ -98,7 +115,8 @@ export default function Loja() {
       </div>
     </header>
     <section className="bg-foreground text-background">
-      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
+      <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 sm:py-8">
+        <div className="mx-auto mb-5 max-w-2xl"><HomePhotoCarousel photos={catalogPhotos} fallback={catalogBanner.url} label="Fotos do catálogo" /></div>
         <p className="mb-3 text-xs font-bold uppercase text-background/65">Bebidas · Equipamentos · Divulgação</p>
         <h1 className="text-3xl font-black sm:text-5xl">Loja Coca-Cola</h1>
         <p className="mt-3 max-w-xl text-sm text-background/80 sm:text-base">Os clássicos da sua geladeira. Tudo para o seu negócio.</p>

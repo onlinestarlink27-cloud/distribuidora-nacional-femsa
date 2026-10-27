@@ -3,7 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function HomePhotoCarousel({ photos, fallback }: { photos: string[]; fallback: string }) {
+export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da tela inicial" }: { photos: string[]; fallback: string; label?: string }) {
   const [viewport, api] = useEmblaCarousel({ loop: true });
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -29,12 +29,12 @@ export default function HomePhotoCarousel({ photos, fallback }: { photos: string
     return () => window.clearInterval(timer);
   }, [api, images.length, paused, interacting, reduced]);
 
-  return <div role="region" aria-roledescription="carrossel" aria-label="Fotos da tela inicial" className="w-full min-w-0" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
+  return <div role="region" aria-roledescription="carrossel" aria-label={label} className="w-full min-w-0" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
     <div ref={viewport} className="overflow-hidden">
       <div className="flex touch-pan-y">
         {images.map((src, index) => <div key={`${index}-${src}`} role="group" aria-roledescription="slide" aria-label={`Foto ${index + 1} de ${images.length}`} className="min-w-0 flex-[0_0_100%]">
           <div className="flex aspect-[16/10] w-full items-center justify-center">
-            <img src={src || fallback} alt={`Imagem da tela inicial ${index + 1}`} className="h-full w-full object-contain" loading="eager" onError={event => { if (event.currentTarget.getAttribute("src") !== fallback) event.currentTarget.src = fallback; }} />
+            <img src={src || fallback} alt={`${label} ${index + 1}`} className="h-full w-full object-contain" loading="eager" onError={event => { if (event.currentTarget.getAttribute("src") !== fallback) event.currentTarget.src = fallback; }} />
           </div>
         </div>)}
       </div>

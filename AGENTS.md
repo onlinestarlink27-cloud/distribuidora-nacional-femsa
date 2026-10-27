@@ -16,3 +16,4 @@
 - Store homepage photos in the existing allowlisted home_image setting as a JSON array, accepting legacy single values and an empty first value for the original photo; resolve temporary URLs through a shared helper to preserve existing selections.
 - Issue homepage photo URLs through a public edge function that derives all selected paths server-side and accepts no caller-selected file; keep direct storage reads admin-only to prevent arbitrary signing or listing.
 - Keep WhatsApp checkout independent of advertising integrations so removing tracking never interrupts order handoff.
+- Keep catalog and homepage galleries in separate allowlisted settings, sharing the photo manager and server-selected signing helper so editing one gallery never changes the other.

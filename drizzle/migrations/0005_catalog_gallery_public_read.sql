@@ -1,0 +1,1 @@
+CREATE POLICY "Visitors read catalog gallery" ON public.site_settings FOR SELECT TO anon, authenticated USING (key = 'catalog_images');

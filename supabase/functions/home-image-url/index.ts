@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { selectedHomePath, selectedHomeValues } from "./selected-path.ts";
+import { selectedGalleryKey, selectedHomePath, selectedHomeValues } from "./selected-path.ts";
 
 // Public endpoint: accepts no file path and signs only the admin-selected photo.
 Deno.serve(async (req) => {
@@ -13,8 +13,10 @@ Deno.serve(async (req) => {
     const url = Deno.env.get("SUPABASE_URL");
     const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     if (!url || !key) return reply({ error: "Serviço indisponível." }, 503);
+    const body = await req.json().catch(() => ({}));
+    const galleryKey = selectedGalleryKey(body?.gallery);
     const client = createClient(url, key, { auth: { persistSession: false } });
-    const { data, error } = await client.from("site_settings").select("value").eq("key", "home_image").maybeSingle();
+    const { data, error } = await client.from("site_settings").select("value").eq("key", galleryKey).maybeSingle();
     if (error) return reply({ error: "Não foi possível consultar a foto." }, 503);
     const value = data?.value ?? "";
     const images = await Promise.all(selectedHomeValues(value).map(async photo => {
