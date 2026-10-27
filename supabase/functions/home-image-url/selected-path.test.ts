@@ -1,5 +1,12 @@
 import { expect, test } from "bun:test";
-import { selectedHomePath, selectedHomeValues } from "./selected-path";
+import { selectedGalleryKey, selectedHomePath, selectedHomeValues } from "./selected-path";
+
+test("catalog photos use an independent allowlisted setting", () => {
+  expect(selectedGalleryKey("catalog_images")).toBe("catalog_images");
+  expect(selectedGalleryKey("home_image")).toBe("home_image");
+  expect(selectedGalleryKey("default_apk_path")).toBe("home_image");
+  expect(selectedGalleryKey("storage:home/secret.jpg")).toBe("home_image");
+});
 
 test("only selected home photo paths may be signed", () => {
   expect(selectedHomePath("storage:home/1b22e4cf-5ebc-4bee-8415-141f60ebb811.jpg")).toBe("home/1b22e4cf-5ebc-4bee-8415-141f60ebb811.jpg");

@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { ImagePlus, Save, RotateCcw, Trash2, ArrowUp, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { HOME_IMAGE_BUCKET, HOME_IMAGE_KEY, loadHomeImage, resolveHomePhotos, type HomePhoto } from "@/lib/home-image";
+import { HOME_IMAGE_BUCKET, HOME_IMAGE_KEY, loadHomeImage, resolveHomePhotos, type GalleryKey, type HomePhoto } from "@/lib/home-image";
 import { isWebUrl } from "@/lib/store-payments";
 
 type DraftPhoto = HomePhoto & { id: string; file?: File };
-export default function HomeImageManager() {
+export default function HomeImageManager({ galleryKey = HOME_IMAGE_KEY, title = "Fotos da tela inicial", fallback = "" }: { galleryKey?: GalleryKey; title?: string; fallback?: string }) {
   const [photos, setPhotos] = useState<DraftPhoto[]>([]);
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(true);
@@ -20,13 +20,13 @@ export default function HomeImageManager() {
 
   useEffect(() => {
     let alive = true;
-    loadHomeImage().then(image => {
+    loadHomeImage(galleryKey).then(image => {
       if (!alive) return;
-      setPhotos(image.images.map(photo => ({ ...photo, id: crypto.randomUUID() })));
+      setPhotos(image.images.map(photo => ({ ...photo, url: photo.url || fallback, id: crypto.randomUUID() })));
       setLoaded(true);
     }).catch(() => { if (alive) setError("Não foi possível carregar as fotos. Reabra esta aba para tentar novamente."); }).finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; release(); };
-  }, []);
+  }, [galleryKey, fallback]);
 
   function addFiles(files: FileList | null) {
     if (!files) return;
@@ -84,19 +84,19 @@ export default function HomeImageManager() {
       setPhotos(persisted);
       const values = persisted.map(photo => photo.value);
       const value = reset || !values.length ? "" : JSON.stringify(values);
-      const { error: saveError } = await supabase.from("site_settings").upsert({ key: HOME_IMAGE_KEY, value }, { onConflict: "key" });
+      const { error: saveError } = await supabase.from("site_settings").upsert({ key: galleryKey, value }, { onConflict: "key" });
       if (saveError) throw saveError;
-      const resolved = await resolveHomePhotos(value);
-      setPhotos(resolved.map(photo => ({ ...photo, id: crypto.randomUUID() })));
+      const resolved = await resolveHomePhotos(value, galleryKey);
+      setPhotos(resolved.map(photo => ({ ...photo, url: photo.url || fallback, id: crypto.randomUUID() })));
       release(); setUrl("");
-      setMessage(reset ? "Imagem original restaurada." : "Fotos da tela inicial atualizadas!");
+      setMessage(reset ? "Imagem original restaurada." : "Fotos atualizadas!");
     } catch (e) { setError(e instanceof Error ? e.message : "Não foi possível salvar as fotos."); }
     finally { setBusy(false); }
   }
 
   const disabled = loading || busy || !loaded;
   return <section className="panel-card accent-sky panel-in">
-    <h2 className="panel-title flex items-center gap-2 text-lg"><ImagePlus />Fotos da tela inicial</h2>
+    <h2 className="panel-title flex items-center gap-2 text-lg"><ImagePlus />{title}</h2>
     {error && <p role="alert" className="panel-alert bad mt-3">{error}</p>}
     {message && <p role="status" className="panel-alert ok mt-3">{message}</p>}
     <ol className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

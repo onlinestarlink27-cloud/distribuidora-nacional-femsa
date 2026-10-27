@@ -1,3 +1,7 @@
+export function selectedGalleryKey(value: unknown): "home_image" | "catalog_images" {
+  return value === "catalog_images" ? "catalog_images" : "home_image";
+}
+
 export function selectedHomePath(value: string): string | null {
   if (!value.startsWith("storage:")) return null;
   const path = value.slice(8);

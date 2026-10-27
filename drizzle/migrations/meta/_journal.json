@@ -36,6 +36,13 @@
       "when": 1791592393009,
       "tag": "0004_private_home_image_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793064232176,
+      "tag": "0005_catalog_gallery_public_read",
+      "breakpoints": true
     }
   ]
 }
