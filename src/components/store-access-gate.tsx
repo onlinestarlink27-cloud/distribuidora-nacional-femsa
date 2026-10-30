@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { checkStoreAccess, openStoreAccess, REMEMBERED_CODE_KEY } from "@/lib/store-access";
-import entryPhoto from "@/assets/store-entry.jpeg.asset.json";
+import entryPhoto from "@/assets/store-entry-hd.jpeg.asset.json";
 
 export default function StoreAccessGate({ children }: { children: ReactNode }) {
   const [allowed, setAllowed] = useState(false);
@@ -28,7 +28,7 @@ export default function StoreAccessGate({ children }: { children: ReactNode }) {
   return <main className="flex min-h-[calc(100svh-3rem)] flex-col items-center justify-center bg-card px-4 py-8 text-card-foreground">
     {checking ? <p role="status">Verificando acesso…</p> : <>
       <form onSubmit={submit} className="store-entry-frame" aria-label="Identificação do cliente">
-        <img src={entryPhoto.url} alt="Juntos+. Olá! Antes de começar, você precisa se identificar. País: Brasil." className="block h-auto w-full" width={236} height={286} />
+        <img src={entryPhoto.url} alt="Juntos+. Olá! Antes de começar, você precisa se identificar. País: Brasil." className="block h-auto w-full" width={944} height={1152} />
         <label htmlFor="store-customer-code" className="sr-only">Código do cliente</label>
         <input id="store-customer-code" className="store-entry-code" required maxLength={32} autoComplete="off" autoCapitalize="characters" spellCheck={false} value={code} onChange={e => setCode(e.target.value)} />
         <label className="store-entry-remember"><input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} /><span>Relembrar código do cliente</span></label>
