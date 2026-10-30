@@ -1,5 +1,5 @@
 # Loja
-- [ ] Criar entrada Juntos+ conforme referência, códigos gerados/revogados no admin e validar compra com código válido.
+- [x] Criar entrada Juntos+ com imagem original e campos funcionais; gerar código no admin, entrar na loja/carrinho, rejeitar inválidos e revogados, verificar celular sem estouro. Código de teste removido.
 - [x] Colocar foto enviada no topo do catálogo e adicionar gerenciador independente em Admin → Produtos da loja; exibição no celular/computador e regras de seleção testadas.
 - [ ] Conferir salvamento das fotos do catálogo com sessão admin: a conta disponível não tem acesso ao admin.
 - [x] Adicionar fotos no admin junto da principal, com carrossel automático; upload múltiplo, salvamento, releitura, troca automática, pausa, ordem e remoção verificados no computador e celular; fotos originais preservadas.
