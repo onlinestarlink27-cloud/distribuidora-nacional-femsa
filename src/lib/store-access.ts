@@ -1,0 +1,20 @@
+import { supabase } from "@/integrations/supabase/client";
+
+const SESSION_KEY = "store-access-session";
+export const REMEMBERED_CODE_KEY = "store-customer-code";
+
+export async function openStoreAccess(code: string) {
+  const { data, error } = await supabase.rpc("open_store_access", { customer_code: code.trim() });
+  if (error) throw new Error("Não foi possível verificar o código. Tente novamente.");
+  if (!data) throw new Error("Código inválido ou desativado. Confira com o responsável pela loja.");
+  sessionStorage.setItem(SESSION_KEY, data);
+}
+
+export async function checkStoreAccess() {
+  const token = sessionStorage.getItem(SESSION_KEY);
+  if (!token) return false;
+  const { data, error } = await supabase.rpc("check_store_access", { access_token: token });
+  if (error) throw new Error("Não foi possível verificar seu acesso. Tente novamente.");
+  if (!data) sessionStorage.removeItem(SESSION_KEY);
+  return data === true;
+}

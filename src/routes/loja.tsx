@@ -6,11 +6,17 @@ import { emptyPayments, loadStorePayments } from "@/lib/store-payments";
 import { CATALOG_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
 import HomePhotoCarousel from "@/components/home-photo-carousel";
 import catalogBanner from "@/assets/catalog-banner.png.asset.json";
+import StoreAccessGate from "@/components/store-access-gate";
+import { checkStoreAccess } from "@/lib/store-access";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2 } from "lucide-react";
 
 export default function Loja() {
+  return <StoreAccessGate><StoreCatalog /></StoreAccessGate>;
+}
+
+function StoreCatalog() {
   const [catalogPhotos, setCatalogPhotos] = useState<string[]>([]);
   useEffect(() => {
     let alive = true;
@@ -90,16 +96,16 @@ export default function Loja() {
     setCart(c => ({ ...c, [id]: c[id] || 1 }));
     setOpen(true);
   };
-  const finish = () => {
+  const finish = async () => {
     if (!items.length) return;
+    try {
+      if (!await checkStoreAccess()) { setPaymentError("Seu código foi desativado ou seu acesso expirou. Entre novamente na loja."); return; }
+    } catch { setPaymentError("Não foi possível verificar seu acesso. Tente novamente."); return; }
     if (!phone.replace(/\D/g, "")) { setPaymentError("Contato indisponível no momento."); return; }
     const lines = items.map(p => `• ${cart[p.id]}x ${p.name}${p.price != null ? ` (${formatPrice(p.price)})` : " (a consultar)"}`);
     const msg = `Olá! Quero confirmar este pedido:\n\n${lines.join("\n")}${total > 0 ? `\n\n${needsQuote ? "Subtotal dos itens com preço" : "Total dos produtos"}: ${formatPrice(total)}` : ""}\n\nQuero confirmar disponibilidade, entrega e pagamento.`;
     const destination = `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
-    const orderWindow = window.open("about:blank", "_blank");
-    if (!orderWindow) { setPaymentError("Permita abrir o WhatsApp no seu navegador e tente novamente."); return; }
-    orderWindow.opener = null;
-    orderWindow.location.replace(destination);
+    window.location.assign(destination);
   };
   async function copyPix() {
     try { await navigator.clipboard.writeText(payments.pixKey); setCopied(true); }
