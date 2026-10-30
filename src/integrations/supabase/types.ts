@@ -124,6 +124,56 @@ export type Database = {
         }
         Relationships: []
       }
+      store_access_codes: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          customer_name: string
+          id: string
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          customer_name: string
+          id?: string
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          customer_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      store_access_sessions: {
+        Row: {
+          code_id: string
+          expires_at: string
+          token: string
+        }
+        Insert: {
+          code_id: string
+          expires_at?: string
+          token?: string
+        }
+        Update: {
+          code_id?: string
+          expires_at?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_access_sessions_code_id_fkey"
+            columns: ["code_id"]
+            isOneToOne: false
+            referencedRelation: "store_access_codes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tenants: {
         Row: {
           active: boolean
@@ -189,6 +239,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      check_store_access: { Args: { access_token: string }; Returns: boolean }
+      generate_store_access_code: {
+        Args: { customer_name: string }
+        Returns: string
+      }
       get_tenant_public: {
         Args: { _code: string }
         Returns: {
@@ -207,6 +262,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      open_store_access: { Args: { customer_code: string }; Returns: string }
       save_lead: {
         Args: {
           _address: string
