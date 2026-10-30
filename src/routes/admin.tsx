@@ -5,6 +5,7 @@ import { getCustomerPanelUrl, getPublicOrigin, getTenantPublicUrl } from "@/lib/
 import LeadsMonitor from "@/components/leads-monitor";
 import ProductsManager from "@/components/products-manager";
 import StorePaymentsManager from "@/components/store-payments-manager";
+import StoreCodesManager from "@/components/store-codes-manager";
 import HomeImageManager from "@/components/home-image-manager";
 import { CATALOG_IMAGE_KEY } from "@/lib/home-image";
 import catalogBanner from "@/assets/catalog-banner.png.asset.json";
@@ -84,7 +85,7 @@ export default function Admin() {
   const [savingDefaultApkUrl, setSavingDefaultApkUrl] = useState(false);
 
   // sidebar view
-  type View = "home" | "create" | "monitor" | "users" | "user" | "products";
+  type View = "home" | "create" | "monitor" | "users" | "user" | "products" | "codes";
   const [view, setView] = useState<View>("users");
 
   useEffect(() => {
@@ -593,6 +594,7 @@ export default function Admin() {
 
           <div className="panel-nav-section">Gestão</div>
           <NavBtn id="products" label="Produtos da loja" icon="M3 3h2l3 12h11l3-9H6M9 21h.01M19 21h.01" />
+          <NavBtn id="codes" label="Códigos de compra" icon="M7 14a5 5 0 1 1 4-4l10 0v4h-3v3h-3v-3h-4" />
           <NavBtn id="create" label="Criar usuário" icon="M12 5v14M5 12h14" />
           <NavBtn id="monitor" label="Monitoramento" icon="M3 12l4-4 4 6 5-9 5 7" />
           <NavBtn id="users" label="Usuários criados" count={tenants.length} icon="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
@@ -637,6 +639,7 @@ export default function Admin() {
             )}
 
             {view === "products" && <div className="space-y-6"><HomeImageManager galleryKey={CATALOG_IMAGE_KEY} title="Fotos do catálogo" fallback={catalogBanner.url} /><ProductsManager /><StorePaymentsManager /></div>}
+            {view === "codes" && <StoreCodesManager />}
             {view === "home" && (
               <>
                 <HomeImageManager />

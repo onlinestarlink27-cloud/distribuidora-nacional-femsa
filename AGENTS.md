@@ -17,3 +17,4 @@
 - Issue homepage photo URLs through a public edge function that derives all selected paths server-side and accepts no caller-selected file; keep direct storage reads admin-only to prevent arbitrary signing or listing.
 - Keep WhatsApp checkout independent of advertising integrations so removing tracking never interrupts order handoff.
 - Keep catalog and homepage galleries in separate allowlisted settings, sharing the photo manager and server-selected signing helper so editing one gallery never changes the other.
+- Generate store customer codes only through admin-authorized server functions; validate opaque expiring access sessions server-side before showing the store and handing off orders. Catalog data remains public, while codes and session records are private.
