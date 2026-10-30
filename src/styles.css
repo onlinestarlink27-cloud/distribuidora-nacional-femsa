@@ -502,7 +502,7 @@
 .panel-content { flex: 1; min-width: 0; }
 
 .store-entry-frame { position: relative; width: 100%; max-width: 400px; }
-.store-entry-code { position: absolute; top: 56.6%; left: 11.3%; width: 77.4%; height: 11%; border: 2px solid var(--ring); border-radius: 8px; padding: 0 12px; background: var(--card); color: var(--card-foreground); font-size: 14px; outline-offset: 2px; }
+.store-entry-code { position: absolute; top: 56.2%; left: 10.8%; width: 78.4%; height: 11.8%; border: 2px solid var(--ring); border-radius: 8px; padding: 0 12px; background: var(--card); color: var(--card-foreground); font-size: 14px; outline-offset: 2px; }
 .store-entry-remember { position: absolute; top: 72.3%; left: 10.8%; width: 80%; height: 4.8%; display: flex; align-items: center; gap: 5px; background: var(--card); color: var(--card-foreground); font-size: 12px; }
 .store-entry-remember input { width: 14px; height: 14px; accent-color: var(--primary); }
 .store-entry-continue { position: absolute; top: 82.8%; left: 10.2%; width: 78.7%; height: 10.9%; border-radius: 999px; font-weight: 400; background: var(--primary); color: var(--primary-foreground); box-shadow: none; }
