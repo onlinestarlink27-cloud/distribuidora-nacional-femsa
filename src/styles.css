@@ -502,10 +502,10 @@
 .panel-content { flex: 1; min-width: 0; }
 
 .store-entry-frame { position: relative; width: 100%; max-width: 400px; }
-.store-entry-code { position: absolute; top: 54%; left: 12%; width: 76.7%; height: 9.5%; border: 1px solid var(--ring); border-radius: 4px; padding: 0 10px; background: var(--card); color: var(--card-foreground); font-size: 14px; outline-offset: 2px; }
-.store-entry-remember { position: absolute; top: 68.2%; left: 11.5%; width: 80%; height: 6%; display: flex; align-items: center; gap: 5px; background: var(--card); color: var(--card-foreground); font-size: 12px; }
+.store-entry-code { position: absolute; top: 56.2%; left: 10.8%; width: 78.4%; height: 11.8%; border: 2px solid var(--ring); border-radius: 8px; padding: 0 12px; background: var(--card); color: var(--card-foreground); font-size: 14px; outline-offset: 2px; }
+.store-entry-remember { position: absolute; top: 72.3%; left: 10.8%; width: 80%; height: 4.8%; display: flex; align-items: center; gap: 5px; background: var(--card); color: var(--card-foreground); font-size: 12px; }
 .store-entry-remember input { width: 14px; height: 14px; accent-color: var(--primary); }
-.store-entry-continue { position: absolute; top: 78.4%; left: 10.5%; width: 80.5%; height: 10.4%; border-radius: 999px; font-weight: 400; background: var(--primary); color: var(--primary-foreground); box-shadow: none; }
+.store-entry-continue { position: absolute; top: 82.8%; left: 10.2%; width: 78.7%; height: 10.9%; border-radius: 999px; font-weight: 400; background: var(--primary); color: var(--primary-foreground); box-shadow: none; }
 
 @media (max-width: 900px) {
   .panel-shell { flex-direction: column; }
