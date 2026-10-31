@@ -277,19 +277,16 @@ export default function Cadastro() {
 
   return (
     <div className="min-h-screen bg-background pb-12">
-      <header className="bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-2xl px-5 pb-7 pt-5 text-center sm:pb-8">
+      <header className="bg-juntos-brand text-primary-foreground">
+        <div className="mx-auto max-w-2xl px-5 pb-5 pt-5 text-center">
           <div className="flex items-center justify-between">
             <Button asChild variant="ghost" size="sm" className="text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground">
               <Link to="/"><ArrowLeft /> Voltar</Link>
             </Button>
             {tenantName && <span className="text-xs font-semibold">Consultor: {tenantName}</span>}
           </div>
-          <img src={juntosPlus.url} alt="Juntos+" className="mx-auto mt-1 h-40 w-40 object-contain sm:h-44 sm:w-44" />
-          <h1 className="mt-4 text-3xl font-bold">Cadastro do cliente</h1>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-primary-foreground/90">
-            Preencha seus dados para solicitar os equipamentos para seu estabelecimento.
-          </p>
+          <h1 className="sr-only">Juntos+</h1>
+          <img src={juntosPlus.url} alt="Juntos+" className="mx-auto mt-1 h-auto w-64 max-w-full object-contain sm:w-72" />
         </div>
       </header>
 
