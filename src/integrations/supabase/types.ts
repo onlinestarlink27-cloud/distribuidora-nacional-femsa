@@ -21,9 +21,11 @@ export type Database = {
           city: string
           created_at: string
           doc: string
+          facade_photo_path: string | null
           full_name: string
           id: string
           phone: string
+          photo_upload_token: string
           status: string
           tenant_code: string
           tenant_id: string | null
@@ -35,9 +37,11 @@ export type Database = {
           city?: string
           created_at?: string
           doc?: string
+          facade_photo_path?: string | null
           full_name?: string
           id?: string
           phone?: string
+          photo_upload_token?: string
           status?: string
           tenant_code?: string
           tenant_id?: string | null
@@ -49,9 +53,11 @@ export type Database = {
           city?: string
           created_at?: string
           doc?: string
+          facade_photo_path?: string | null
           full_name?: string
           id?: string
           phone?: string
+          photo_upload_token?: string
           status?: string
           tenant_code?: string
           tenant_id?: string | null
@@ -240,6 +246,13 @@ export type Database = {
     }
     Functions: {
       check_store_access: { Args: { access_token: string }; Returns: boolean }
+      create_registration_draft: {
+        Args: { _tenant_code?: string }
+        Returns: {
+          id: string
+          upload_token: string
+        }[]
+      }
       generate_store_access_code: {
         Args: { customer_name: string }
         Returns: string
