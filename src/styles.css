@@ -64,9 +64,11 @@
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
   --color-page: var(--page);
+  --color-juntos-brand: var(--juntos-brand);
 }
 
 :root {
+  --juntos-brand: oklch(0.627955 0.257683 29.233885);
   --radius: 0.375rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.15 0 0);
