@@ -1,4 +1,5 @@
 # Loja
+- [ ] Destacar Juntos+ no cadastro, incluir foto privada da fachada e verificar envio e leitura no painel.
 - [x] Criar entrada Juntos+ com imagem original e campos funcionais; gerar código no admin, entrar na loja/carrinho, rejeitar inválidos e revogados, verificar celular sem estouro. Código de teste removido.
 - [x] Tela de sucesso do cadastro: foto Juntos+ enviada pelo mestre no topo, com a mensagem de parabéns e a promessa do resultado em 24h embaixo; alinhamento e carregamento da foto conferidos, cadastros de teste apagados.
 - [x] Colocar foto enviada no topo do catálogo e adicionar gerenciador independente em Admin → Produtos da loja; exibição no celular/computador e regras de seleção testadas.
