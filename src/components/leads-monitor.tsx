@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Camera, X } from "lucide-react";
 
 export type Lead = {
   id: string;
@@ -14,6 +16,7 @@ export type Lead = {
   status: string;
   created_at: string;
   updated_at: string;
+  facade_photo_path?: string | null;
 };
 
 function timeAgo(iso: string) {
@@ -29,6 +32,16 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
   const [loading, setLoading] = useState(true);
   const [tick, setTick] = useState(0);
   const [canDelete, setCanDelete] = useState(!tenantId);
+  const [photoView, setPhotoView] = useState<{ url: string; name: string } | null>(null);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+
+  async function viewPhoto(lead: Lead) {
+    if (!lead.facade_photo_path) return;
+    setPhotoError(null);
+    const { data, error } = await supabase.storage.from("lead-photos").createSignedUrl(lead.facade_photo_path, 300);
+    if (error || !data) { setPhotoError("Não foi possível abrir a foto. Tente novamente."); return; }
+    setPhotoView({ url: data.signedUrl, name: lead.business_name || lead.full_name });
+  }
 
   const load = useCallback(async () => {
     let q = supabase.from("leads").select("*").order("updated_at", { ascending: false }).limit(200);
@@ -154,6 +167,7 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
                 <th>Estabelecimento</th>
                 <th>Cidade</th>
                 <th>Endereço</th>
+                <th>Fachada</th>
                 {showCode && <th>Link</th>}
                 <th>Quando</th>
                 {canDelete && <th></th>}
@@ -186,6 +200,7 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
                   <td>{l.business_name || "—"}</td>
                   <td>{l.city || "—"}</td>
                   <td className="max-w-[16rem] text-xs">{l.address || "—"}</td>
+                  <td>{l.facade_photo_path ? <Button type="button" size="sm" variant="outline" onClick={() => viewPhoto(l)}><Camera /> Ver foto</Button> : "—"}</td>
                   {showCode && <td className="font-mono text-xs">{l.tenant_code || "site"}</td>}
                   <td className="panel-muted whitespace-nowrap text-xs">{timeAgo(l.updated_at)}</td>
                   {canDelete && (
@@ -199,6 +214,15 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+      {photoError && <p role="alert" className="mt-3 text-sm text-destructive">{photoError}</p>}
+      {photoView && (
+        <div role="dialog" aria-modal="true" aria-label="Foto da fachada" className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/70 p-4" onClick={() => setPhotoView(null)}>
+          <div className="w-full max-w-3xl rounded-lg bg-background p-4 text-foreground" onClick={e => e.stopPropagation()}>
+            <div className="mb-3 flex items-center justify-between gap-3"><h3 className="font-semibold">{photoView.name}</h3><Button size="icon" variant="ghost" aria-label="Fechar foto" onClick={() => setPhotoView(null)}><X /></Button></div>
+            <img src={photoView.url} alt={`Fachada de ${photoView.name}`} className="max-h-[75dvh] w-full object-contain" />
+          </div>
         </div>
       )}
     </section>
