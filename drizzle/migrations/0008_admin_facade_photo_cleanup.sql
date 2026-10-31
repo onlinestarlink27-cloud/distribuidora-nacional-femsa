@@ -1,0 +1,1 @@
+CREATE POLICY "Admins delete facade photos with leads" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'lead-photos' AND public.has_role(auth.uid(), 'admin') AND EXISTS (SELECT 1 FROM public.leads l WHERE l.facade_photo_path = name));
