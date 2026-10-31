@@ -50,6 +50,13 @@
       "when": 1793353474906,
       "tag": "0006_store_customer_access_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793487193427,
+      "tag": "0007_registration_facade_photos",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, Camera, CheckCircle2, LoaderCircle, Send, Store, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import juntosPlus from "@/assets/juntos-plus.png.asset.json";
@@ -24,8 +26,8 @@ const FIELDS: { k: keyof Form; label: string; placeholder: string; required?: bo
 ];
 
 const inputCls =
-  "w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-800 placeholder:text-neutral-400 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-500/20";
-const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-neutral-500";
+  "w-full rounded-lg border border-input bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15";
+const labelCls = "mb-2 block text-xs font-bold uppercase tracking-wide text-muted-foreground";
 
 export default function Cadastro() {
   const [code] = useState(() => {
@@ -45,7 +47,40 @@ export default function Cadastro() {
   const [done, setDone] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
-  const draftCreated = useRef(false);
+  const draftRequest = useRef<Promise<{ id: string; upload_token: string }> | null>(null);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const photoInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!photo) { setPhotoPreview(null); return; }
+    const url = URL.createObjectURL(photo);
+    setPhotoPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [photo]);
+
+  function ensureDraft() {
+    if (!draftRequest.current) {
+      draftRequest.current = (async () => {
+        const { data, error } = await supabase.rpc("create_registration_draft", { _tenant_code: code });
+        const draft = data?.[0];
+        if (error || !draft) throw new Error("Não foi possível iniciar seu cadastro. Tente novamente.");
+        setLeadId(draft.id);
+        return draft;
+      })().catch(error => { draftRequest.current = null; throw error; });
+    }
+    return draftRequest.current;
+  }
+
+  function choosePhoto(file?: File) {
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setErr("Envie uma foto JPG, PNG ou WebP."); return;
+    }
+    if (file.size > 5 * 1024 * 1024) { setErr("A foto deve ter até 5 MB."); return; }
+    setErr(null);
+    setPhoto(file);
+  }
   const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
   const downloadFired = useRef(false);
 
@@ -109,13 +144,7 @@ export default function Cadastro() {
   // monitoramento em tempo real: cria um rascunho na 1ª digitação e vai atualizando
   async function syncDraft(next: Form) {
     try {
-      let id = leadId;
-      if (!id) {
-        if (draftCreated.current) return;
-        draftCreated.current = true;
-        id = crypto.randomUUID();
-        setLeadId(id);
-      }
+      const { id } = await ensureDraft();
       await saveLead(id, next, "digitando");
     } catch {
       /* monitoramento não deve travar o cadastro */
@@ -143,7 +172,7 @@ export default function Cadastro() {
     setSaving(true);
     try {
       if (debounce.current) clearTimeout(debounce.current);
-      const id = leadId ?? crypto.randomUUID();
+      const { id, upload_token } = await ensureDraft();
       const clean: Form = {
         full_name: form.full_name.trim(),
         phone: digits,
@@ -152,6 +181,14 @@ export default function Cadastro() {
         city: form.city.trim(),
         address: form.address.trim(),
       };
+      if (photo) {
+        const body = new FormData();
+        body.append("lead_id", id);
+        body.append("upload_token", upload_token);
+        body.append("photo", photo);
+        const { data, error } = await supabase.functions.invoke("registration-photo", { body });
+        if (error || data?.error) throw new Error(data?.error || "Não foi possível enviar a foto. Tente novamente.");
+      }
       await saveLead(id, clean, "concluido");
       setLeadId(id);
       setDone(true);
@@ -239,67 +276,68 @@ export default function Cadastro() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-100 px-4 py-10">
-      <div className="mx-auto max-w-2xl">
-        <div className="mb-4 flex items-center justify-between">
-          <Link
-            to="/"
-            className="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-50"
-          >
-            ← Voltar
-          </Link>
-          {tenantName && (
-            <span className="rounded-full bg-red-600 px-3 py-1.5 text-xs font-bold text-white shadow">
-              Consultor: {tenantName}
-            </span>
-          )}
-        </div>
-
-        <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-xl">
-          <div className="bg-red-600 px-6 py-6 sm:px-8">
-            <h1 className="text-2xl font-bold text-white">Cadastro do cliente</h1>
-            <p className="mt-1 text-sm text-red-100">
-              Olá! Antes de começar, precisamos te identificar. Preencha seus dados para solicitar os equipamentos.
-            </p>
+    <div className="min-h-screen bg-background pb-12">
+      <header className="bg-primary text-primary-foreground">
+        <div className="mx-auto max-w-2xl px-5 pb-7 pt-5 text-center sm:pb-8">
+          <div className="flex items-center justify-between">
+            <Button asChild variant="ghost" size="sm" className="text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground">
+              <Link to="/"><ArrowLeft /> Voltar</Link>
+            </Button>
+            {tenantName && <span className="text-xs font-semibold">Consultor: {tenantName}</span>}
           </div>
-
-          <form onSubmit={submit} className="grid gap-4 p-6 sm:grid-cols-2 sm:p-8">
-            {FIELDS.map((f) => (
-              <div key={f.k} className={f.wide ? "sm:col-span-2" : ""}>
-                <label className={labelCls} htmlFor={`f-${f.k}`}>{f.label}</label>
-                <input
-                  id={`f-${f.k}`}
-                  className={inputCls}
-                  required={f.required}
-                  inputMode={f.numeric ? "numeric" : undefined}
-                  maxLength={200}
-                  placeholder={f.placeholder}
-                  value={form[f.k]}
-                  onChange={(e) => change(f.k, e.target.value)}
-                />
-              </div>
-            ))}
-
-            {err && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2">
-                {err}
-              </div>
-            )}
-
-            <div className="sm:col-span-2">
-              <button
-                disabled={saving}
-                className="w-full rounded-full bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition hover:bg-red-700 disabled:opacity-60"
-              >
-                {saving ? "Enviando..." : "Finalizar cadastro"}
-              </button>
-              <p className="mt-3 text-center text-xs text-neutral-400">
-                Seus dados são usados apenas para o atendimento do programa.
-              </p>
-            </div>
-          </form>
+          <img src={juntosPlus.url} alt="Juntos+" className="mx-auto mt-1 h-40 w-40 object-contain sm:h-44 sm:w-44" />
+          <h1 className="mt-4 text-3xl font-bold">Cadastro do cliente</h1>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-primary-foreground/90">
+            Preencha seus dados para solicitar os equipamentos para seu estabelecimento.
+          </p>
         </div>
-      </div>
+      </header>
+
+      <main className="mx-auto max-w-2xl px-5 pt-8 sm:px-8">
+        <div className="mb-6 flex items-center gap-3 border-b border-border pb-4">
+          <Store className="h-6 w-6 text-primary" />
+          <h2 className="text-lg font-bold text-foreground">Você e seu estabelecimento</h2>
+        </div>
+        <form onSubmit={submit} className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
+          {FIELDS.map((f) => (
+            <div key={f.k} className={f.wide ? "sm:col-span-2" : ""}>
+              <label className={labelCls} htmlFor={`f-${f.k}`}>{f.label}</label>
+              <input id={`f-${f.k}`} className={inputCls} required={f.required}
+                inputMode={f.numeric ? "numeric" : undefined} maxLength={200}
+                placeholder={f.placeholder} value={form[f.k]}
+                onChange={(e) => change(f.k, e.target.value)} />
+            </div>
+          ))}
+          <div className="sm:col-span-2">
+            <label className={labelCls} htmlFor="facade-photo">Foto de frente do estabelecimento <span className="font-normal normal-case">(opcional)</span></label>
+            <input ref={photoInput} id="facade-photo" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only"
+              onChange={e => choosePhoto(e.target.files?.[0])} disabled={saving} />
+            {photoPreview ? (
+              <div className="overflow-hidden rounded-lg border border-border">
+                <img src={photoPreview} alt="Foto de frente do estabelecimento" className="h-52 w-full object-contain bg-muted" />
+                <div className="flex items-center justify-between gap-3 p-3">
+                  <span className="flex min-w-0 items-center gap-2 text-sm text-foreground"><CheckCircle2 className="h-4 w-4 shrink-0 text-primary" /><span className="truncate">{photo?.name}</span></span>
+                  <Button type="button" variant="ghost" size="icon" aria-label="Remover foto" disabled={saving} onClick={() => { setPhoto(null); if (photoInput.current) photoInput.current.value = ""; }}><X /></Button>
+                </div>
+              </div>
+            ) : (
+              <Button type="button" variant="outline" disabled={saving} onClick={() => photoInput.current?.click()}
+                className="h-28 w-full flex-col gap-2 whitespace-normal border-dashed border-primary/40 bg-primary/5 hover:bg-primary/10">
+                <Camera className="h-7 w-7 text-primary" />
+                <span className="font-semibold text-primary">Adicionar foto da fachada</span>
+                <span className="text-xs font-normal text-muted-foreground">JPG, PNG ou WebP · até 5 MB</span>
+              </Button>
+            )}
+          </div>
+          {err && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive sm:col-span-2">{err}</p>}
+          <div className="border-t border-border pt-5 sm:col-span-2">
+            <Button type="submit" disabled={saving} className="h-13 w-full rounded-lg text-base font-bold">
+              {saving ? <><LoaderCircle className="animate-spin" /> Enviando...</> : <><Send /> Finalizar cadastro</>}
+            </Button>
+            <p className="mt-4 text-center text-xs text-muted-foreground">Seus dados e sua foto são usados apenas para o atendimento do programa.</p>
+          </div>
+        </form>
+      </main>
     </div>
   );
 }

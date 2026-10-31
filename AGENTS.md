@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Keep product data and image resolution in a shared products module so the storefront and admin use the same catalog.
+- Attach registration facade photos through a server-generated draft capability and a validating public edge function; store only paths in leads and authorize private reads through the existing lead RLS so admin and tenant share one secure flow.
 - Resolve seeded catalog photos through CDN asset pointers in the shared product module; stable asset keys keep catalog data independent of delivery URLs.
 - Store uploaded product image paths, not long-lived signed URLs; generate temporary read URLs under product-aware storage policies.
 - Store manual checkout settings as one public allowlisted site_settings entry with admin-only writes; never infer payment confirmation or process money from these settings.
