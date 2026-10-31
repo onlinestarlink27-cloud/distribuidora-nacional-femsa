@@ -109,6 +109,11 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
 
   async function remove(id: string) {
     if (!confirm("Excluir este cadastro?")) return;
+    const lead = leads.find(item => item.id === id);
+    if (lead?.facade_photo_path) {
+      const { error } = await supabase.storage.from("lead-photos").remove([lead.facade_photo_path]);
+      if (error) { setPhotoError("Não foi possível excluir a foto. Tente novamente."); return; }
+    }
     await supabase.from("leads").delete().eq("id", id);
     load();
   }
