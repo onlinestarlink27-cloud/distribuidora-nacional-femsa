@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import juntosPlus from "@/assets/juntos-plus.png.asset.json";
 
 type Form = {
   full_name: string;
@@ -185,11 +186,11 @@ export default function Cadastro() {
     return (
       <div className="min-h-screen bg-neutral-100 px-4 py-14">
         <div className="mx-auto max-w-lg rounded-3xl border border-neutral-200 bg-white p-8 text-center shadow-xl">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50 text-emerald-600">
-            <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
+          <img
+            src={juntosPlus.url}
+            alt="Juntos+"
+            className="mx-auto h-32 w-32 rounded-2xl object-cover shadow-lg shadow-red-600/20"
+          />
           <h1 className="mt-4 text-2xl font-bold text-neutral-900">Parabéns! Seu cadastro foi concluído com sucesso.</h1>
           <p className="mt-2 text-sm font-semibold text-neutral-600">
             Dentro de 24h retornaremos com o resultado da sua análise.... aguarde
