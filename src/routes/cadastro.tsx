@@ -190,8 +190,11 @@ export default function Cadastro() {
               <path d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-neutral-900">Cadastro realizado com sucesso!</h1>
-          <p className="mt-2 text-sm text-neutral-500">
+          <h1 className="mt-4 text-2xl font-bold text-neutral-900">Parabéns! Seu cadastro foi concluído com sucesso.</h1>
+          <p className="mt-2 text-sm font-semibold text-neutral-600">
+            Dentro de 24h retornaremos com o resultado da sua análise.... aguarde
+          </p>
+          <p className="mt-1 text-sm text-neutral-500">
             Recebemos seus dados{tenantName ? ` e o consultor ${tenantName} já foi avisado` : ""}. Agora baixe o
             aplicativo para acompanhar seu pedido.
           </p>
