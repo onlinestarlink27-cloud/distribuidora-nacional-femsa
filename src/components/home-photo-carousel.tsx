@@ -58,7 +58,7 @@ export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da 
 
   const frameWidth = `min(100%, calc(min(68svh, 760px) * ${ratio}))`;
 
-  return <div role="region" aria-roledescription="carrossel" aria-label={label} className="relative w-full min-w-0" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
+  return <div role="region" aria-roledescription="carrossel" aria-label={label} className="relative w-full min-w-0 overflow-x-clip" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
     {/* halo vermelho atras da moldura */}
     <div aria-hidden className="pointer-events-none absolute -inset-x-6 -top-8 -bottom-12 -z-10 rounded-[3.5rem] bg-primary/20 blur-3xl" />
 
