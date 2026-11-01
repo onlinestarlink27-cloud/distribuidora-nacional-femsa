@@ -576,11 +576,13 @@
     right: 20px;
     bottom: 20px;
     width: 216px;
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 8px;
   }
   .home-action { height: 38px; font-size: 0.82rem; }
+  .home-actions .home-action { padding-inline: 0.9rem; }
   .home-actions .home-action svg { width: 0.95rem; height: 0.95rem; }
 }
+
 
 
