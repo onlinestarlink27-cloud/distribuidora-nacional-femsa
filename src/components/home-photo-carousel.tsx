@@ -32,12 +32,27 @@ export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da 
     return () => window.clearInterval(timer);
   }, [api, images.length, paused, interacting, reduced]);
 
-  // A moldura acompanha a forma real da foto, sem sobrar espaço vazio ao redor.
+  // A moldura acompanha a forma real das fotos (mediana das proporções),
+  // sem sobrar espaço vazio ao redor de fotos verticais ou quadradas.
   useEffect(() => {
     let alive = true;
-    const probe = new window.Image();
-    probe.onload = () => { if (alive) setRatio(clampRatio(probe.naturalWidth / probe.naturalHeight)); };
-    probe.src = images[0] || fallback;
+    const srcs = (images.length ? images : [fallback]).slice(0, 8);
+    const ratios: number[] = [];
+    let done = 0;
+    const settle = (r: number | null) => {
+      if (r !== null) ratios.push(r);
+      done += 1;
+      if (done !== srcs.length || !alive || !ratios.length) return;
+      const sorted = [...ratios].sort((a, b) => a - b);
+      const mid = sorted[Math.floor(sorted.length / 2)];
+      setRatio(Math.min(1.6, Math.max(0.7, mid)));
+    };
+    srcs.forEach((src) => {
+      const probe = new window.Image();
+      probe.onload = () => settle(clampRatio(probe.naturalWidth / probe.naturalHeight));
+      probe.onerror = () => settle(null);
+      probe.src = src || fallback;
+    });
     return () => { alive = false; };
   }, [images, fallback]);
 
