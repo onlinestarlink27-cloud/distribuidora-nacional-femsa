@@ -178,6 +178,18 @@
 }
 .marquee-track:hover { animation-play-state: paused; }
 
+/* Foto ativa do carrossel da home: zoom suave de entrada */
+@keyframes hero-photo-in {
+  from { transform: scale(1.07); }
+  to { transform: scale(1); }
+}
+.hero-photo-active {
+  animation: hero-photo-in 5.5s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-active { animation: none; }
+}
+
 
 /* ============================================================
    Painéis (admin / painel do cliente) — dark sobrio e leve.
