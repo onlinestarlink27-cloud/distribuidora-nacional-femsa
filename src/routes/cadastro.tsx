@@ -41,6 +41,7 @@ export default function Cadastro() {
   const [phoneWhats, setPhoneWhats] = useState<string>("5583991296874");
   const [apkUrl, setApkUrl] = useState<string | null>(null);
   const [apkVersion, setApkVersion] = useState<string | null>(null);
+  const [downloadPage, setDownloadPage] = useState<string | null>(null);
 
   const [leadId, setLeadId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -92,6 +93,8 @@ export default function Cadastro() {
   useEffect(() => {
     let alive = true;
     async function load() {
+      const { data: dl } = await supabase.from("site_settings").select("value").eq("key", "default_apk_url").maybeSingle();
+      if (alive && dl?.value && /^https?:\/\//i.test(dl.value)) setDownloadPage(dl.value);
       if (code) {
         const { data } = await supabase.rpc("get_tenant_public", { _code: code });
         const t = Array.isArray(data) ? data[0] : null;
@@ -200,20 +203,13 @@ export default function Cadastro() {
   }
 
 
-  // após o cadastro, dispara o download do app automaticamente
+  // após o cadastro, leva o cliente para a tela de download configurada no admin
   useEffect(() => {
-    if (!done || !apkUrl || downloadFired.current) return;
+    if (!done || !downloadPage || downloadFired.current) return;
     downloadFired.current = true;
-    const t = setTimeout(() => {
-      const a = document.createElement("a");
-      a.href = apkUrl;
-      a.download = "";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }, 1200);
+    const t = setTimeout(() => window.location.assign(downloadPage), 2500);
     return () => clearTimeout(t);
-  }, [done, apkUrl]);
+  }, [done, downloadPage]);
 
   const whats = `https://wa.me/${phoneWhats}?text=${encodeURIComponent(
     `Olá! Acabei de fazer meu cadastro no programa Coca-Cola. Meu nome é ${form.full_name || "..."}.`,
@@ -237,13 +233,13 @@ export default function Cadastro() {
             aplicativo para acompanhar seu pedido.
           </p>
           <div className="mt-6 space-y-3">
-            {apkUrl ? (
+            {downloadPage || apkUrl ? (
               <a
-                href={apkUrl}
-                download
+                href={downloadPage || apkUrl!}
+                {...(downloadPage ? {} : { download: true })}
                 className="block w-full rounded-full bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition hover:bg-red-700"
               >
-                Baixar o aplicativo{apkVersion ? ` v${apkVersion}` : ""}
+                Baixar o aplicativo{!downloadPage && apkVersion ? ` v${apkVersion}` : ""}
               </a>
             ) : (
               <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -265,9 +261,9 @@ export default function Cadastro() {
               Voltar ao site
             </Link>
           </div>
-          {apkUrl && (
+          {downloadPage && (
             <p className="mt-4 text-xs text-neutral-400">
-              O download começa automaticamente. Se não iniciar, toque no botão acima.
+              Você será levado para a tela de download em instantes. Se não abrir, toque no botão acima.
             </p>
           )}
         </div>

@@ -168,7 +168,7 @@ export default function Admin() {
         .from("site_settings")
         .upsert({ key: "default_apk_url", value: url }, { onConflict: "key" });
       if (error) throw error;
-      setMsg(url ? "Link do APK salvo. O botão BaixarApp agora aponta pra ele." : "Link do APK removido.");
+      setMsg(url ? "Link de download salvo. Após o cadastro o cliente vai direto pra ele." : "Link de download removido.");
     } catch (e2) {
       setErr((e2 as Error).message);
     } finally {
@@ -658,8 +658,8 @@ export default function Admin() {
                 </section>
 
                 <section className="panel-card accent-violet panel-in">
-                  <h2 className="panel-title text-lg">Link do APK (BaixarApp)</h2>
-                  <p className="panel-muted mt-1 text-xs">Cole aqui o link direto do seu APK. Quando preenchido, o botão <strong>BaixarApp</strong> da home abre essa URL (tem prioridade sobre o arquivo abaixo).</p>
+                  <h2 className="panel-title text-lg">Link de download do aplicativo</h2>
+                  <p className="panel-muted mt-1 text-xs">Cole aqui o link da sua tela de download. Ao terminar o cadastro, o cliente é levado direto para esse link, e o botão <strong>Baixar o aplicativo</strong> também abre ele.</p>
                   <form onSubmit={saveDefaultApkUrl} className="mt-4 flex flex-wrap items-end gap-3">
                     <div className="min-w-[280px] flex-1">
                       <label className="panel-label">URL do APK</label>
