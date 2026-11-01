@@ -32,15 +32,20 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
   const [loading, setLoading] = useState(true);
   const [tick, setTick] = useState(0);
   const [canDelete, setCanDelete] = useState(!tenantId);
-  const [photoView, setPhotoView] = useState<{ url: string; name: string } | null>(null);
-  const [photoError, setPhotoError] = useState<string | null>(null);
+  const [openPhoto, setOpenPhoto] = useState<{ id: string; url: string } | null>(null);
+  const [photoError, setPhotoError] = useState<{ id: string; message: string } | null>(null);
 
-  async function viewPhoto(lead: Lead) {
+  const photoRef = useCallback((node: HTMLDivElement | null) => {
+    node?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, []);
+
+  async function togglePhoto(lead: Lead) {
     if (!lead.facade_photo_path) return;
+    if (openPhoto?.id === lead.id) { setOpenPhoto(null); return; }
     setPhotoError(null);
     const { data, error } = await supabase.storage.from("lead-photos").createSignedUrl(lead.facade_photo_path, 300);
-    if (error || !data) { setPhotoError("Não foi possível abrir a foto. Tente novamente."); return; }
-    setPhotoView({ url: data.signedUrl, name: lead.business_name || lead.full_name });
+    if (error || !data) { setPhotoError({ id: lead.id, message: "Não foi possível abrir a foto. Tente novamente." }); return; }
+    setOpenPhoto({ id: lead.id, url: data.signedUrl });
   }
 
   const load = useCallback(async () => {
@@ -112,8 +117,9 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
     const lead = leads.find(item => item.id === id);
     if (lead?.facade_photo_path) {
       const { error } = await supabase.storage.from("lead-photos").remove([lead.facade_photo_path]);
-      if (error) { setPhotoError("Não foi possível excluir a foto. Tente novamente."); return; }
+      if (error) { setPhotoError({ id, message: "Não foi possível excluir a foto. Tente novamente." }); return; }
     }
+    if (openPhoto?.id === id) setOpenPhoto(null);
     await supabase.from("leads").delete().eq("id", id);
     load();
   }
@@ -193,20 +199,21 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
                 </div>)}
                 <div className="min-w-0">
                   <dt className="mb-2 text-xs font-semibold text-muted-foreground">Foto da frente do estabelecimento</dt>
-                  <dd>{l.facade_photo_path ? <Button type="button" size="sm" variant="outline" className="panel-btn-ghost" onClick={() => viewPhoto(l)}><Camera /> Ver foto</Button> : <span className="text-sm text-muted-foreground">Não enviada</span>}</dd>
+                  <dd>{l.facade_photo_path ? <Button type="button" size="sm" variant="outline" className="panel-btn-ghost" aria-expanded={openPhoto?.id === l.id} onClick={() => togglePhoto(l)}><Camera /> {openPhoto?.id === l.id ? "Ocultar foto" : "Ver foto"}</Button> : <span className="text-sm text-muted-foreground">Não enviada</span>}</dd>
                 </div>
               </dl>
+              {photoError?.id === l.id && <p role="alert" className="mt-3 text-sm text-destructive">{photoError.message}</p>}
+              {openPhoto?.id === l.id && (
+                <div ref={photoRef} className="mt-4 rounded-xl border border-primary/40 bg-background/70 p-3">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold text-muted-foreground">Foto da frente do estabelecimento</p>
+                    <Button type="button" size="sm" variant="outline" className="panel-btn-ghost" onClick={() => setOpenPhoto(null)}><X /> Fechar foto</Button>
+                  </div>
+                  <img src={openPhoto.url} alt={`Fachada de ${l.business_name || l.full_name || "cliente"}`} className="mx-auto block max-h-[70dvh] w-auto max-w-full rounded-lg object-contain" />
+                </div>
+              )}
             </article>
           ))}
-        </div>
-      )}
-      {photoError && <p role="alert" className="mt-3 text-sm text-destructive">{photoError}</p>}
-      {photoView && (
-        <div role="dialog" aria-modal="true" aria-label="Foto da fachada" className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/70 p-4" onClick={() => setPhotoView(null)}>
-          <div className="w-full max-w-3xl rounded-lg bg-background p-4 text-foreground" onClick={e => e.stopPropagation()}>
-            <div className="mb-3 flex items-center justify-between gap-3"><h3 className="font-semibold">{photoView.name}</h3><Button size="icon" variant="ghost" aria-label="Fechar foto" onClick={() => setPhotoView(null)}><X /></Button></div>
-            <img src={photoView.url} alt={`Fachada de ${photoView.name}`} className="max-h-[75dvh] w-full object-contain" />
-          </div>
         </div>
       )}
     </section>
