@@ -270,20 +270,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
             id="form"
             className="relative z-10 order-3 rounded-2xl border border-neutral-200 bg-white p-5 text-center shadow-[0_20px_60px_-20px_rgba(0,0,0,0.15)] sm:p-6 lg:order-none lg:col-start-2 lg:row-start-2 lg:text-left"
           >
-            <p className="text-[18px] font-black leading-tight text-neutral-900 sm:text-[20px]">Solicite o seu kit</p>
-            <p className="text-[18px] font-black leading-tight sm:text-[20px]" style={{ color: RED }}>direto no WhatsApp</p>
-            <p className="mt-2 text-[13px] text-neutral-500">Atendimento humano. Sem formulário longo, sem robô.</p>
-            <a
-              href={WHATS}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg py-4 text-[14px] font-black uppercase tracking-wider text-white shadow-md transition hover:brightness-110"
-              style={{ backgroundColor: RED }}
-            >
-              <Icon d={I.whats} className="h-5 w-5" />
-              Falar no WhatsApp
-            </a>
-                        <div className="mt-4 overflow-hidden rounded-lg border border-neutral-200 bg-white">
+            <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white">
               <div className="flex items-center gap-2 border-b border-neutral-200 bg-neutral-50 px-3 py-2">
                 <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5" style={{ color: RED }}><path d="M12 8v5l3 2M12 22a10 10 0 100-20 10 10 0 000 20z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
                 <p className="text-[11px] font-black uppercase tracking-wider text-neutral-700">Como funciona o programa</p>
