@@ -218,7 +218,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
       {/* HERO */}
       <section id="top" className="relative overflow-hidden bg-white">
         <div className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 bg-gradient-to-l from-red-50/40 to-transparent" />
-        <div className="mx-auto grid max-w-[1600px] items-center gap-2 px-5 py-2 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,2.05fr)_minmax(300px,0.85fr)] lg:gap-x-8 lg:gap-y-6 lg:px-10 lg:py-10">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,2.05fr)_minmax(300px,0.85fr)] lg:gap-x-8 lg:gap-y-6 lg:px-10 lg:py-10">
           {/* Left: copy + benefits */}
           <div className="relative z-10 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-1 lg:text-left">
             <div
@@ -236,13 +236,13 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
               </div>
             </div>
             <span
-              className="inline-flex items-center gap-2 rounded-full border px-3 py-0.5 text-[10px] font-black uppercase tracking-wider sm:py-1.5"
+              className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-wider"
               style={{ borderColor: RED, color: RED }}
             >
               <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: RED }} />
               Programa oficial Coca-Cola · Comodato
             </span>
-            <h1 className="mt-1 font-black leading-[1.08] tracking-tight text-neutral-900 text-[1.75rem] sm:mt-5 sm:text-[2.5rem] lg:text-[3.5rem]">
+            <h1 className="mt-5 font-black leading-[1.08] tracking-tight text-neutral-900 text-[1.75rem] sm:text-[2.5rem] lg:text-[3.5rem]">
               <span className="block">Sua loja com a força da</span>
               <span className="my-2 flex items-center justify-center lg:justify-start">
                 <img
@@ -253,7 +253,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
               </span>
               <span className="block">vendendo mais bebida.</span>
             </h1>
-            <p className="mx-auto mt-2 max-w-[520px] text-[14px] leading-relaxed text-neutral-700 sm:mt-5 sm:text-[16px] lg:mx-0">
+            <p className="mx-auto mt-5 max-w-[520px] text-[14px] leading-relaxed text-neutral-700 sm:text-[16px] lg:mx-0">
               Receba mesa, cadeiras e freezer vertical <span className="font-bold text-neutral-900">instalados no seu ponto de venda</span>, sem investimento.
               <span className="mt-1 block text-neutral-500">Programa de comodato oficial Coca-Cola para lojistas que querem aumentar o giro de bebida e valorizar o ambiente da loja.</span>
             </p>
