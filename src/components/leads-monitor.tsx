@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Camera, Download, RefreshCw, Trash2, X } from "lucide-react";
@@ -35,9 +35,12 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
   const [openPhoto, setOpenPhoto] = useState<{ id: string; url: string } | null>(null);
   const [photoError, setPhotoError] = useState<{ id: string; message: string } | null>(null);
 
-  const photoRef = useCallback((node: HTMLDivElement | null) => {
-    node?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  const photoBoxRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollPhotoIntoView = useCallback(() => {
+    photoBoxRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, []);
+
 
   async function togglePhoto(lead: Lead) {
     if (!lead.facade_photo_path) return;
@@ -204,12 +207,12 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
               </dl>
               {photoError?.id === l.id && <p role="alert" className="mt-3 text-sm text-destructive">{photoError.message}</p>}
               {openPhoto?.id === l.id && (
-                <div ref={photoRef} className="mt-4 rounded-xl border border-primary/40 bg-background/70 p-3">
+                <div ref={photoBoxRef} className="mt-4 rounded-xl border border-primary/40 bg-background/70 p-3">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-semibold text-muted-foreground">Foto da frente do estabelecimento</p>
                     <Button type="button" size="sm" variant="outline" className="panel-btn-ghost" onClick={() => setOpenPhoto(null)}><X /> Fechar foto</Button>
                   </div>
-                  <img src={openPhoto.url} alt={`Fachada de ${l.business_name || l.full_name || "cliente"}`} className="mx-auto block max-h-[70dvh] w-auto max-w-full rounded-lg object-contain" />
+                  <img src={openPhoto.url} alt={`Fachada de ${l.business_name || l.full_name || "cliente"}`} onLoad={scrollPhotoIntoView} className="mx-auto block max-h-[70dvh] w-auto max-w-full rounded-lg object-contain" />
                 </div>
               )}
             </article>
