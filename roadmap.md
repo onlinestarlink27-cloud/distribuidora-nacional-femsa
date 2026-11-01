@@ -21,3 +21,4 @@
 - [x] Validar edição, preços, carrinho, chave Pix e links com sessão admin; restaurar dados após testes.
 - [ ] Alerta de fotos públicas: aguarda aprovação para reconhecer como intencional o acesso apenas às imagens de produtos ativos.
 - [x] Corrigir o alerta da foto inicial: removida leitura pública direta; serviço entrega somente a foto escolhida com URL temporária. Exibição pública e bloqueio de caminhos arbitrários verificados; conta atual não permite repetir teste de upload admin.
+- [x] Tirar do cartão da home o título "Solicite o seu kit direto no WhatsApp", a frase miúda e o botão de WhatsApp; ficou somente o explicativo "Como funciona o programa".
