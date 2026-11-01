@@ -56,7 +56,7 @@ export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da 
     return () => { alive = false; };
   }, [images, fallback]);
 
-  const frameWidth = `min(100%, calc(min(68svh, 760px) * ${ratio}))`;
+  const frameWidth = `min(100%, calc(min(74svh, 820px) * ${ratio}))`;
 
   return <div role="region" aria-roledescription="carrossel" aria-label={label} className="relative w-full min-w-0 overflow-x-clip" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
     {/* halo vermelho atras da moldura */}
@@ -68,8 +68,11 @@ export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da 
         <div ref={viewport} className="overflow-hidden rounded-[1.6rem] bg-background ring-1 ring-inset ring-foreground/5">
           <div className="flex touch-pan-y">
             {images.map((src, index) => <div key={`${index}-${src}`} role="group" aria-roledescription="slide" aria-label={`Foto ${index + 1} de ${images.length}`} className="min-w-0 flex-[0_0_100%]">
-              <div className="relative flex w-full items-center justify-center" style={{ aspectRatio: String(ratio) }}>
-                <img src={src || fallback} alt={`${label} ${index + 1}`} className={`h-full w-full object-contain ${index === selected && !reduced ? "hero-photo-active" : ""}`} loading="eager" onError={event => { if (event.currentTarget.getAttribute("src") !== fallback) event.currentTarget.src = fallback; }} />
+              <div className="relative flex w-full items-center justify-center overflow-hidden" style={{ aspectRatio: String(ratio) }}>
+                {/* fundo desfocado com a propria foto: preenche as bordas sem faixas brancas */}
+                <img src={src || fallback} aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl" loading="eager" />
+                <div aria-hidden className="absolute inset-0 bg-background/45" />
+                <img src={src || fallback} alt={`${label} ${index + 1}`} className={`relative h-full w-full object-contain ${index === selected && !reduced ? "hero-photo-active" : ""}`} loading="eager" onError={event => { if (event.currentTarget.getAttribute("src") !== fallback) event.currentTarget.src = fallback; }} />
                 <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-foreground/30 to-transparent" />
               </div>
             </div>)}
