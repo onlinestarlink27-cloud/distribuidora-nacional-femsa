@@ -64,6 +64,13 @@
       "when": 1793487350329,
       "tag": "0008_admin_facade_photo_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793540671629,
+      "tag": "0009_bind_facade_photo_reads",
+      "breakpoints": true
     }
   ]
 }
