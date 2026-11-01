@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Camera, X } from "lucide-react";
+import { Camera, Download, RefreshCw, Trash2, X } from "lucide-react";
 
 export type Lead = {
   id: string;
@@ -122,7 +122,7 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
   const done = leads.filter((l) => l.status === "concluido").length;
 
   return (
-    <section className="panel-card accent-sky panel-in">
+    <section className="panel-card accent-sky panel-in leads-details min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="panel-title text-lg">Monitoramento de cadastros</h2>
@@ -130,28 +130,28 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
             Atualiza em tempo real conforme o cliente digita cada informação.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="panel-badge live">
             <span className="panel-dot" /> ao vivo
           </span>
-          <button onClick={exportTxt} className="panel-btn-ghost" disabled={leads.length === 0}>
-            ⬇ Baixar dados (.txt)
-          </button>
-          <button onClick={load} className="panel-btn-ghost">
-            Atualizar
-          </button>
+          <Button variant="outline" onClick={exportTxt} className="panel-btn-ghost" disabled={leads.length === 0}>
+            <Download /> Baixar dados (.txt)
+          </Button>
+          <Button variant="outline" onClick={load} className="panel-btn-ghost">
+            <RefreshCw /> Atualizar
+          </Button>
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-3">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
           { l: "Total", v: leads.length },
           { l: "Preenchendo agora", v: typing },
           { l: "Concluídos", v: done },
         ].map((s) => (
-          <div key={s.l} className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
-            <p className="panel-muted text-[10px] font-bold uppercase tracking-wider">{s.l}</p>
-            <p className="mt-0.5 text-xl font-black text-zinc-100">{s.v}</p>
+          <div key={s.l} className="rounded-lg border border-border bg-muted px-3 py-2">
+            <p className="text-xs font-bold text-muted-foreground">{s.l}</p>
+            <p className="mt-0.5 text-xl font-black text-foreground">{s.v}</p>
           </div>
         ))}
       </div>
@@ -161,64 +161,43 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
       ) : leads.length === 0 ? (
         <p className="panel-muted mt-4 text-sm">Nenhum cadastro ainda.</p>
       ) : (
-        <div className="mt-4 overflow-x-auto">
-          <table className="panel-table">
-            <thead>
-              <tr>
-                <th>Situação</th>
-                <th>Nome</th>
-                <th>WhatsApp</th>
-                <th>Doc</th>
-                <th>Estabelecimento</th>
-                <th>Cidade</th>
-                <th>Endereço</th>
-                <th>Fachada</th>
-                {showCode && <th>Link</th>}
-                <th>Quando</th>
-                {canDelete && <th></th>}
-              </tr>
-            </thead>
-            <tbody>
-              {leads.map((l) => (
-                <tr key={l.id}>
-                  <td>
-                    <span className={`panel-badge ${l.status === "concluido" ? "on" : "live"}`}>
-                      {l.status === "concluido" ? "concluído" : "digitando"}
-                    </span>
-                  </td>
-                  <td className="font-semibold text-zinc-100">{l.full_name || "—"}</td>
-                  <td className="font-mono text-xs">
-                    {l.phone ? (
-                      <a
-                        href={`https://wa.me/${l.phone.length > 11 ? l.phone : `55${l.phone}`}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-emerald-300 underline decoration-emerald-500/40"
-                      >
-                        {l.phone}
-                      </a>
-                    ) : (
-                      "—"
-                    )}
-                  </td>
-                  <td className="font-mono text-xs">{l.doc || "—"}</td>
-                  <td>{l.business_name || "—"}</td>
-                  <td>{l.city || "—"}</td>
-                  <td className="max-w-[16rem] text-xs">{l.address || "—"}</td>
-                  <td>{l.facade_photo_path ? <Button type="button" size="sm" variant="outline" onClick={() => viewPhoto(l)}><Camera /> Ver foto</Button> : "—"}</td>
-                  {showCode && <td className="font-mono text-xs">{l.tenant_code || "site"}</td>}
-                  <td className="panel-muted whitespace-nowrap text-xs">{timeAgo(l.updated_at)}</td>
-                  {canDelete && (
-                    <td>
-                      <button onClick={() => remove(l.id)} className="panel-btn-ghost danger">
-                        Excluir
-                      </button>
-                    </td>
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-5 min-w-0 divide-y divide-border">
+          {leads.map((l) => (
+            <article key={l.id} aria-label={`Cadastro de ${l.full_name || "cliente"}`} className="min-w-0 py-6 first:pt-0">
+              <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1 basis-48">
+                  <h3 className="whitespace-pre-wrap break-words text-lg font-bold text-foreground [overflow-wrap:anywhere]">{l.full_name || "Nome não informado"}</h3>
+                  <p className="mt-1 text-xs text-muted-foreground">Atualizado há {timeAgo(l.updated_at)}</p>
+                </div>
+                <span className={`panel-badge ${l.status === "concluido" ? "on" : "live"}`}>
+                  {l.status === "concluido" ? "concluído" : "digitando"}
+                </span>
+                {canDelete && <Button variant="outline" size="sm" onClick={() => remove(l.id)} className="panel-btn-ghost danger" aria-label={`Excluir cadastro de ${l.full_name || "cliente"}`}><Trash2 /> Excluir</Button>}
+              </div>
+              <dl className="grid min-w-0 grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2">
+                <div className="min-w-0">
+                  <dt className="mb-1 text-xs font-semibold text-muted-foreground">WhatsApp</dt>
+                  <dd className="break-words text-sm text-foreground [overflow-wrap:anywhere]">{l.phone ? <a href={`https://wa.me/${l.phone.length > 11 ? l.phone : `55${l.phone}`}`} target="_blank" rel="noreferrer" className="font-mono underline underline-offset-4">{l.phone}</a> : "Não informado"}</dd>
+                </div>
+                {[
+                  { label: "CPF / CNPJ", value: l.doc },
+                  { label: "Estabelecimento", value: l.business_name },
+                  { label: "Cidade / Estado", value: l.city },
+                  { label: "Endereço completo", value: l.address, wide: true },
+                  ...(showCode ? [{ label: "Link de origem (código)", value: l.tenant_code || "site" }] : []),
+                  { label: "Cadastro criado em", value: new Date(l.created_at).toLocaleString("pt-BR") },
+                  { label: "Última atualização", value: new Date(l.updated_at).toLocaleString("pt-BR") },
+                ].map(field => <div key={field.label} className={`min-w-0 ${field.wide ? "md:col-span-2" : ""}`}>
+                  <dt className="mb-1 text-xs font-semibold text-muted-foreground">{field.label}</dt>
+                  <dd className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground [overflow-wrap:anywhere]">{field.value || "Não informado"}</dd>
+                </div>)}
+                <div className="min-w-0">
+                  <dt className="mb-2 text-xs font-semibold text-muted-foreground">Foto da frente do estabelecimento</dt>
+                  <dd>{l.facade_photo_path ? <Button type="button" size="sm" variant="outline" className="panel-btn-ghost" onClick={() => viewPhoto(l)}><Camera /> Ver foto</Button> : <span className="text-sm text-muted-foreground">Não enviada</span>}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
         </div>
       )}
       {photoError && <p role="alert" className="mt-3 text-sm text-destructive">{photoError}</p>}

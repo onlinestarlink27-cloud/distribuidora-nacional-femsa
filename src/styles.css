@@ -421,6 +421,14 @@
 
 .panel-muted { color: rgba(233, 233, 236, 0.55); }
 
+/* Local tokens preserve the dark monitoring view without changing other pages. */
+.panel-dark .leads-details {
+  --foreground: hsl(240 5% 96%);
+  --muted-foreground: hsl(240 6% 72%);
+  --muted: hsl(240 12% 8% / 70%);
+  --border: hsl(240 6% 90% / 12%);
+}
+
 .panel-title {
   font-weight: 800;
   letter-spacing: -0.02em;
