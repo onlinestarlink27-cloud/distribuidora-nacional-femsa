@@ -65,7 +65,7 @@ export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da 
     {/* moldura em gradiente, centralizada e com o tamanho da foto */}
     <div className="relative mx-auto" style={{ width: frameWidth }}>
       <div className="relative rounded-[1.75rem] p-[3px] shadow-[0_45px_90px_-35px_rgba(122,10,28,0.75)]" style={{ backgroundImage: "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 45%, var(--color-primary) 100%)" }}>
-        <div ref={viewport} className="overflow-hidden rounded-[1.6rem] bg-muted">
+        <div ref={viewport} className="overflow-hidden rounded-[1.6rem] bg-background ring-1 ring-inset ring-foreground/5">
           <div className="flex touch-pan-y">
             {images.map((src, index) => <div key={`${index}-${src}`} role="group" aria-roledescription="slide" aria-label={`Foto ${index + 1} de ${images.length}`} className="min-w-0 flex-[0_0_100%]">
               <div className="relative flex w-full items-center justify-center" style={{ aspectRatio: String(ratio) }}>
