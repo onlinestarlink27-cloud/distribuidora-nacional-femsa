@@ -558,32 +558,26 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
           </div>
         </div>
         <div className="border-t border-white/10">
-          <p className="mx-auto max-w-[1400px] px-6 py-4 pb-40 text-center text-[11px] text-white/40 sm:pb-4 lg:px-10">
+          <p className="mx-auto max-w-[1400px] px-6 py-4 pb-24 text-center text-[11px] text-white/40 sm:pb-4 lg:px-10">
             © {new Date().getFullYear()} · Este site é uma página promocional para parceiros comerciais.
 
           </p>
         </div>
       </footer>
 
-      {/* Floating actions: big and impossible to miss on phones, compact stack on desktop. */}
+      {/* Floating actions: two compact pills, always visible without covering the page. */}
       <div className="home-actions">
-        <Button asChild className="home-action home-action-primary">
+        <Button asChild className="home-action">
           <a href="/loja"><ShoppingCart />Acesso Lojista</a>
-        </Button>
-        <Button asChild className="home-action sm:hidden">
-          <a href={WHATS} target="_blank" rel="noopener noreferrer">
-            <Icon d={I.whats} />
-            WhatsApp
-          </a>
         </Button>
         <Button asChild className="home-action">
           <a href={cadastroHref}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a3 3 0 100 6 3 3 0 000-6zM19 8v6M16 11h6"/></svg>
-            <span className="sm:hidden">Cadastro</span>
-            <span className="hidden sm:inline">Cadastro do cliente</span>
+            Cadastro
           </a>
         </Button>
       </div>
+
 
 
     </main>
