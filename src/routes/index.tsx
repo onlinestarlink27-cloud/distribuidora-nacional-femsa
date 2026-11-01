@@ -218,7 +218,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
       {/* HERO */}
       <section id="top" className="relative overflow-hidden bg-white">
         <div className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 bg-gradient-to-l from-red-50/40 to-transparent" />
-        <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,2.05fr)_minmax(300px,0.85fr)] lg:gap-x-8 lg:gap-y-6 lg:px-10 lg:py-10">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-5 px-5 py-6 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,2.05fr)_minmax(300px,0.85fr)] lg:gap-x-8 lg:gap-y-6 lg:px-10 lg:py-10">
           {/* Left: copy + benefits */}
           <div className="relative z-10 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-1 lg:text-left">
             <div
@@ -242,7 +242,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
               <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: RED }} />
               Programa oficial Coca-Cola · Comodato
             </span>
-            <h1 className="mt-5 font-black leading-[1.08] tracking-tight text-neutral-900 text-[1.75rem] sm:text-[2.5rem] lg:text-[3.5rem]">
+            <h1 className="mt-3 font-black leading-[1.08] tracking-tight text-neutral-900 text-[1.75rem] sm:mt-5 sm:text-[2.5rem] lg:text-[3.5rem]">
               <span className="block">Sua loja com a força da</span>
               <span className="my-2 flex items-center justify-center lg:justify-start">
                 <img
