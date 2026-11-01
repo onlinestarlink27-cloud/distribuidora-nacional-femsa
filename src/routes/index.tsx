@@ -218,7 +218,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
       {/* HERO */}
       <section id="top" className="relative overflow-hidden bg-white">
         <div className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 bg-gradient-to-l from-red-50/40 to-transparent" />
-        <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,2.05fr)_minmax(300px,0.85fr)] lg:gap-x-8 lg:gap-y-6 lg:px-10 lg:py-10">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-4 px-5 py-4 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,2.05fr)_minmax(300px,0.85fr)] lg:gap-x-8 lg:gap-y-6 lg:px-10 lg:py-10">
           {/* Left: copy + benefits */}
           <div className="relative z-10 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-1 lg:text-left">
             <div
@@ -236,13 +236,13 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
               </div>
             </div>
             <span
-              className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-wider"
+              className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider sm:py-1.5"
               style={{ borderColor: RED, color: RED }}
             >
               <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: RED }} />
               Programa oficial Coca-Cola · Comodato
             </span>
-            <h1 className="mt-5 font-black leading-[1.08] tracking-tight text-neutral-900 text-[1.75rem] sm:text-[2.5rem] lg:text-[3.5rem]">
+            <h1 className="mt-3 font-black leading-[1.08] tracking-tight text-neutral-900 text-[1.75rem] sm:mt-5 sm:text-[2.5rem] lg:text-[3.5rem]">
               <span className="block">Sua loja com a força da</span>
               <span className="my-2 flex items-center justify-center lg:justify-start">
                 <img
@@ -558,32 +558,26 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
           </div>
         </div>
         <div className="border-t border-white/10">
-          <p className="mx-auto max-w-[1400px] px-6 py-4 pb-40 text-center text-[11px] text-white/40 sm:pb-4 lg:px-10">
+          <p className="mx-auto max-w-[1400px] px-6 py-4 pb-24 text-center text-[11px] text-white/40 sm:pb-4 lg:px-10">
             © {new Date().getFullYear()} · Este site é uma página promocional para parceiros comerciais.
 
           </p>
         </div>
       </footer>
 
-      {/* Floating actions: big and impossible to miss on phones, compact stack on desktop. */}
+      {/* Floating actions: two compact pills, always visible without covering the page. */}
       <div className="home-actions">
-        <Button asChild className="home-action home-action-primary">
+        <Button asChild className="home-action">
           <a href="/loja"><ShoppingCart />Acesso Lojista</a>
-        </Button>
-        <Button asChild className="home-action sm:hidden">
-          <a href={WHATS} target="_blank" rel="noopener noreferrer">
-            <Icon d={I.whats} />
-            WhatsApp
-          </a>
         </Button>
         <Button asChild className="home-action">
           <a href={cadastroHref}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a3 3 0 100 6 3 3 0 000-6zM19 8v6M16 11h6"/></svg>
-            <span className="sm:hidden">Cadastro</span>
-            <span className="hidden sm:inline">Cadastro do cliente</span>
+            Cadastro
           </a>
         </Button>
       </div>
+
 
 
     </main>
