@@ -568,8 +568,9 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
       {/* Floating actions: two compact pills, always visible without covering the page. */}
       <div className="home-actions">
         <Button asChild className="home-action">
-          <a href="/loja"><ShoppingCart />Acesso Lojista</a>
+          <a href="/loja"><ShoppingCart />Lojista</a>
         </Button>
+
         <Button asChild className="home-action">
           <a href={cadastroHref}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a3 3 0 100 6 3 3 0 000-6zM19 8v6M16 11h6"/></svg>
