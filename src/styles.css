@@ -543,16 +543,16 @@
 }
 
 /* ============ Home floating actions ============
-   Compact and professional: two small pills.
-   Phones: slim centered bar. Desktop: small stack in the corner. */
+   Compact and professional: two small pills, centered on phones,
+   a small stack in the corner on desktop. */
 .home-actions {
   position: fixed;
   z-index: 50;
   right: 10px;
   bottom: 10px;
   left: 10px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  justify-content: center;
   gap: 8px;
 }
 
@@ -566,7 +566,9 @@
     0 6px 16px -8px rgb(0 0 0 / 0.45),
     0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent);
 }
+.home-actions .home-action { padding-inline: 1rem; }
 .home-actions .home-action svg { width: 1rem; height: 1rem; }
+
 
 @media (min-width: 640px) {
   .home-actions {
