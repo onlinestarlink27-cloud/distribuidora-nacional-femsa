@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Camera, Download, RefreshCw, Trash2, X } from "lucide-react";
+import { Camera, Download, FileDown, RefreshCw, Trash2, X } from "lucide-react";
 
 export type Lead = {
   id: string;
@@ -18,6 +18,17 @@ export type Lead = {
   updated_at: string;
   facade_photo_path?: string | null;
 };
+
+function slug(s: string) {
+  const clean = (s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+  return clean || "cliente";
+}
 
 function timeAgo(iso: string) {
   const s = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
@@ -77,42 +88,76 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
     if (tick > 0) load();
   }, [tick, load]);
 
-  function exportTxt() {
+  const esc = (s: string) => (s || "—").replace(/\r?\n/g, " ");
+
+  function pad(n: number) { return String(n).padStart(2, "0"); }
+
+  function stamp() {
     const now = new Date();
-    const pad = (n: number) => String(n).padStart(2, "0");
-    const stamp = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-    const esc = (s: string) => (s || "—").replace(/\r?\n/g, " ");
+    return `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  }
+
+  function fileStamp() {
+    const now = new Date();
+    return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  }
+
+  function leadLines(l: Lead, n?: number) {
+    const lines: string[] = [];
+    if (n) lines.push(`#${n}`);
+    lines.push(`Situacao:        ${l.status === "concluido" ? "concluido" : "digitando"}`);
+    lines.push(`Nome:            ${esc(l.full_name)}`);
+    lines.push(`WhatsApp:        ${esc(l.phone)}`);
+    lines.push(`Doc:             ${esc(l.doc)}`);
+    lines.push(`Estabelecimento: ${esc(l.business_name)}`);
+    lines.push(`Cidade:          ${esc(l.city)}`);
+    lines.push(`Endereco:        ${esc(l.address)}`);
+    lines.push(`Foto da fachada: ${l.facade_photo_path ? "enviada" : "nao enviada"}`);
+    if (showCode) lines.push(`Link (codigo):   ${esc(l.tenant_code || "site")}`);
+    lines.push(`Criado em:       ${new Date(l.created_at).toLocaleString("pt-BR")}`);
+    lines.push(`Atualizado em:   ${new Date(l.updated_at).toLocaleString("pt-BR")}`);
+    lines.push("----------------------------------------");
+    lines.push("");
+    return lines;
+  }
+
+  function saveText(name: string, text: string) {
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportTxt() {
     const lines: string[] = [
       "========================================",
       "  CLIENTES CADASTRADOS",
-      `  Exportado em: ${stamp}`,
+      `  Exportado em: ${stamp()}`,
       `  Total: ${leads.length}  |  Preenchendo: ${typing}  |  Concluídos: ${done}`,
       "========================================",
       "",
     ];
-    leads.forEach((l, i) => {
-      lines.push(`#${i + 1}`);
-      lines.push(`Situacao:        ${l.status === "concluido" ? "concluido" : "digitando"}`);
-      lines.push(`Nome:            ${esc(l.full_name)}`);
-      lines.push(`WhatsApp:        ${esc(l.phone)}`);
-      lines.push(`Doc:             ${esc(l.doc)}`);
-      lines.push(`Estabelecimento: ${esc(l.business_name)}`);
-      lines.push(`Cidade:          ${esc(l.city)}`);
-      lines.push(`Endereco:        ${esc(l.address)}`);
-      if (showCode) lines.push(`Link (codigo):   ${esc(l.tenant_code || "site")}`);
-      lines.push(`Criado em:       ${new Date(l.created_at).toLocaleString("pt-BR")}`);
-      lines.push(`Atualizado em:   ${new Date(l.updated_at).toLocaleString("pt-BR")}`);
-      lines.push("----------------------------------------");
-      lines.push("");
-    });
-    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
+    leads.forEach((l, i) => { lines.push(...leadLines(l, i + 1)); });
     const scope = tenantId ? `usuario-${tenantId.slice(0, 8)}` : "todos";
-    a.href = url;
-    a.download = `clientes-${scope}-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+    saveText(`clientes-${scope}-${fileStamp()}.txt`, lines.join("\n"));
+  }
+
+  function exportOne(l: Lead) {
+    const lines: string[] = [
+      "========================================",
+      "  FICHA DO CLIENTE",
+      `  Exportado em: ${stamp()}`,
+      "========================================",
+      "",
+      ...leadLines(l),
+    ];
+    saveText(
+      `cliente-${slug(l.full_name || l.business_name || l.id)}-${fileStamp()}.txt`,
+      lines.join("\n"),
+    );
   }
 
   async function remove(id: string) {
@@ -178,10 +223,13 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
                   <h3 className="whitespace-pre-wrap break-words text-lg font-bold text-foreground [overflow-wrap:anywhere]">{l.full_name || "Nome não informado"}</h3>
                   <p className="mt-1 text-xs text-muted-foreground">Atualizado há {timeAgo(l.updated_at)}</p>
                 </div>
-                <span className={`panel-badge ${l.status === "concluido" ? "on" : "live"}`}>
-                  {l.status === "concluido" ? "concluído" : "digitando"}
-                </span>
-                {canDelete && <Button variant="outline" size="sm" onClick={() => remove(l.id)} className="panel-btn-ghost danger" aria-label={`Excluir cadastro de ${l.full_name || "cliente"}`}><Trash2 /> Excluir</Button>}
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  <span className={`panel-badge ${l.status === "concluido" ? "on" : "live"}`}>
+                    {l.status === "concluido" ? "concluído" : "digitando"}
+                  </span>
+                  <Button variant="outline" size="sm" onClick={() => exportOne(l)} className="panel-btn-ghost" aria-label={`Baixar ficha de ${l.full_name || "cliente"}`}><FileDown /> Baixar</Button>
+                  {canDelete && <Button variant="outline" size="sm" onClick={() => remove(l.id)} className="panel-btn-ghost danger" aria-label={`Excluir cadastro de ${l.full_name || "cliente"}`}><Trash2 /> Excluir</Button>}
+                </div>
               </div>
               <dl className="grid min-w-0 grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2">
                 <div className="min-w-0">
