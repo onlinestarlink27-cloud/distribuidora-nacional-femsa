@@ -1,4 +1,5 @@
 # Loja
+- [x] Baixar a ficha de cada cliente individualmente no monitoramento (botão "Baixar" em cada cadastro), além do arquivo com todos; conferido no admin com download real e conteúdo correto.
 - [x] Barra fixa da home só com "Lojista" e "Cadastro", botões finos de 34px (sem botão flutuante de WhatsApp); título e foto livres no celular, cliques conferidos (/loja e /cadastro).
 - [x] Trocar "Começar a comprar" por "Acesso Lojista" e destacar os botões fixos no celular: botão principal largo com brilho pulsante e WhatsApp/Cadastro em par abaixo; computador continua com a pilha compacta. Destinos conferidos e texto do rodapé sem ser coberto.
 
