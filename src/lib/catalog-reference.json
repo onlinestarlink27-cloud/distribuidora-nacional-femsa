@@ -1,0 +1,674 @@
+[
+  {
+    "name": "Coca-Cola Lata 350ml",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-00",
+    "existing": true
+  },
+  {
+    "name": "Mountain Dew Original Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-01",
+    "existing": false
+  },
+  {
+    "name": "Dr Pepper Original Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-02",
+    "existing": false
+  },
+  {
+    "name": "A&W Cream Soda Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-03",
+    "existing": false
+  },
+  {
+    "name": "Coca-Cola Cherry Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-04",
+    "existing": false
+  },
+  {
+    "name": "Dr Pepper Cherry Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-05",
+    "existing": false
+  },
+  {
+    "name": "Mug Root Beer Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-06",
+    "existing": false
+  },
+  {
+    "name": "A&W Root Beer Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-07",
+    "existing": false
+  },
+  {
+    "name": "Barq’s Root Beer Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-08",
+    "existing": false
+  },
+  {
+    "name": "Fanta Uva 350ml Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-09",
+    "existing": true
+  },
+  {
+    "name": "Mountain Dew Baja Blast Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-10",
+    "existing": false
+  },
+  {
+    "name": "Mountain Dew Code Red Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-11",
+    "existing": false
+  },
+  {
+    "name": "Pepsi Wild Cherry Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-12",
+    "existing": false
+  },
+  {
+    "name": "Pepsi Original Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-13",
+    "existing": false
+  },
+  {
+    "name": "Pepsi Throwback Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-14",
+    "existing": false
+  },
+  {
+    "name": "RC Cola Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-15",
+    "existing": false
+  },
+  {
+    "name": "Sprite Original 350ml Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-16",
+    "existing": true
+  },
+  {
+    "name": "Surge Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-17",
+    "existing": false
+  },
+  {
+    "name": "7UP Original Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-18",
+    "existing": false
+  },
+  {
+    "name": "Crush Uva Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-19",
+    "existing": false
+  },
+  {
+    "name": "Mello Yello Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-20",
+    "existing": false
+  },
+  {
+    "name": "Mountain Dew LiveWire Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-21",
+    "existing": false
+  },
+  {
+    "name": "Mountain Dew Voltage Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-22",
+    "existing": false
+  },
+  {
+    "name": "Sunkist Uva Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-23",
+    "existing": false
+  },
+  {
+    "name": "7UP Cherry Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-24",
+    "existing": false
+  },
+  {
+    "name": "Tropical Mix Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-25",
+    "existing": false
+  },
+  {
+    "name": "Canada Dry Ginger Ale Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-26",
+    "existing": false
+  },
+  {
+    "name": "Crush Laranja Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-27",
+    "existing": false
+  },
+  {
+    "name": "Fanta Laranja Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-28",
+    "existing": false
+  },
+  {
+    "name": "Mountain Dew Pitch Black Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-29",
+    "existing": false
+  },
+  {
+    "name": "Mountain Dew White Out Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-30",
+    "existing": false
+  },
+  {
+    "name": "Sierra Mist Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-31",
+    "existing": false
+  },
+  {
+    "name": "Squirt Original Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-32",
+    "existing": false
+  },
+  {
+    "name": "Sun Drop Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-33",
+    "existing": false
+  },
+  {
+    "name": "Sunkist Laranja Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-34",
+    "existing": false
+  },
+  {
+    "name": "Coca-Cola Sem Cafeína Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-35",
+    "existing": false
+  },
+  {
+    "name": "Coca-Cola Life Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-36",
+    "existing": false
+  },
+  {
+    "name": "Mountain Dew Throwback Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-37",
+    "existing": false
+  },
+  {
+    "name": "Diet Coke Original Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-38",
+    "existing": false
+  },
+  {
+    "name": "Diet Dr Pepper Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-39",
+    "existing": false
+  },
+  {
+    "name": "Dr Pepper Original Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-40",
+    "existing": false
+  },
+  {
+    "name": "Faygo Moon Mist Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-41",
+    "existing": false
+  },
+  {
+    "name": "Fresca Original Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-42",
+    "existing": false
+  },
+  {
+    "name": "Pepsi Sem Cafeína Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-43",
+    "existing": false
+  },
+  {
+    "name": "Sprite Zero Açúcar 350ml Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-44",
+    "existing": true
+  },
+  {
+    "name": "Canada Dry Ginger Ale Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-45",
+    "existing": false
+  },
+  {
+    "name": "Coca-Cola Laranja Vanilla Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-46",
+    "existing": false
+  },
+  {
+    "name": "Crush Toranja Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-47",
+    "existing": false
+  },
+  {
+    "name": "Crush Abacaxi Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-48",
+    "existing": false
+  },
+  {
+    "name": "Coca-Cola Lime Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-49",
+    "existing": false
+  },
+  {
+    "name": "Fanta Abacaxi Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-50",
+    "existing": false
+  },
+  {
+    "name": "Fanta Laranja 350ml Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-51",
+    "existing": true
+  },
+  {
+    "name": "Mountain Dew Ice Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-52",
+    "existing": false
+  },
+  {
+    "name": "Pepsi 1893 Black Currant Cola Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-53",
+    "existing": false
+  },
+  {
+    "name": "Crush Morango Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-54",
+    "existing": false
+  },
+  {
+    "name": "Pepsi 1893 Citrus Cola Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-55",
+    "existing": false
+  },
+  {
+    "name": "Pepsi 1893 Ginger Cola Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-56",
+    "existing": false
+  },
+  {
+    "name": "Pepsi 1893 Original Cola Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-57",
+    "existing": false
+  },
+  {
+    "name": "Crystal Pepsi Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-58",
+    "existing": false
+  },
+  {
+    "name": "Pepsi Vanilla Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-59",
+    "existing": false
+  },
+  {
+    "name": "Sunkist Laranja Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-60",
+    "existing": false
+  },
+  {
+    "name": "Diet 7UP Cherry Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-61",
+    "existing": false
+  },
+  {
+    "name": "Diet 7UP Original Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-62",
+    "existing": false
+  },
+  {
+    "name": "Diet A&W Cream Soda Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-63",
+    "existing": false
+  },
+  {
+    "name": "Diet A&W Root Beer Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-64",
+    "existing": false
+  },
+  {
+    "name": "Diet Barq’s Root Beer Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-65",
+    "existing": false
+  },
+  {
+    "name": "Canada Dry Ginger Ale Diet Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-66",
+    "existing": false
+  },
+  {
+    "name": "Coca-Cola Zero Açúcar 350ml Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-67",
+    "existing": true
+  },
+  {
+    "name": "Crush Laranja Diet Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-68",
+    "existing": false
+  },
+  {
+    "name": "Diet Rite Original Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-69",
+    "existing": false
+  },
+  {
+    "name": "Diet Rite Red Raspberry Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-70",
+    "existing": false
+  },
+  {
+    "name": "Diet Coke Cherry Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-71",
+    "existing": false
+  },
+  {
+    "name": "Diet Coke Limão Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-72",
+    "existing": false
+  },
+  {
+    "name": "Diet Coke Laranja Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-73",
+    "existing": false
+  },
+  {
+    "name": "Diet Rite Cola Pure Zero Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-74",
+    "existing": false
+  },
+  {
+    "name": "Diet Rite Tangerina Pure Zero Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-75",
+    "existing": false
+  },
+  {
+    "name": "Diet Rite Black Cherry Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-76",
+    "existing": false
+  },
+  {
+    "name": "Diet Rite Lata Verde (referência)",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-77",
+    "existing": false
+  },
+  {
+    "name": "Diet Mug Root Beer Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-78",
+    "existing": false
+  },
+  {
+    "name": "Diet Pepsi Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-79",
+    "existing": false
+  },
+  {
+    "name": "Pepsi Max Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-80",
+    "existing": false
+  },
+  {
+    "name": "Diet RC Cola Lata",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-81",
+    "existing": false
+  },
+  {
+    "name": "Sierra Mist Diet Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-82",
+    "existing": false
+  },
+  {
+    "name": "Squirt Diet Garrafa",
+    "category": "Refrigerantes",
+    "description": "Embalagem da referência enviada. Disponibilidade, volume e quantidade por fardo a confirmar.",
+    "price": null,
+    "image_url": "asset:reference-83",
+    "existing": false
+  }
+]
