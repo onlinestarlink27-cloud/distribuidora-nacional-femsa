@@ -44,6 +44,7 @@ function StoreCatalog() {
   const [payments, setPayments] = useState({ ...emptyPayments });
   const [paymentError, setPaymentError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -66,7 +67,7 @@ function StoreCatalog() {
   useEffect(() => {
     if (!open) return;
     let alive = true;
-    setPaymentError(""); setCopied(false); setPayments({ ...emptyPayments });
+    setPaymentError(""); setCopied(false); setCopiedCode(false); setPayments({ ...emptyPayments });
     loadStorePayments().then(data => { if (alive) setPayments(data); }).catch(() => { if (alive) setPaymentError("Não foi possível consultar os pagamentos. Confirme pelo WhatsApp."); });
     return () => { alive = false; };
   }, [open]);
@@ -86,7 +87,7 @@ function StoreCatalog() {
   const total = items.reduce((s, p) => s + (p.price ?? 0) * cart[p.id], 0);
   const needsQuote = items.some(p => p.price == null);
   const canPay = items.length > 0 && !needsQuote && total > 0;
-  const hasPayments = payments.pixKey || payments.paymentUrl || payments.boletoUrl;
+  const hasPayments = payments.pixKey || payments.pixCode || payments.paymentUrl || payments.boletoUrl;
   const add = (id: string, delta: number) => setCart(c => {
     const next = { ...c }; const n = Math.max(0, (c[id] ?? 0) + delta);
     if (n === 0) delete next[id]; else next[id] = n;
@@ -110,6 +111,10 @@ function StoreCatalog() {
   async function copyPix() {
     try { await navigator.clipboard.writeText(payments.pixKey); setCopied(true); }
     catch { setPaymentError("Não foi possível copiar. Selecione e copie a chave Pix abaixo."); }
+  }
+  async function copyPixCode() {
+    try { await navigator.clipboard.writeText(payments.pixCode); setCopiedCode(true); }
+    catch { setPaymentError("Não foi possível copiar. Selecione e copie o código Pix abaixo."); }
   }
 
   return <main className="min-h-screen bg-muted pb-28">
@@ -169,6 +174,7 @@ function StoreCatalog() {
           <div className="border-t border-border pt-4"><div className="flex justify-between gap-3 font-bold"><span>{needsQuote ? "Subtotal informado" : "Total dos produtos"}</span><span>{total > 0 ? formatPrice(total) : "Sob consulta"}</span></div><p className="mt-2 text-xs text-muted-foreground">Confirme disponibilidade e valor da entrega antes de pagar.{needsQuote && " Há produtos com preço sob consulta."}</p></div>
           {canPay && hasPayments && <section className="space-y-3 border-t border-border pt-4"><h3 className="flex items-center gap-2 font-bold"><CreditCard className="h-4 w-4" />Formas de pagamento</h3>
             {payments.pixKey && <div className="border-l-2 border-primary pl-3"><div className="flex items-center justify-between"><strong className="text-sm">Pix</strong><Button size="sm" variant="outline" onClick={copyPix}><Copy />{copied ? "Copiado" : "Copiar chave"}</Button></div><p className="mt-2 break-all text-sm">{payments.pixKey}</p><p className="mt-1 text-xs text-muted-foreground">Beneficiário: {payments.beneficiary}</p></div>}
+            {payments.pixCode && <div className="border-l-2 border-primary pl-3"><div className="flex items-center justify-between"><strong className="text-sm">Pix copia e cola</strong><Button size="sm" variant="outline" onClick={copyPixCode}><Copy />{copiedCode ? "Copiado" : "Copiar código"}</Button></div><p className="mt-2 max-h-20 overflow-y-auto break-all text-xs text-muted-foreground">{payments.pixCode}</p><p className="mt-1 text-xs text-muted-foreground">Cole no aplicativo do seu banco para pagar.</p></div>}
             {payments.paymentUrl && <Button asChild variant="outline" className="w-full"><a href={payments.paymentUrl} target="_blank" rel="noopener noreferrer"><CreditCard />Abrir link de pagamento<ArrowUpRight /></a></Button>}
             {payments.boletoUrl && <Button asChild variant="outline" className="w-full"><a href={payments.boletoUrl} target="_blank" rel="noopener noreferrer"><Barcode />Abrir boleto<ArrowUpRight /></a></Button>}
             <p className="text-xs leading-5 text-muted-foreground">Confira o beneficiário e o valor antes de pagar. O site não confirma o pagamento automaticamente. Envie seu pedido e comprovante pelo WhatsApp.</p>
