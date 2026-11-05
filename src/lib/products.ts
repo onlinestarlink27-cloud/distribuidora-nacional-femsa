@@ -6,6 +6,7 @@ import banner from "@/assets/bar-coca.jpg";
 import kitMadeira from "@/assets/kit-coca-madeira.jpg";
 import kit from "@/assets/kit-coca.jpg";
 import { supabase } from "@/integrations/supabase/client";
+export { UNAVAILABLE_MESSAGE, isProductAvailable } from "./product-availability";
 
 const catalogAssets = import.meta.glob<{ default: { url: string } }>("../assets/catalog/*.asset.json", { eager: true });
 const catalogImages = Object.fromEntries(Object.entries(catalogAssets).map(([path, asset]) => [path.split("/").pop()?.replace(".jpg.asset.json", ""), asset.default.url]));

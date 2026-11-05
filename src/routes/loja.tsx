@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { PRODUCT_CATEGORIES, formatPrice, productImage, resolveProductImages, type Product } from "@/lib/products";
+import { PRODUCT_CATEGORIES, UNAVAILABLE_MESSAGE, formatPrice, isProductAvailable, productImage, resolveProductImages, type Product } from "@/lib/products";
 import { emptyPayments, loadStorePayments } from "@/lib/store-payments";
 import { CATALOG_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
 import HomePhotoCarousel from "@/components/home-photo-carousel";
@@ -89,11 +89,15 @@ function StoreCatalog() {
   const canPay = items.length > 0 && !needsQuote && total > 0;
   const hasPayments = payments.pixKey || payments.pixCode || payments.paymentUrl || payments.boletoUrl;
   const add = (id: string, delta: number) => setCart(c => {
+    const product = products.find(p => p.id === id);
+    if (product && !isProductAvailable(product)) return c;
     const next = { ...c }; const n = Math.max(0, (c[id] ?? 0) + delta);
     if (n === 0) delete next[id]; else next[id] = n;
     return next;
   });
   const payProduct = (id: string) => {
+    const product = products.find(p => p.id === id);
+    if (product && !isProductAvailable(product)) return;
     setCart(c => ({ ...c, [id]: c[id] || 1 }));
     setOpen(true);
   };
@@ -156,10 +160,11 @@ function StoreCatalog() {
             <p className="text-[10px] font-semibold uppercase text-primary">{p.category}</p>
             <h3 className="mt-2 min-h-10 break-words text-sm font-bold leading-5 sm:text-base">{p.name}</h3>
             {p.description && <p className="mt-1 text-xs leading-5 text-muted-foreground">{p.description}</p>}
-            <div className="mt-auto pt-4"><p className={`mb-3 ${p.price != null ? "text-lg font-black" : "text-sm font-semibold text-muted-foreground"}`}>{p.price != null ? formatPrice(p.price) : "Preço sob consulta"}</p>
+            <div className="mt-auto pt-4">{isProductAvailable(p) ? <>
+              <p className="mb-3 text-lg font-black">{formatPrice(p.price)}</p>
               {cart[p.id] ? <div className="flex h-10 items-center justify-between rounded-md border border-primary"><Button aria-label={`Diminuir ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, -1)}><Minus /></Button><span className="text-sm font-bold">{cart[p.id]}</span><Button aria-label={`Aumentar ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, 1)}><Plus /></Button></div> : <Button onClick={() => add(p.id, 1)} className="h-10 w-full text-xs sm:text-sm"><Plus />Adicionar</Button>}
               <Button variant="outline" className="mt-2 h-10 w-full text-xs sm:text-sm" aria-label={`Pagar ${p.name}`} onClick={() => payProduct(p.id)}><CreditCard />Pagar</Button>
-            </div>
+            </> : <p className="mb-3 text-sm font-semibold text-muted-foreground">{UNAVAILABLE_MESSAGE}</p>}</div>
           </div>
         </article>)}
       </div>
