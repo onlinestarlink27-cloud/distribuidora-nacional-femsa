@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { PRODUCT_CATEGORIES, UNAVAILABLE_MESSAGE, formatPrice, isProductAvailable, productImage, resolveProductImages, type Product } from "@/lib/products";
+import { PRODUCT_CATEGORIES, formatPrice, isProductAvailable, productImage, resolveProductImages, type Product } from "@/lib/products";
 import { emptyPayments, loadStorePayments } from "@/lib/store-payments";
 import { CATALOG_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
 import HomePhotoCarousel from "@/components/home-photo-carousel";
 import catalogBanner from "@/assets/catalog-banner.png.asset.json";
+import ProductCard from "@/components/product-card";
 import StoreAccessGate from "@/components/store-access-gate";
 import { checkStoreAccess } from "@/lib/store-access";
 import { Button } from "@/components/ui/button";
@@ -151,22 +152,10 @@ function StoreCatalog() {
         </div>
       </div>
       {error && <p role="alert" className="mb-4 text-destructive">{error}</p>}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-        {loading && Array.from({ length: 8 }, (_, i) => <div key={i} className="aspect-[3/4] animate-pulse rounded-lg bg-border motion-reduce:animate-none" />)}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:gap-6">
+        {loading && Array.from({ length: 8 }, (_, i) => <div key={i} className="aspect-[3/4] animate-pulse rounded-xl bg-border motion-reduce:animate-none" />)}
         {!loading && shown.length === 0 && <div className="col-span-full py-16 text-center text-muted-foreground"><Package className="mx-auto mb-3 h-8 w-8" />Nenhum produto encontrado.</div>}
-        {shown.map(p => <article key={p.id} className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-lg">
-          <div className="aspect-square overflow-hidden bg-card p-3 sm:p-5"><img src={images[p.image_url] ?? productImage(p.image_url)} alt={p.name} loading="lazy" width={768} height={768} onError={e => { if (e.currentTarget.src !== productImage("")) e.currentTarget.src = productImage(""); }} className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none" /></div>
-          <div className="flex flex-1 flex-col border-t border-border p-3 sm:p-4">
-            <p className="text-[10px] font-semibold uppercase text-primary">{p.category}</p>
-            <h3 className="mt-2 min-h-10 break-words text-sm font-bold leading-5 sm:text-base">{p.name}</h3>
-            {p.description && <p className="mt-1 text-xs leading-5 text-muted-foreground">{p.description}</p>}
-            <div className="mt-auto pt-4">{isProductAvailable(p) ? <>
-              <p className="mb-3 text-lg font-black">{formatPrice(p.price)}</p>
-              {cart[p.id] ? <div className="flex h-10 items-center justify-between rounded-md border border-primary"><Button aria-label={`Diminuir ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, -1)}><Minus /></Button><span className="text-sm font-bold">{cart[p.id]}</span><Button aria-label={`Aumentar ${p.name}`} size="icon" variant="ghost" onClick={() => add(p.id, 1)}><Plus /></Button></div> : <Button onClick={() => add(p.id, 1)} className="h-10 w-full text-xs sm:text-sm"><Plus />Adicionar</Button>}
-              <Button variant="outline" className="mt-2 h-10 w-full text-xs sm:text-sm" aria-label={`Pagar ${p.name}`} onClick={() => payProduct(p.id)}><CreditCard />Pagar</Button>
-            </> : <p className="mb-3 text-sm font-semibold text-muted-foreground">{UNAVAILABLE_MESSAGE}</p>}</div>
-          </div>
-        </article>)}
+        {shown.map(p => <ProductCard key={p.id} product={p} image={images[p.image_url] ?? productImage(p.image_url)} qty={cart[p.id] ?? 0} onChange={delta => add(p.id, delta)} onPay={() => payProduct(p.id)} />)}
       </div>
     </section>
     {totalQty > 0 && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-5 py-3 shadow-lg"><div className="mx-auto flex max-w-7xl items-center justify-between gap-3"><div><p className="text-xs text-muted-foreground">{totalQty} {totalQty === 1 ? "item" : "itens"} no pedido</p><p className="font-black">{total > 0 ? formatPrice(total) : "Sob consulta"}{needsQuote && total > 0 && <span className="ml-2 text-xs font-normal text-muted-foreground">+ itens a consultar</span>}</p></div><Button onClick={() => setOpen(true)} className="h-11"><ShoppingCart />Ver pedido<ArrowUpRight /></Button></div></div>}

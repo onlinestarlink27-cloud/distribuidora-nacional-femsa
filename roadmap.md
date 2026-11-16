@@ -20,6 +20,7 @@
 - [x] Ampliar catálogo: 59 produtos novos com fotos reais, preservando preços e itens personalizados.
 - [x] Conferir 80 itens, fotos públicas, filtros e carrinho dos produtos adicionados; sem erros de execução.
 - [ ] Burn da referência: falta uma foto individual verificável e confirmação do volume da embalagem; não substituir por outra marca.
+- [x] Deixar os cards de produtos da loja mais profissionais (foto limpa, selo de pedido/indisponível, preço em destaque).
 - [x] Conectar botão inicial, loja e aba de produtos do admin.
 - [x] Validar cadastro, edição, foto, visibilidade e exclusão de produtos com uma sessão admin.
 - [x] Validar carrinho e página no celular e computador.
