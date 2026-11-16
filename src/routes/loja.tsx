@@ -140,7 +140,7 @@ function StoreCatalog() {
     </section>
     <div className="sticky top-0 z-30 border-b border-border bg-card">
       <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3 sm:px-8">
-        {cats.map(c => <Button key={c} variant={cat === c ? "default" : "ghost"} aria-pressed={cat === c} onClick={() => setCat(c)} size="sm" className="shrink-0">{c}</Button>)}
+        {cats.map(c => <Button key={c} variant={cat === c ? "default" : "outline"} aria-pressed={cat === c} onClick={() => setCat(c)} size="sm" className={`shrink-0 rounded-full px-4 text-xs font-semibold ${cat === c ? "shadow-sm" : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:bg-card hover:text-primary"}`}>{c}</Button>)}
       </div>
     </div>
     <section className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
