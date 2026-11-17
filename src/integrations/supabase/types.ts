@@ -136,21 +136,27 @@ export type Database = {
           code: string
           created_at: string
           customer_name: string
+          first_access_at: string | null
           id: string
+          last_access_at: string | null
         }
         Insert: {
           active?: boolean
           code: string
           created_at?: string
           customer_name: string
+          first_access_at?: string | null
           id?: string
+          last_access_at?: string | null
         }
         Update: {
           active?: boolean
           code?: string
           created_at?: string
           customer_name?: string
+          first_access_at?: string | null
           id?: string
+          last_access_at?: string | null
         }
         Relationships: []
       }
@@ -173,6 +179,100 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "store_access_sessions_code_id_fkey"
+            columns: ["code_id"]
+            isOneToOne: false
+            referencedRelation: "store_access_codes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_order_items: {
+        Row: {
+          category: string
+          id: string
+          line_total: number
+          order_id: string
+          product_id: string | null
+          product_name: string
+          quantity: number
+          unit_price: number
+        }
+        Insert: {
+          category?: string
+          id?: string
+          line_total: number
+          order_id: string
+          product_id?: string | null
+          product_name: string
+          quantity: number
+          unit_price: number
+        }
+        Update: {
+          category?: string
+          id?: string
+          line_total?: number
+          order_id?: string
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "store_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_orders: {
+        Row: {
+          admin_note: string
+          code_id: string
+          created_at: string
+          delivered_at: string | null
+          delivery_date: string | null
+          id: string
+          item_count: number
+          order_number: number
+          payment_status: string
+          status: string
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          admin_note?: string
+          code_id: string
+          created_at?: string
+          delivered_at?: string | null
+          delivery_date?: string | null
+          id?: string
+          item_count?: number
+          order_number?: never
+          payment_status?: string
+          status?: string
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          admin_note?: string
+          code_id?: string
+          created_at?: string
+          delivered_at?: string | null
+          delivery_date?: string | null
+          id?: string
+          item_count?: number
+          order_number?: never
+          payment_status?: string
+          status?: string
+          total?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_orders_code_id_fkey"
             columns: ["code_id"]
             isOneToOne: false
             referencedRelation: "store_access_codes"
@@ -257,6 +357,7 @@ export type Database = {
         Args: { customer_name: string }
         Returns: string
       }
+      get_store_customer_area: { Args: { access_token: string }; Returns: Json }
       get_tenant_public: {
         Args: { _code: string }
         Returns: {
@@ -276,6 +377,10 @@ export type Database = {
         Returns: boolean
       }
       open_store_access: { Args: { customer_code: string }; Returns: string }
+      place_store_order: {
+        Args: { access_token: string; items: Json }
+        Returns: Json
+      }
       save_lead: {
         Args: {
           _address: string
@@ -290,6 +395,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      store_session_code: { Args: { access_token: string }; Returns: string }
     }
     Enums: {
       app_role: "admin" | "user"

@@ -8,10 +8,11 @@ import HomePhotoCarousel from "@/components/home-photo-carousel";
 import catalogBanner from "@/assets/catalog-banner.png.asset.json";
 import ProductCard from "@/components/product-card";
 import StoreAccessGate from "@/components/store-access-gate";
-import { checkStoreAccess } from "@/lib/store-access";
+import { placeStoreOrder } from "@/lib/store-orders";
+import CustomerArea from "@/components/customer-area";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2, UserRound } from "lucide-react";
 
 export default function Loja() {
   return <StoreAccessGate><StoreCatalog /></StoreAccessGate>;
@@ -46,6 +47,8 @@ function StoreCatalog() {
   const [paymentError, setPaymentError] = useState("");
   const [copied, setCopied] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [view, setView] = useState<"catalog" | "account">("catalog");
+  const [placing, setPlacing] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -103,14 +106,16 @@ function StoreCatalog() {
     setOpen(true);
   };
   const finish = async () => {
-    if (!items.length) return;
-    try {
-      if (!await checkStoreAccess()) { setPaymentError("Seu código foi desativado ou seu acesso expirou. Entre novamente na loja."); return; }
-    } catch { setPaymentError("Não foi possível verificar seu acesso. Tente novamente."); return; }
+    if (!items.length || placing) return;
     if (!phone.replace(/\D/g, "")) { setPaymentError("Contato indisponível no momento."); return; }
+    setPlacing(true); setPaymentError("");
+    let order: { order_number: number; total: number };
+    try { order = await placeStoreOrder(items.map(p => ({ product_id: p.id, quantity: cart[p.id] }))); }
+    catch (e) { setPaymentError(e instanceof Error ? e.message : "Não foi possível registrar o pedido."); setPlacing(false); return; }
     const lines = items.map(p => `• ${cart[p.id]}x ${p.name}${p.price != null ? ` (${formatPrice(p.price)})` : " (a consultar)"}`);
-    const msg = `Olá! Quero confirmar este pedido:\n\n${lines.join("\n")}${total > 0 ? `\n\n${needsQuote ? "Subtotal dos itens com preço" : "Total dos produtos"}: ${formatPrice(total)}` : ""}\n\nQuero confirmar disponibilidade, entrega e pagamento.`;
+    const msg = `Olá! Quero confirmar o pedido nº ${order.order_number}:\n\n${lines.join("\n")}${total > 0 ? `\n\n${needsQuote ? "Subtotal dos itens com preço" : "Total dos produtos"}: ${formatPrice(total)}` : ""}\n\nQuero confirmar disponibilidade, entrega e pagamento.`;
     const destination = `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
+    setCart({}); setOpen(false); setPlacing(false);
     window.location.assign(destination);
   };
   async function copyPix() {
@@ -127,9 +132,13 @@ function StoreCatalog() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
         <Link to="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Voltar ao início</span></Link>
         <span className="text-lg font-black text-primary">Coca-Cola <span className="font-normal text-foreground">| Loja</span></span>
-        <Button variant="outline" aria-label={`Abrir carrinho, ${totalQty} itens`} onClick={() => setOpen(true)}><ShoppingCart /><span>{totalQty}</span></Button>
+        <div className="flex items-center gap-2">
+          <Button variant={view === "account" ? "default" : "outline"} aria-label="Minha conta" aria-pressed={view === "account"} onClick={() => { setView(v => v === "account" ? "catalog" : "account"); window.scrollTo({ top: 0 }); }}><UserRound /><span className="hidden sm:inline">Minha conta</span></Button>
+          <Button variant="outline" aria-label={`Abrir carrinho, ${totalQty} itens`} onClick={() => setOpen(true)}><ShoppingCart /><span>{totalQty}</span></Button>
+        </div>
       </div>
     </header>
+    {view === "account" ? <CustomerArea onBack={() => { setView("catalog"); window.scrollTo({ top: 0 }); }} /> : <>
     <section className="bg-foreground text-background">
       <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 sm:py-8">
         <div className="mx-auto mb-5 max-w-2xl"><HomePhotoCarousel photos={catalogPhotos} fallback={catalogBanner.url} label="Fotos do catálogo" /></div>
@@ -158,6 +167,7 @@ function StoreCatalog() {
         {shown.map(p => <ProductCard key={p.id} product={p} image={images[p.image_url] ?? productImage(p.image_url)} qty={cart[p.id] ?? 0} onChange={delta => add(p.id, delta)} onPay={() => payProduct(p.id)} />)}
       </div>
     </section>
+    </>}
     {totalQty > 0 && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-5 py-3 shadow-lg"><div className="mx-auto flex max-w-7xl items-center justify-between gap-3"><div><p className="text-xs text-muted-foreground">{totalQty} {totalQty === 1 ? "item" : "itens"} no pedido</p><p className="font-black">{total > 0 ? formatPrice(total) : "Sob consulta"}{needsQuote && total > 0 && <span className="ml-2 text-xs font-normal text-muted-foreground">+ itens a consultar</span>}</p></div><Button onClick={() => setOpen(true)} className="h-11"><ShoppingCart />Ver pedido<ArrowUpRight /></Button></div></div>}
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg p-5 sm:p-6">
@@ -176,7 +186,7 @@ function StoreCatalog() {
           </section>}
           {!paymentError && (!canPay || !hasPayments) && <p className="text-xs text-muted-foreground">{needsQuote ? "Confirme o preço pelo WhatsApp para receber os dados de pagamento." : "Solicite os dados de pagamento pelo WhatsApp."}</p>}
           {paymentError && <p role="alert" className="text-sm text-destructive">{paymentError}</p>}
-          <Button onClick={finish} className="h-11 w-full"><MessageCircle />{canPay && hasPayments ? "Enviar pedido e comprovante" : "Confirmar pedido no WhatsApp"}</Button>
+          <Button onClick={finish} disabled={placing} className="h-11 w-full"><MessageCircle />{placing ? "Registrando pedido…" : canPay && hasPayments ? "Enviar pedido e comprovante" : "Confirmar pedido no WhatsApp"}</Button>
         </>}
       </DialogContent>
     </Dialog>

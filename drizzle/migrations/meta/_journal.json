@@ -71,6 +71,13 @@
       "when": 1793540671629,
       "tag": "0009_bind_facade_photo_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794908410863,
+      "tag": "0010_store_customer_orders",
+      "breakpoints": true
     }
   ]
 }

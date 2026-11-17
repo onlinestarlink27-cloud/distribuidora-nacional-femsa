@@ -65,6 +65,8 @@
   --font-display: var(--font-display);
   --color-page: var(--page);
   --color-juntos-brand: var(--juntos-brand);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
 }
 
 :root {
@@ -80,6 +82,8 @@
   --primary-foreground: oklch(1 0 0);
   --primary-hover: oklch(0.50 0.24 29);
   --primary-dark: oklch(0.35 0.14 29);
+  --success: oklch(0.55 0.14 155);
+  --warning: oklch(0.62 0.15 65);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.15 0 0);
   --muted: oklch(0.965 0 0);
@@ -122,6 +126,8 @@
   --popover-foreground: oklch(0.984 0.003 247.858);
   --primary: oklch(0.929 0.013 255.508);
   --primary-foreground: oklch(0.208 0.042 265.755);
+  --success: oklch(0.72 0.15 155);
+  --warning: oklch(0.78 0.14 75);
   --secondary: oklch(0.279 0.041 260.031);
   --secondary-foreground: oklch(0.984 0.003 247.858);
   --muted: oklch(0.279 0.041 260.031);
@@ -642,3 +648,12 @@
 
 
 
+
+/* Order status badges in the customer area */
+.order-badge { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.2rem 0.65rem; font-size: 11px; font-weight: 700; line-height: 1rem; white-space: nowrap; }
+.order-badge::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+.order-badge-success { color: var(--success); background: color-mix(in oklch, var(--success) 12%, var(--card)); }
+.order-badge-warning { color: color-mix(in oklch, var(--warning) 80%, var(--foreground)); background: color-mix(in oklch, var(--warning) 14%, var(--card)); }
+.order-badge-primary { color: var(--primary); background: color-mix(in oklch, var(--primary) 10%, var(--card)); }
+.order-badge-muted { color: var(--muted-foreground); background: var(--muted); }
+.order-badge-outline { color: var(--muted-foreground); background: var(--card); box-shadow: inset 0 0 0 1px var(--border); }

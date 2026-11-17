@@ -1,0 +1,164 @@
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, CircleDollarSign, Clock, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { formatPrice } from "@/lib/products";
+import { loadCustomerArea, type CustomerArea as Area, type CustomerOrder } from "@/lib/store-orders";
+import { ORDER_STATUS_LABEL, PAYMENT_STATUS_LABEL, formatDateTime, formatDay, isOpenOrder, summarizeOrders, type OrderStatus } from "@/lib/order-summary";
+
+const STEPS: { status: OrderStatus; label: string; icon: typeof Check }[] = [
+  { status: "recebido", label: "Recebido", icon: Receipt },
+  { status: "confirmado", label: "Confirmado", icon: Check },
+  { status: "em_entrega", label: "Em entrega", icon: Truck },
+  { status: "entregue", label: "Entregue", icon: PackageCheck },
+];
+const FILTERS = [
+  { id: "all", label: "Todos" },
+  { id: "open", label: "Em andamento" },
+  { id: "delivered", label: "Entregues" },
+  { id: "cancelled", label: "Cancelados" },
+] as const;
+type Filter = (typeof FILTERS)[number]["id"];
+
+function upperFirst(t: string) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+function initials(name: string) {
+  return name.trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() ?? "").join("") || "C";
+}
+
+function StatusBadge({ status }: { status: OrderStatus }) {
+  const tone = status === "entregue" ? "order-badge-success" : status === "cancelado" ? "order-badge-muted" : status === "em_entrega" ? "order-badge-primary" : "order-badge-warning";
+  return <span className={`order-badge ${tone}`}>{ORDER_STATUS_LABEL[status]}</span>;
+}
+
+function Tracker({ status }: { status: OrderStatus }) {
+  if (status === "cancelado") return <div className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2 text-xs font-semibold text-muted-foreground"><X className="h-4 w-4" />Este pedido foi cancelado e não entra no seu total.</div>;
+  const current = STEPS.findIndex(s => s.status === status);
+  return <ol className="grid grid-cols-4" aria-label={`Andamento: ${ORDER_STATUS_LABEL[status]}`}>
+    {STEPS.map((s, i) => {
+      const done = i <= current; const Icon = s.icon;
+      return <li key={s.status} className="relative flex flex-col items-center text-center">
+        {i > 0 && <span aria-hidden className={`absolute right-1/2 top-4 h-0.5 w-full -translate-y-1/2 ${i <= current ? "bg-primary" : "bg-border"}`} />}
+        <span className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 ${done ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground"} ${i === current ? "ring-4 ring-primary/15" : ""}`}><Icon className="h-4 w-4" /></span>
+        <span className={`mt-1.5 text-[10px] font-semibold leading-3 sm:text-xs ${done ? "text-card-foreground" : "text-muted-foreground"}`}>{s.label}</span>
+      </li>;
+    })}
+  </ol>;
+}
+
+function DeliveryLine({ order }: { order: CustomerOrder }) {
+  if (order.status === "entregue") return <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm"><CalendarCheck className="h-4 w-4 text-success" /><span className="text-muted-foreground">Entregue em</span><strong>{order.delivery_date ? formatDay(order.delivery_date, { day: "2-digit", month: "long", year: "numeric" }) : order.delivered_at ? formatDateTime(order.delivered_at) : ""}</strong></p>;
+  if (order.status === "cancelado") return null;
+  if (order.delivery_date) return <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm"><CalendarClock className="h-4 w-4 text-primary" /><span className="text-muted-foreground">Entrega prevista</span><strong>{upperFirst(formatDay(order.delivery_date, { weekday: "long", day: "2-digit", month: "long" }))}</strong></p>;
+  return <p className="flex items-center gap-2 text-sm text-muted-foreground"><Clock className="h-4 w-4" />Data de entrega a definir pela distribuidora</p>;
+}
+
+function OrderCard({ order }: { order: CustomerOrder }) {
+  const [open, setOpen] = useState(false);
+  return <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+    <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-3.5 sm:px-5">
+      <div>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Pedido</p>
+        <h3 className="text-lg font-black tracking-tight">#{order.order_number}</h3>
+        <p className="text-xs text-muted-foreground">{formatDateTime(order.created_at)}</p>
+      </div>
+      <div className="flex flex-col items-end gap-1.5">
+        <StatusBadge status={order.status} />
+        {order.status !== "cancelado" && <span className={`order-badge ${order.payment_status === "pago" ? "order-badge-success" : "order-badge-outline"}`}>{PAYMENT_STATUS_LABEL[order.payment_status]}</span>}
+      </div>
+    </header>
+    <div className="space-y-4 px-4 py-4 sm:px-5">
+      <Tracker status={order.status} />
+      <DeliveryLine order={order} />
+      {order.note && <p className="flex gap-2 rounded-lg border-l-2 border-primary bg-muted px-3 py-2 text-sm"><MessageSquareText className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span className="whitespace-pre-wrap break-words"><span className="font-semibold">Recado da distribuidora: </span>{order.note}</span></p>}
+    </div>
+    <div className="border-t border-border">
+      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-muted/60 sm:px-5">
+        <span className="text-sm"><span className="font-semibold">{order.item_count} {order.item_count === 1 ? "fardo" : "fardos"}</span><span className="text-muted-foreground"> · {order.items.length} {order.items.length === 1 ? "produto" : "produtos"}</span></span>
+        <span className="flex items-center gap-2"><strong className="text-base font-black">{formatPrice(order.total)}</strong><ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} /></span>
+      </button>
+      {open && <ul className="divide-y divide-border border-t border-border bg-muted/40 px-4 sm:px-5">
+        {order.items.map((it, i) => <li key={i} className="flex items-center gap-3 py-2.5 text-sm">
+          <span className="flex h-8 min-w-8 items-center justify-center rounded-md bg-card px-1.5 text-xs font-black tabular-nums shadow-sm">{it.quantity}x</span>
+          <div className="min-w-0 flex-1"><p className="break-words font-semibold leading-5">{it.product_name}</p><p className="text-xs text-muted-foreground">{formatPrice(it.unit_price)} cada</p></div>
+          <span className="font-bold tabular-nums">{formatPrice(it.line_total)}</span>
+        </li>)}
+      </ul>}
+    </div>
+  </article>;
+}
+
+export default function CustomerArea({ onBack }: { onBack: () => void }) {
+  const [area, setArea] = useState<Area | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [filter, setFilter] = useState<Filter>("all");
+
+  async function load() {
+    setLoading(true); setError("");
+    try {
+      const data = await loadCustomerArea();
+      if (!data) setError("Seu acesso expirou. Volte e entre novamente com seu código.");
+      setArea(data);
+    } catch (e) { setError(e instanceof Error ? e.message : "Não foi possível carregar sua conta."); }
+    finally { setLoading(false); }
+  }
+  useEffect(() => { void load(); }, []);
+
+  const orders = area?.orders ?? [];
+  const stats = useMemo(() => summarizeOrders(orders), [orders]);
+  const shown = orders.filter(o => filter === "all" || (filter === "open" ? isOpenOrder(o) : filter === "delivered" ? o.status === "entregue" : o.status === "cancelado"));
+  const since = area ? new Date(area.customer_since).toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) : "";
+
+  return <div className="pb-16">
+    <section className="bg-foreground text-background">
+      <div className="mx-auto max-w-5xl px-5 py-7 sm:px-8 sm:py-10">
+        <button type="button" onClick={onBack} className="mb-6 inline-flex items-center gap-2 text-sm text-background/70 hover:text-background"><ArrowLeft className="h-4 w-4" />Voltar ao catálogo</button>
+        <div className="flex flex-wrap items-center gap-4">
+          <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-xl font-black text-primary-foreground shadow-lg sm:h-16 sm:w-16 sm:text-2xl">{area ? initials(area.customer_name) : <Store />}</span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-background/60">Área do comerciante</p>
+            <h1 className="break-words text-2xl font-black tracking-tight sm:text-4xl">{area?.customer_name ?? (loading ? "Carregando…" : "Minha conta")}</h1>
+            {area && <p className="mt-1 text-sm text-background/70">Cliente desde {since}</p>}
+          </div>
+          <Button variant="outline" size="icon" onClick={load} aria-label="Atualizar meus pedidos" className="border-background/25 bg-transparent text-background hover:bg-background/10 hover:text-background"><RefreshCw className={loading ? "animate-spin motion-reduce:animate-none" : ""} /></Button>
+        </div>
+      </div>
+    </section>
+
+    <div className="mx-auto -mt-6 max-w-5xl px-5 sm:px-8">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat icon={CircleDollarSign} label="Total em compras" value={formatPrice(stats.totalSpent)} hint={stats.orderCount ? `Ticket médio ${formatPrice(stats.averageTicket)}` : "Sem compras ainda"} highlight />
+        <Stat icon={ShoppingBag} label="Pedidos feitos" value={String(stats.orderCount)} hint={`${stats.deliveredCount} ${stats.deliveredCount === 1 ? "entregue" : "entregues"}`} />
+        <Stat icon={Truck} label="Próxima entrega" value={stats.nextDelivery ? formatDay(stats.nextDelivery.delivery_date, { day: "2-digit", month: "short" }) : "—"} hint={stats.nextDelivery ? `Pedido #${(stats.nextDelivery as CustomerOrder).order_number}` : "Nenhuma agendada"} />
+        <Stat icon={Clock} label="Em andamento" value={String(stats.openCount)} hint={stats.lastOrder ? `Último em ${new Date(stats.lastOrder.created_at).toLocaleDateString("pt-BR")}` : "—"} />
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
+        <div><h2 className="text-xl font-black tracking-tight">Histórico de pedidos</h2><p className="text-xs text-muted-foreground">Acompanhe o andamento, a entrega e o valor de cada compra.</p></div>
+        <div className="flex w-full gap-1 overflow-x-auto rounded-full border border-border bg-card p-1 sm:w-auto" role="tablist" aria-label="Filtrar pedidos">
+          {FILTERS.map(f => <button key={f.id} role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)} className={`flex-1 shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 sm:flex-none sm:px-3 text-xs font-semibold transition-colors ${filter === f.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"}`}>{f.label}</button>)}
+        </div>
+      </div>
+
+      {error && <p role="alert" className="mt-4 rounded-lg border border-destructive/30 bg-card px-4 py-3 text-sm text-destructive">{error}</p>}
+      <div className="mt-4 space-y-4">
+        {loading && !area && Array.from({ length: 2 }, (_, i) => <div key={i} className="h-56 animate-pulse rounded-2xl bg-border motion-reduce:animate-none" />)}
+        {!loading && area && shown.length === 0 && <div className="rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center">
+          <Package className="mx-auto h-10 w-10 text-primary" />
+          <p className="mt-3 font-bold">{orders.length ? "Nenhum pedido neste filtro." : "Você ainda não fez nenhum pedido."}</p>
+          <p className="mt-1 text-sm text-muted-foreground">Seus pedidos aparecem aqui assim que você confirmar a compra.</p>
+          {!orders.length && <Button className="mt-5" onClick={onBack}><ShoppingBag />Fazer meu primeiro pedido</Button>}
+        </div>}
+        {shown.map(o => <OrderCard key={o.id} order={o} />)}
+      </div>
+    </div>
+  </div>;
+}
+
+function Stat({ icon: Icon, label, value, hint, highlight }: { icon: typeof Check; label: string; value: string; hint: string; highlight?: boolean }) {
+  return <div className={`rounded-2xl border p-4 shadow-sm ${highlight ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
+    <div className="flex items-center justify-between gap-2"><p className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{label}</p><Icon className={`h-4 w-4 shrink-0 ${highlight ? "" : "text-primary"}`} /></div>
+    <p className="mt-2 truncate text-xl font-black tracking-tight sm:text-2xl">{value}</p>
+    <p className={`mt-0.5 truncate text-xs ${highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{hint}</p>
+  </div>;
+}

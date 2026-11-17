@@ -6,6 +6,7 @@ import LeadsMonitor from "@/components/leads-monitor";
 import ProductsManager from "@/components/products-manager";
 import StorePaymentsManager from "@/components/store-payments-manager";
 import StoreCodesManager from "@/components/store-codes-manager";
+import StoreOrdersManager from "@/components/store-orders-manager";
 import HomeImageManager from "@/components/home-image-manager";
 import { CATALOG_IMAGE_KEY } from "@/lib/home-image";
 import catalogBanner from "@/assets/catalog-banner.png.asset.json";
@@ -85,7 +86,7 @@ export default function Admin() {
   const [savingDefaultApkUrl, setSavingDefaultApkUrl] = useState(false);
 
   // sidebar view
-  type View = "home" | "create" | "monitor" | "users" | "user" | "products" | "codes";
+  type View = "home" | "create" | "monitor" | "users" | "user" | "products" | "codes" | "orders";
   const [view, setView] = useState<View>("users");
 
   useEffect(() => {
@@ -594,6 +595,7 @@ export default function Admin() {
 
           <div className="panel-nav-section">Gestão</div>
           <NavBtn id="products" label="Produtos da loja" icon="M3 3h2l3 12h11l3-9H6M9 21h.01M19 21h.01" />
+          <NavBtn id="orders" label="Pedidos dos clientes" icon="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 14l2 2 4-4" />
           <NavBtn id="codes" label="Códigos de compra" icon="M7 14a5 5 0 1 1 4-4l10 0v4h-3v3h-3v-3h-4" />
           <NavBtn id="create" label="Criar usuário" icon="M12 5v14M5 12h14" />
           <NavBtn id="monitor" label="Monitoramento" icon="M3 12l4-4 4 6 5-9 5 7" />
@@ -640,6 +642,7 @@ export default function Admin() {
 
             {view === "products" && <div className="space-y-6"><HomeImageManager galleryKey={CATALOG_IMAGE_KEY} title="Fotos do catálogo" fallback={catalogBanner.url} /><ProductsManager /><StorePaymentsManager /></div>}
             {view === "codes" && <StoreCodesManager />}
+            {view === "orders" && <StoreOrdersManager />}
             {view === "home" && (
               <>
                 <HomeImageManager />
