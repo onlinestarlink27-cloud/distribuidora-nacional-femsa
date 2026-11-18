@@ -19,6 +19,11 @@ export function localToday(now = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
+/** An order can be paid from the customer area while it is not cancelled and not yet marked as paid. */
+export function canPayOrder(o: { status: OrderStatus; payment_status: PaymentStatus; total: number }) {
+  return o.status !== "cancelado" && o.payment_status !== "pago" && Number(o.total) > 0;
+}
+
 export function isOpenOrder(o: { status: OrderStatus }) {
   return o.status !== "entregue" && o.status !== "cancelado";
 }

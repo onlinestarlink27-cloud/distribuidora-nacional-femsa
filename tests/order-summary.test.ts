@@ -17,3 +17,9 @@ test("delivered and cancelled orders are not in progress", () => {
   expect(s.openCount).toBe(2);
   expect(s.deliveredCount).toBe(1);
 });
+test("the Pay button shows only for unpaid, non-cancelled orders with a total", async () => {
+  const { canPayOrder } = await import("../src/lib/order-summary");
+  expect(canPayOrder({ status: "recebido", payment_status: "pendente", total: 387.75 })).toBe(true);
+  expect(canPayOrder({ status: "recebido", payment_status: "pago", total: 387.75 })).toBe(false);
+  expect(canPayOrder({ status: "cancelado", payment_status: "pendente", total: 387.75 })).toBe(false);
+});
