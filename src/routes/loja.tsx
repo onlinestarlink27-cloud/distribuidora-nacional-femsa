@@ -8,11 +8,12 @@ import HomePhotoCarousel from "@/components/home-photo-carousel";
 import catalogBanner from "@/assets/catalog-banner.png.asset.json";
 import ProductCard from "@/components/product-card";
 import StoreAccessGate from "@/components/store-access-gate";
-import { placeStoreOrder } from "@/lib/store-orders";
+import { loadCustomerArea, placeStoreOrder } from "@/lib/store-orders";
+import { isOpenOrder } from "@/lib/order-summary";
 import CustomerArea from "@/components/customer-area";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2, UserRound, ChevronRight, Receipt } from "lucide-react";
 
 export default function Loja() {
   return <StoreAccessGate><StoreCatalog /></StoreAccessGate>;
@@ -49,6 +50,16 @@ function StoreCatalog() {
   const [copiedCode, setCopiedCode] = useState(false);
   const [view, setView] = useState<"catalog" | "account">("catalog");
   const [placing, setPlacing] = useState(false);
+  const [account, setAccount] = useState<{ name: string; open: number; orders: number } | null>(null);
+  useEffect(() => {
+    if (view !== "catalog") return;
+    let alive = true;
+    loadCustomerArea().then(a => { if (alive && a) setAccount({ name: a.customer_name, open: a.orders.filter(isOpenOrder).length, orders: a.orders.length }); }).catch(() => { /* Button still works without the summary. */ });
+    return () => { alive = false; };
+  }, [view]);
+  const firstName = account?.name.trim().split(/\s+/)[0] ?? "";
+  const initials = account?.name.trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() ?? "").join("") || "";
+  const openAccount = () => { setView("account"); window.scrollTo({ top: 0 }); };
 
   useEffect(() => {
     let alive = true;
@@ -131,9 +142,18 @@ function StoreCatalog() {
     <header className="border-b border-border bg-card">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
         <Link to="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Voltar ao início</span></Link>
-        <span className="text-lg font-black text-primary">Coca-Cola <span className="font-normal text-foreground">| Loja</span></span>
+        <span className="whitespace-nowrap text-base font-black text-primary sm:text-lg">Coca-Cola <span className="hidden font-normal text-foreground min-[440px]:inline">| Loja</span></span>
         <div className="flex items-center gap-2">
-          <Button variant={view === "account" ? "default" : "outline"} aria-label="Minha conta" aria-pressed={view === "account"} onClick={() => { setView(v => v === "account" ? "catalog" : "account"); window.scrollTo({ top: 0 }); }}><UserRound /><span className="hidden sm:inline">Minha conta</span></Button>
+          <button type="button" aria-label="Minha conta e meus pedidos" aria-pressed={view === "account"} onClick={() => { if (view === "account") { setView("catalog"); window.scrollTo({ top: 0 }); } else openAccount(); }} className={`account-pill ${view === "account" ? "account-pill-active" : ""}`}>
+            <span aria-hidden className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-foreground text-xs font-black text-primary">
+              {initials || <UserRound className="h-4 w-4" />}
+              {account && account.open > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-bold text-background">{account.open}</span>}
+            </span>
+            <span className="flex flex-col text-left leading-tight">
+              <span className="hidden whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.12em] text-primary-foreground/80 sm:block">{firstName ? `Olá, ${firstName}` : "Minha conta"}</span>
+              <span className="whitespace-nowrap text-sm font-black">Meus pedidos</span>
+            </span>
+          </button>
           <Button variant="outline" aria-label={`Abrir carrinho, ${totalQty} itens`} onClick={() => setOpen(true)}><ShoppingCart /><span>{totalQty}</span></Button>
         </div>
       </div>
@@ -153,6 +173,15 @@ function StoreCatalog() {
       </div>
     </div>
     <section className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
+      <button type="button" onClick={openAccount} className="account-banner group mb-6">
+        <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm"><Receipt className="h-5 w-5" /></span>
+        <span className="min-w-0 flex-1 text-left">
+          <span className="block text-sm font-black sm:text-base">Área do comerciante{firstName ? ` · ${firstName}` : ""}</span>
+          <span className="block text-xs text-muted-foreground sm:text-sm">{account && account.orders > 0 ? `${account.orders} ${account.orders === 1 ? "pedido" : "pedidos"}${account.open ? ` · ${account.open} em andamento` : ""} — veja compras, entregas e quanto já gastou.` : "Veja tudo o que você comprou, as datas de entrega e quanto já gastou."}</span>
+        </span>
+        <span className="hidden shrink-0 items-center gap-1 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground sm:inline-flex">Ver meus pedidos<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
+        <ChevronRight className="h-5 w-5 shrink-0 text-primary sm:hidden" />
+      </button>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div><h2 className="text-xl font-bold">{cat === "Todos" ? "Nosso catálogo" : cat}</h2><p className="mt-1 text-xs text-muted-foreground">{loading ? "Carregando..." : `${shown.length} produtos`}</p></div>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
