@@ -133,30 +133,36 @@ export type Database = {
       store_access_codes: {
         Row: {
           active: boolean
+          background_path: string | null
           code: string
           created_at: string
           customer_name: string
           first_access_at: string | null
           id: string
           last_access_at: string | null
+          photo_path: string | null
         }
         Insert: {
           active?: boolean
+          background_path?: string | null
           code: string
           created_at?: string
           customer_name: string
           first_access_at?: string | null
           id?: string
           last_access_at?: string | null
+          photo_path?: string | null
         }
         Update: {
           active?: boolean
+          background_path?: string | null
           code?: string
           created_at?: string
           customer_name?: string
           first_access_at?: string | null
           id?: string
           last_access_at?: string | null
+          photo_path?: string | null
         }
         Relationships: []
       }

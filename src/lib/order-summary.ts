@@ -57,3 +57,11 @@ export function formatDay(day: string | null, opts: Intl.DateTimeFormatOptions =
 export function formatDateTime(iso: string) {
   return new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
+
+export type CustomerTier = { name: "Bronze" | "Prata" | "Ouro"; next: number | null; progress: number };
+/** Nível do lojista pelo total comprado: Bronze < R$ 1.000, Prata < R$ 5.000, Ouro acima. */
+export function customerTier(total: number): CustomerTier {
+  if (total >= 5000) return { name: "Ouro", next: null, progress: 1 };
+  if (total >= 1000) return { name: "Prata", next: 5000, progress: (total - 1000) / 4000 };
+  return { name: "Bronze", next: 1000, progress: Math.max(0, total) / 1000 };
+}

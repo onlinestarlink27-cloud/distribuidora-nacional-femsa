@@ -8,7 +8,7 @@ import HomePhotoCarousel from "@/components/home-photo-carousel";
 import catalogBanner from "@/assets/catalog-banner.png.asset.json";
 import ProductCard from "@/components/product-card";
 import StoreAccessGate from "@/components/store-access-gate";
-import { loadCustomerArea, placeStoreOrder } from "@/lib/store-orders";
+import { loadCustomerArea, loadCustomerImages, placeStoreOrder } from "@/lib/store-orders";
 import { isOpenOrder } from "@/lib/order-summary";
 import CustomerArea from "@/components/customer-area";
 import { Button } from "@/components/ui/button";
@@ -57,6 +57,8 @@ function StoreCatalog() {
     loadCustomerArea().then(a => { if (alive && a) setAccount({ name: a.customer_name, open: a.orders.filter(isOpenOrder).length, orders: a.orders.length }); }).catch(() => { /* Button still works without the summary. */ });
     return () => { alive = false; };
   }, [view]);
+  const [photo, setPhoto] = useState("");
+  useEffect(() => { loadCustomerImages().then(i => setPhoto(i.photo)).catch(() => undefined); }, []);
   const firstName = account?.name.trim().split(/\s+/)[0] ?? "";
   const initials = account?.name.trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() ?? "").join("") || "";
   const openAccount = () => { setView("account"); window.scrollTo({ top: 0 }); };
@@ -146,7 +148,7 @@ function StoreCatalog() {
         <div className="flex items-center gap-2">
           <button type="button" aria-label="Minha conta e meus pedidos" aria-pressed={view === "account"} onClick={() => { if (view === "account") { setView("catalog"); window.scrollTo({ top: 0 }); } else openAccount(); }} className={`account-pill ${view === "account" ? "account-pill-active" : ""}`}>
             <span aria-hidden className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-foreground text-xs font-black text-primary">
-              {initials || <UserRound className="h-4 w-4" />}
+              {photo ? <img src={photo} alt="" className="h-full w-full rounded-full object-cover" /> : initials || <UserRound className="h-4 w-4" />}
               {account && account.open > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-bold text-background">{account.open}</span>}
             </span>
             <span className="flex flex-col text-left leading-tight">

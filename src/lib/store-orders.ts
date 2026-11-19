@@ -28,3 +28,11 @@ export async function loadCustomerArea() {
   if (error) throw new Error("Não foi possível carregar sua conta. Tente novamente.");
   return (data as CustomerArea | null) ?? null;
 }
+
+export async function loadCustomerImages(): Promise<{ photo: string; background: string }> {
+  const token = getStoreSession();
+  if (!token) return { photo: "", background: "" };
+  const { data, error } = await supabase.functions.invoke("customer-area-images", { body: { token } });
+  if (error || !data) return { photo: "", background: "" };
+  return { photo: data.photo ?? "", background: data.background ?? "" };
+}

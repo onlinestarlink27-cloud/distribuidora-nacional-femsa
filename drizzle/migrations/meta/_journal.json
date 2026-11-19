@@ -78,6 +78,13 @@
       "when": 1794908410863,
       "tag": "0010_store_customer_orders",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795080759400,
+      "tag": "0011_customer_photos",
+      "breakpoints": true
     }
   ]
 }
