@@ -99,7 +99,8 @@ function PayOrderDialog({ order, payments, phone, error, onClose }: { order: Cus
 
 function OrderCard({ order, onPay }: { order: CustomerOrder; onPay: () => void }) {
   const [open, setOpen] = useState(false);
-  return <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+  return <article className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+    <span aria-hidden className={`absolute inset-y-0 left-0 w-1 ${order.status === "entregue" ? "bg-success" : order.status === "cancelado" ? "bg-border" : "bg-primary"}`} />
     <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-3.5 sm:px-5">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Pedido</p>
@@ -120,18 +121,21 @@ function OrderCard({ order, onPay }: { order: CustomerOrder; onPay: () => void }
       </div>}
       {order.note && <p className="flex gap-2 rounded-lg border-l-2 border-primary bg-muted px-3 py-2 text-sm"><MessageSquareText className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span className="whitespace-pre-wrap break-words"><span className="font-semibold">Recado da distribuidora: </span>{order.note}</span></p>}
     </div>
-    <div className="border-t border-border">
-      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-muted/60 sm:px-5">
-        <span className="text-sm"><span className="font-semibold">{order.item_count} {order.item_count === 1 ? "fardo" : "fardos"}</span><span className="text-muted-foreground"> · {order.items.length} {order.items.length === 1 ? "produto" : "produtos"}</span></span>
-        <span className="flex items-center gap-2"><strong className="text-base font-black">{formatPrice(order.total)}</strong><ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} /></span>
-      </button>
-      {open && <ul className="divide-y divide-border border-t border-border bg-muted/40 px-4 sm:px-5">
-        {order.items.map((it, i) => <li key={i} className="flex items-center gap-3 py-2.5 text-sm">
-          <span className="flex h-8 min-w-8 items-center justify-center rounded-md bg-card px-1.5 text-xs font-black tabular-nums shadow-sm">{it.quantity}x</span>
-          <div className="min-w-0 flex-1"><p className="break-words font-semibold leading-5">{it.product_name}</p><p className="text-xs text-muted-foreground">{formatPrice(it.unit_price)} cada</p></div>
-          <span className="font-bold tabular-nums">{formatPrice(it.line_total)}</span>
+    <div className="border-t border-border px-4 py-4 sm:px-5">
+      <div className="mb-2 flex items-center justify-between"><p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Itens do pedido</p><p className="text-xs text-muted-foreground">{order.item_count} {order.item_count === 1 ? "fardo" : "fardos"} · {order.items.length} {order.items.length === 1 ? "produto" : "produtos"}</p></div>
+      <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+        {(open ? order.items : order.items.slice(0, 3)).map((it, i) => <li key={i} className="flex items-center gap-3 bg-card px-3 py-2.5 text-sm">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Package className="h-4 w-4" /></span>
+          <div className="min-w-0 flex-1"><p className="truncate font-semibold leading-5">{it.product_name}</p><p className="text-xs text-muted-foreground">{it.quantity}x {formatPrice(it.unit_price)}{it.category ? ` · ${it.category}` : ""}</p></div>
+          <span className="shrink-0 font-bold tabular-nums">{formatPrice(it.line_total)}</span>
         </li>)}
-      </ul>}
+      </ul>
+      {order.items.length > 3 && <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className="mt-2 flex items-center gap-1 text-xs font-semibold text-primary">{open ? "Mostrar menos" : `Ver todos os ${order.items.length} produtos`}<ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} /></button>}
+      <dl className="mt-4 space-y-1.5 text-sm">
+        <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd className="tabular-nums">{formatPrice(order.total)}</dd></div>
+        <div className="flex justify-between"><dt className="text-muted-foreground">Entrega</dt><dd>A combinar</dd></div>
+        <div className="flex items-baseline justify-between border-t border-dashed border-border pt-2"><dt className="font-bold">Total</dt><dd className="text-xl font-black tabular-nums">{formatPrice(order.total)}</dd></div>
+      </dl>
     </div>
   </article>;
 }
@@ -218,7 +222,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
 
 function Stat({ icon: Icon, label, value, hint, highlight }: { icon: typeof Check; label: string; value: string; hint: string; highlight?: boolean }) {
   return <div className={`rounded-2xl border p-4 shadow-sm ${highlight ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
-    <div className="flex items-center justify-between gap-2"><p className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{label}</p><Icon className={`h-4 w-4 shrink-0 ${highlight ? "" : "text-primary"}`} /></div>
+    <div className="flex items-start justify-between gap-2"><p className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{label}</p><span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${highlight ? "bg-primary-foreground/15" : "bg-primary/10 text-primary"}`}><Icon className="h-4 w-4" /></span></div>
     <p className="mt-2 truncate text-xl font-black tracking-tight sm:text-2xl">{value}</p>
     <p className={`mt-0.5 truncate text-xs ${highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{hint}</p>
   </div>;
