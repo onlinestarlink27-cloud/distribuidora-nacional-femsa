@@ -611,11 +611,11 @@
   position: fixed;
   z-index: 50;
   right: 10px;
-  bottom: 10px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   left: 10px;
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .home-action {
@@ -628,8 +628,11 @@
     0 5px 14px -8px rgb(0 0 0 / 0.45),
     0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent);
 }
-.home-actions .home-action { padding-inline: 0.85rem; }
-.home-actions .home-action svg { width: 0.9rem; height: 0.9rem; }
+.home-actions .home-action {
+  flex: 1 1 0; max-width: 175px; height: 46px; padding-inline: 1rem; font-size: 0.95rem; font-weight: 800;
+  box-shadow: 0 0 0 3px var(--card), 0 10px 24px -6px rgb(0 0 0 / 0.55);
+}
+.home-actions .home-action svg { width: 1.1rem; height: 1.1rem; }
 
 @media (min-width: 640px) {
   .home-actions {
@@ -641,7 +644,7 @@
     gap: 7px;
   }
   .home-action { height: 34px; font-size: 0.78rem; }
-  .home-actions .home-action { padding-inline: 0.8rem; }
+  .home-actions .home-action { flex: none; max-width: none; height: 40px; font-size: 0.85rem; padding-inline: 0.8rem; }
   .home-actions .home-action svg { width: 0.85rem; height: 0.85rem; }
 }
 
