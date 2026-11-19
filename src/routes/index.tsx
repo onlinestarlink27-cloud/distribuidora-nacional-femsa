@@ -565,18 +565,22 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
         </div>
       </footer>
 
-      {/* Floating actions: two compact pills, always visible without covering the page. */}
+      {/* Floating actions: a fixed dock with the two entries, always on screen. */}
       <div className="home-actions">
-        <Button asChild className="home-action">
-          <a href="/loja"><ShoppingCart />Lojista</a>
-        </Button>
+        <div className="home-actions-dock">
+          <Button asChild className="home-action home-action-buy">
+            <a href="/loja"><ShoppingCart />Lojista</a>
+          </Button>
 
-        <Button asChild className="home-action">
-          <a href={cadastroHref}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a3 3 0 100 6 3 3 0 000-6zM19 8v6M16 11h6"/></svg>
-            Cadastro
-          </a>
-        </Button>
+          <span className="home-actions-sep" aria-hidden="true" />
+
+          <Button asChild variant="outline" className="home-action home-action-signup">
+            <a href={cadastroHref}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a3 3 0 100 6 3 3 0 000-6zM19 8v6M16 11h6"/></svg>
+              Cadastro
+            </a>
+          </Button>
+        </div>
       </div>
 
 
