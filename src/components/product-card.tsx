@@ -1,4 +1,4 @@
-import { Check, Clock, CreditCard, Minus, Package, Plus, ShoppingCart } from "lucide-react";
+import { BadgeCheck, Check, Clock, Truck, CreditCard, Minus, Package, Plus, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { UNAVAILABLE_MESSAGE, formatPrice, isProductAvailable, productImage, type Product } from "@/lib/products";
 
@@ -23,6 +23,8 @@ export default function ProductCard({ product: p, image, qty, onChange, onPay }:
   const description = p.description?.startsWith("Embalagem da referência enviada") ? "" : p.description;
   const { currency, whole, cents } = priceParts(p.price);
   const inCart = available && qty > 0;
+  const units = Number(description.match(/(\d+)\s*(latas|garrafas|unidades|un\b|long ?necks|pets?)/i)?.[1] ?? 0);
+  const unitPrice = available && units > 1 && p.price ? formatPrice(p.price / units) : "";
 
   return <article data-in-cart={inCart || undefined} className="product-card @container group relative flex flex-col overflow-hidden rounded-2xl bg-card">
     <div className="product-stage relative aspect-[4/4.2] overflow-hidden">
@@ -42,6 +44,10 @@ export default function ProductCard({ product: p, image, qty, onChange, onPay }:
     </div>
 
     <div className="flex flex-1 flex-col px-3.5 pb-3.5 pt-3 sm:px-4 sm:pb-4">
+      <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-semibold">
+        {available ? <span className="inline-flex items-center gap-1 text-success"><BadgeCheck className="h-3.5 w-3.5" />Disponível</span> : <span className="text-muted-foreground">Sem estoque</span>}
+        <span className="hidden truncate text-muted-foreground @[200px]:inline">Cód. {p.id.slice(0, 6).toUpperCase()}</span>
+      </div>
       <h3 className="line-clamp-2 min-h-10 break-words text-[14px] font-extrabold leading-5 tracking-tight text-card-foreground sm:text-[15px]" title={p.name}>{p.name}</h3>
       {description && <p className="mt-2 inline-flex max-w-full items-center gap-1.5 self-start rounded-md bg-muted px-2 py-1 text-[11px] font-medium leading-4 text-muted-foreground" title={description}><Package className="h-3.5 w-3.5 shrink-0 text-primary" /><span className="truncate">{description}</span></p>}
 
@@ -54,6 +60,8 @@ export default function ProductCard({ product: p, image, qty, onChange, onPay }:
               <span className="text-[26px] font-black tracking-tight sm:text-[30px]">{whole}</span>
               {cents && <span className="mt-0.5 text-sm font-black sm:text-base">,{cents}</span>}
             </p>
+            {unitPrice && <p className="mt-1 text-[11px] text-muted-foreground"><strong className="font-bold text-card-foreground">{unitPrice}</strong><span className="hidden @[220px]:inline"> por unidade · {units} un.</span><span className="@[220px]:hidden">/un.</span></p>}
+            <p className="mt-1.5 hidden items-center gap-1 text-[11px] @[220px]:flex font-medium text-muted-foreground"><Truck className="h-3.5 w-3.5 text-primary" />Entrega pela distribuidora</p>
           </div>
           <div className="flex gap-2">
             {inCart
