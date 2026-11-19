@@ -173,28 +173,56 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   const shown = orders.filter(o => filter === "all" || (filter === "open" ? isOpenOrder(o) : filter === "delivered" ? o.status === "entregue" : o.status === "cancelado"));
   const since = area ? new Date(area.customer_since).toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) : "";
 
+  const toPay = orders.filter(canPayOrder).reduce((t, o) => t + Number(o.total || 0), 0);
+  const pending = orders.filter(canPayOrder).length;
+
   return <div className="pb-16">
-    <section className="bg-foreground text-background">
-      <div className="mx-auto max-w-5xl px-5 py-7 sm:px-8 sm:py-10">
-        <button type="button" onClick={onBack} className="mb-6 inline-flex items-center gap-2 text-sm text-background/70 hover:text-background"><ArrowLeft className="h-4 w-4" />Voltar ao catálogo</button>
-        <div className="flex flex-wrap items-center gap-4">
-          <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-xl font-black text-primary-foreground shadow-lg sm:h-16 sm:w-16 sm:text-2xl">{area ? initials(area.customer_name) : <Store />}</span>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-background/60">Área do comerciante</p>
-            <h1 className="break-words text-2xl font-black tracking-tight sm:text-4xl">{area?.customer_name ?? (loading ? "Carregando…" : "Minha conta")}</h1>
-            {area && <p className="mt-1 text-sm text-background/70">Cliente desde {since}</p>}
+    <section className="customer-hero relative overflow-hidden text-primary-foreground">
+      <div className="relative mx-auto max-w-5xl px-5 pb-20 pt-6 sm:px-8 sm:pb-24 sm:pt-8">
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-semibold backdrop-blur hover:bg-primary-foreground/20"><ArrowLeft className="h-4 w-4" />Voltar ao catálogo</button>
+          <button type="button" onClick={load} aria-label="Atualizar meus pedidos" className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-semibold backdrop-blur hover:bg-primary-foreground/20"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /><span className="hidden sm:inline">Atualizar</span></button>
+        </div>
+        <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
+          <div className="flex items-center gap-4">
+            <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary-foreground text-2xl font-black text-primary shadow-xl ring-4 ring-primary-foreground/20 sm:h-20 sm:w-20 sm:text-3xl">{area ? initials(area.customer_name) : <Store />}</span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary-foreground/75">Área do comerciante</p>
+              <h1 className="break-words text-2xl font-black leading-tight tracking-tight sm:text-4xl">{area?.customer_name ?? (loading ? "Carregando…" : "Minha conta")}</h1>
+              {area && <div className="mt-2 flex flex-wrap gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary-foreground px-2.5 py-0.5 text-[11px] font-bold text-primary"><Check className="h-3 w-3" strokeWidth={3} />Cliente verificado</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary-foreground/15 px-2.5 py-0.5 text-[11px] font-semibold"><CalendarCheck className="h-3 w-3" />Desde {since}</span>
+              </div>}
+            </div>
           </div>
-          <Button variant="outline" size="icon" onClick={load} aria-label="Atualizar meus pedidos" className="border-background/25 bg-transparent text-background hover:bg-background/10 hover:text-background"><RefreshCw className={loading ? "animate-spin motion-reduce:animate-none" : ""} /></Button>
+          {area && <div className="customer-card hidden w-80 rounded-2xl p-5 md:block">
+            <div className="flex items-start justify-between"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-foreground/70">Cartão do lojista</p><Store className="h-5 w-5 text-primary-foreground/80" /></div>
+            <p className="mt-6 text-[10px] uppercase tracking-[0.18em] text-primary-foreground/60">Total comprado</p>
+            <p className="text-3xl font-black tracking-tight">{formatPrice(stats.totalSpent)}</p>
+            <div className="mt-4 flex justify-between text-xs"><span className="truncate font-semibold">{area.customer_name}</span><span className="text-primary-foreground/70">{stats.orderCount} {stats.orderCount === 1 ? "pedido" : "pedidos"}</span></div>
+          </div>}
         </div>
       </div>
     </section>
 
-    <div className="mx-auto -mt-6 max-w-5xl px-5 sm:px-8">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat icon={CircleDollarSign} label="Total em compras" value={formatPrice(stats.totalSpent)} hint={stats.orderCount ? `Ticket médio ${formatPrice(stats.averageTicket)}` : "Sem compras ainda"} highlight />
-        <Stat icon={ShoppingBag} label="Pedidos feitos" value={String(stats.orderCount)} hint={`${stats.deliveredCount} ${stats.deliveredCount === 1 ? "entregue" : "entregues"}`} />
-        <Stat icon={Truck} label="Próxima entrega" value={stats.nextDelivery ? formatDay(stats.nextDelivery.delivery_date, { day: "2-digit", month: "short" }) : "—"} hint={stats.nextDelivery ? `Pedido #${(stats.nextDelivery as CustomerOrder).order_number}` : "Nenhuma agendada"} />
-        <Stat icon={Clock} label="Em andamento" value={String(stats.openCount)} hint={stats.lastOrder ? `Último em ${new Date(stats.lastOrder.created_at).toLocaleDateString("pt-BR")}` : "—"} />
+    <div className="relative mx-auto -mt-14 max-w-5xl px-5 sm:-mt-16 sm:px-8">
+      <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-xl">
+        <div className="grid sm:grid-cols-[1.2fr_2fr]">
+          <div className="border-b border-border p-5 sm:border-b-0 sm:border-r">
+            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground"><CircleDollarSign className="h-4 w-4 text-primary" />Total em compras</div>
+            <p className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{formatPrice(stats.totalSpent)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{stats.orderCount ? `Ticket médio ${formatPrice(stats.averageTicket)}` : "Sem compras ainda"}</p>
+            {pending > 0 && <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-primary/10 px-3 py-2.5">
+              <div><p className="text-[11px] font-semibold text-primary">A pagar · {pending} {pending === 1 ? "pedido" : "pedidos"}</p><p className="text-base font-black">{formatPrice(toPay)}</p></div>
+              <CreditCard className="h-5 w-5 text-primary" />
+            </div>}
+          </div>
+          <div className="grid grid-cols-3 divide-x divide-border">
+            <Metric icon={ShoppingBag} label="Pedidos" value={String(stats.orderCount)} hint={`${stats.deliveredCount} ${stats.deliveredCount === 1 ? "entregue" : "entregues"}`} />
+            <Metric icon={Clock} label="Em andamento" value={String(stats.openCount)} hint={stats.lastOrder ? `Último ${new Date(stats.lastOrder.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : "—"} />
+            <Metric icon={Truck} label="Próx. entrega" value={stats.nextDelivery ? formatDay(stats.nextDelivery.delivery_date, { day: "2-digit", month: "short" }) : "—"} hint={stats.nextDelivery ? `Pedido #${(stats.nextDelivery as CustomerOrder).order_number}` : "A definir"} />
+          </div>
+        </div>
       </div>
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
@@ -220,10 +248,11 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   </div>;
 }
 
-function Stat({ icon: Icon, label, value, hint, highlight }: { icon: typeof Check; label: string; value: string; hint: string; highlight?: boolean }) {
-  return <div className={`rounded-2xl border p-4 shadow-sm ${highlight ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
-    <div className="flex items-start justify-between gap-2"><p className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{label}</p><span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${highlight ? "bg-primary-foreground/15" : "bg-primary/10 text-primary"}`}><Icon className="h-4 w-4" /></span></div>
-    <p className="mt-2 truncate text-xl font-black tracking-tight sm:text-2xl">{value}</p>
-    <p className={`mt-0.5 truncate text-xs ${highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{hint}</p>
+function Metric({ icon: Icon, label, value, hint }: { icon: typeof Check; label: string; value: string; hint: string }) {
+  return <div className="flex flex-col items-center justify-center px-2 py-5 text-center">
+    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary"><Icon className="h-5 w-5" /></span>
+    <p className="mt-2 text-xl font-black tracking-tight sm:text-2xl">{value}</p>
+    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground sm:text-[11px]">{label}</p>
+    <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{hint}</p>
   </div>;
 }
