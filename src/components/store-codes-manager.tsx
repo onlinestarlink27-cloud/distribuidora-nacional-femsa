@@ -76,6 +76,18 @@ export default function StoreCodesManager() {
     if (error) setError("Não foi possível alterar o código."); else await load();
     setBusy(false);
   }
+  async function remove(c: AccessCode) {
+    if (!window.confirm(`Excluir o código de ${c.customer_name}? Os pedidos desse cliente também serão apagados e ele não consegue mais entrar na loja.`)) return;
+    setBusy(true); setError(""); setMessage("");
+    const { error } = await supabase.from("store_access_codes").delete().eq("id", c.id);
+    if (error) setError("Não foi possível excluir o código.");
+    else {
+      const files = [c.photo_path, c.background_path].filter(Boolean) as string[];
+      if (files.length) await supabase.storage.from("customer-photos").remove(files);
+      setMessage("Código excluído."); await load();
+    }
+    setBusy(false);
+  }
   async function copy(code: string) {
     try { await navigator.clipboard.writeText(code); setMessage("Código copiado!"); }
     catch { setError("Não foi possível copiar. Selecione o código e copie manualmente."); }
@@ -109,6 +121,7 @@ export default function StoreCodesManager() {
         </div></div>
       <Button variant="outline" size="icon" aria-label={`Copiar código de ${c.customer_name}`} onClick={() => copy(c.code)}><Copy /></Button>
       <Button variant={c.active ? "destructive" : "default"} disabled={busy} onClick={() => toggle(c)}>{c.active ? "Desativar" : "Ativar"}</Button>
+      <Button variant="destructive" disabled={busy} aria-label={`Excluir código de ${c.customer_name}`} onClick={() => remove(c)}><Trash2 />Excluir</Button>
     </li>)}</ul>
   </section>;
 }
