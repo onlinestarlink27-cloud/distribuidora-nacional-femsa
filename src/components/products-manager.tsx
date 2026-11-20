@@ -78,6 +78,22 @@ export default function ProductsManager() {
     }
   };
 
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("Todas");
+  const [onlyNoPrice, setOnlyNoPrice] = useState(false);
+  const [prices, setPrices] = useState<Record<string, string>>({});
+  const cats = [...PRODUCT_CATEGORIES, ...new Set(list.map(p => p.category).filter(c => !PRODUCT_CATEGORIES.includes(c)))];
+  const savePrice = async (p: Product) => {
+    const raw = (prices[p.id] ?? "").trim();
+    const price = raw === "" ? null : Number(raw.includes(",") ? raw.replace(/\./g, "").replace(",", ".") : raw);
+    if (price !== null && (!Number.isFinite(price) || price < 0)) { setErr(`Preço inválido em ${p.name}.`); return; }
+    setErr(""); setMsg("");
+    const { error } = await supabase.from("products").update({ price }).eq("id", p.id);
+    if (error) { setErr(error.message); return; }
+    setMsg(`Preço de ${p.name} salvo!`);
+    setPrices(({ [p.id]: _, ...rest }) => rest);
+    load();
+  };
   const toggle = async (p: Product) => {
     const { error } = await supabase.from("products").update({ active: !p.active }).eq("id", p.id);
     if (error) { setErr(error.message); return; }
@@ -129,20 +145,42 @@ export default function ProductsManager() {
       </section>
 
       <section className="panel-card accent-sky panel-in">
-        <h2 className="panel-title text-lg">Produtos ({list.length})</h2>
-        <div className="mt-4 space-y-2">
-          {list.map((p) => (
-            <div key={p.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted/10 p-2">
-              <img src={images[p.image_url] ?? productImage(p.image_url)} alt="" className="h-12 w-12 rounded-lg object-cover" />
-              <div className="min-w-[120px] flex-1">
-                <p className="truncate text-sm font-bold text-primary-foreground">{p.name} {!p.active && <span className="text-xs text-muted-foreground">(oculto)</span>}</p>
-                <p className="panel-muted text-xs">{p.category}{p.price != null ? ` · ${formatPrice(p.price)}` : ""}</p>
-              </div>
-              <Button aria-label={`Editar ${p.name}`} title="Editar" size="icon" variant="ghost" onClick={() => edit(p)} className="panel-btn-ghost"><Pencil /></Button>
-              <Button aria-label={`${p.active ? "Ocultar" : "Mostrar"} ${p.name}`} title={p.active ? "Ocultar" : "Mostrar"} size="icon" variant="ghost" onClick={() => toggle(p)} className="panel-btn-ghost">{p.active ? <Eye /> : <EyeOff />}</Button>
-              <Button aria-label={`Excluir ${p.name}`} title="Excluir" size="icon" variant="ghost" onClick={() => remove(p)} className="panel-btn-ghost danger"><Trash2 /></Button>
-            </div>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="panel-title text-lg">Produtos ({list.length}) · <span className="text-sm font-semibold text-muted-foreground">{list.filter(p => p.price == null).length} sem preço</span></h2>
+          <div className="flex flex-wrap gap-2">
+            <input aria-label="Buscar produto" placeholder="Buscar produto…" value={q} onChange={e => setQ(e.target.value)} className="panel-input w-48" />
+            <label className="flex items-center gap-2 text-sm text-primary-foreground"><input type="checkbox" checked={onlyNoPrice} onChange={e => setOnlyNoPrice(e.target.checked)} className="h-4 w-4 accent-red-600" />Só sem preço</label>
+          </div>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {["Todas", ...cats].map(c => <button key={c} type="button" onClick={() => setCat(c)} className={`rounded-full border px-3 py-1 text-xs font-bold ${cat === c ? "border-primary bg-primary text-primary-foreground" : "border-border text-primary-foreground hover:bg-muted"}`}>{c} ({c === "Todas" ? list.length : list.filter(p => p.category === c).length})</button>)}
+        </div>
+        <div className="mt-4 space-y-6">
+          {cats.filter(c => cat === "Todas" || c === cat).map(c => {
+            const items = list.filter(p => p.category === c && (!onlyNoPrice || p.price == null) && p.name.toLowerCase().includes(q.toLowerCase()));
+            if (!items.length) return null;
+            return <div key={c}>
+              <h3 className="mb-2 flex items-center justify-between border-b border-border pb-1 text-sm font-black uppercase tracking-wider text-primary-foreground">{c}<span className="text-xs font-semibold normal-case text-muted-foreground">{items.length} itens · {items.filter(p => p.price == null).length} sem preço</span></h3>
+              <div className="space-y-2">{items.map(p => (
+                <div key={p.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted/10 p-2">
+                  <img src={images[p.image_url] ?? productImage(p.image_url)} alt="" className="h-14 w-14 rounded-lg bg-card object-contain" />
+                  <div className="min-w-[140px] flex-1">
+                    <p className="text-sm font-bold text-primary-foreground">{p.name} {!p.active && <span className="text-xs text-muted-foreground">(oculto)</span>}</p>
+                    <p className="panel-muted text-xs">{p.description && !p.description.startsWith("Embalagem da referência") ? p.description : "Sem descrição"}</p>
+                    <p className={`mt-0.5 text-xs font-bold ${p.price == null ? "text-warning" : "text-success"}`}>{p.price == null ? "Sem preço — indisponível na loja" : `À venda · ${formatPrice(p.price)}`}</p>
+                  </div>
+                  <form onSubmit={e => { e.preventDefault(); void savePrice(p); }} className="flex items-center gap-1">
+                    <span className="text-xs text-muted-foreground">R$</span>
+                    <input aria-label={`Preço de ${p.name}`} inputMode="decimal" placeholder="0,00" value={prices[p.id] ?? (p.price == null ? "" : String(p.price).replace(".", ","))} onChange={e => setPrices({ ...prices, [p.id]: e.target.value })} className="panel-input w-24" />
+                    <Button type="submit" size="sm" className="panel-btn">Salvar</Button>
+                  </form>
+                  <Button aria-label={`Editar ${p.name}`} title="Editar" size="icon" variant="ghost" onClick={() => edit(p)} className="panel-btn-ghost"><Pencil /></Button>
+                  <Button aria-label={`${p.active ? "Ocultar" : "Mostrar"} ${p.name}`} title={p.active ? "Ocultar" : "Mostrar"} size="icon" variant="ghost" onClick={() => toggle(p)} className="panel-btn-ghost">{p.active ? <Eye /> : <EyeOff />}</Button>
+                  <Button aria-label={`Excluir ${p.name}`} title="Excluir" size="icon" variant="ghost" onClick={() => remove(p)} className="panel-btn-ghost danger"><Trash2 /></Button>
+                </div>
+              ))}</div>
+            </div>;
+          })}
         </div>
       </section>
     </div>
