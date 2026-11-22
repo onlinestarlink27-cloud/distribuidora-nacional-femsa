@@ -1,4 +1,5 @@
 # Loja
+- [x] Ajustar foto e botões fixos da home em celulares pequenos, telas deitadas e tablets; foto sem corte e dois destinos conferidos em dez tamanhos de tela.
 - [x] Produtos sem preço aparecem como "Produto indisponível no momento", sem botões Adicionar/Pagar; conferido na loja com código de acesso (157 cards: 67 indisponíveis, 90 com preço) e teste automatizado.
 - [x] Adicionar 78 bebidas da nova imagem, com fotos individuais recortadas da referência, sem duplicar os seis itens já cadastrados nem alterar preços existentes; conferidos entrada por código, catálogo, carrinho e celular. Volume e fardos não informados ficam a confirmar.
 - [x] Baixar a ficha de cada cliente individualmente no monitoramento (botão "Baixar" em cada cadastro), além do arquivo com todos; conferido no admin com download real e conteúdo correto.

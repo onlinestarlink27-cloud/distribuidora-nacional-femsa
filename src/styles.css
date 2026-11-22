@@ -189,6 +189,30 @@
 .marquee-track:hover { animation-play-state: paused; }
 
 /* Foto ativa do carrossel da home: zoom suave de entrada */
+.home-photo-frame {
+  container-type: inline-size;
+  --photo-height: min(74vh, 820px);
+  width: min(100%, calc(var(--photo-height) * var(--photo-ratio, 0.8)));
+  max-width: 100%;
+  min-width: 0;
+}
+@container (max-width: 340px) {
+  .home-photo-pagination { gap: 0; }
+  .home-photo-dot { width: 20px; }
+}
+@container (max-width: 260px) {
+  .home-photo-pagination { top: 8px; bottom: auto; left: 8px; transform: none; padding: 2px; }
+  .home-photo-dot { display: none; }
+}
+@supports (height: 100svh) {
+  .home-photo-frame { --photo-height: min(74svh, 820px); }
+}
+@media (max-width: 1023px) {
+  .home-photo-frame { --photo-height: min(74vh, max(80px, calc(100vh - 240px))); }
+  @supports (height: 100svh) {
+    .home-photo-frame { --photo-height: min(74svh, max(80px, calc(100svh - 240px))); }
+  }
+}
 @keyframes hero-photo-in {
   from { transform: scale(1.07); }
   to { transform: scale(1); }
@@ -609,10 +633,10 @@
    "Lojista" in solid red, "Cadastro" outlined in red, both with a lift on hover. */
 .home-actions {
   position: fixed;
-  z-index: 50;
-  right: 12px;
+  z-index: 100;
+  right: max(12px, env(safe-area-inset-right, 0px));
   bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  left: 12px;
+  left: max(12px, env(safe-area-inset-left, 0px));
   display: flex;
   justify-content: center;
   pointer-events: none;
@@ -627,6 +651,8 @@
 .home-actions-dock {
   pointer-events: auto;
   display: flex;
+  width: min(100%, 280px);
+  min-width: 0;
   align-items: center;
   gap: 6px;
   padding: 6px;
@@ -641,6 +667,7 @@
 }
 
 .home-actions-sep {
+  flex-shrink: 0;
   width: 1px;
   height: 22px;
   background: color-mix(in srgb, var(--foreground) 12%, transparent);
@@ -658,9 +685,10 @@
 }
 .home-actions .home-action {
   flex: 1 1 0;
+  min-width: 0;
   max-width: 175px;
   height: 44px;
-  padding-inline: 1.15rem;
+  padding-inline: 0.75rem;
   font-size: 0.92rem;
   font-weight: 800;
   letter-spacing: 0.01em;
@@ -668,7 +696,11 @@
 }
 .home-actions .home-action:hover { transform: translateY(-2px); }
 .home-actions .home-action:active { transform: translateY(0); }
-.home-actions .home-action svg { width: 1.05rem; height: 1.05rem; }
+.home-actions .home-action svg { width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .home-actions { animation: none; }
+  .home-actions .home-action { transition: none; }
+}
 
 /* Primary: solid red with a soft glow underneath */
 .home-action-buy {
@@ -704,7 +736,7 @@
   .home-actions {
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   }
-  .home-actions-dock { gap: 8px; padding: 7px; }
+  .home-actions-dock { width: auto; max-width: 100%; gap: 8px; padding: 7px; }
   .home-actions .home-action {
     flex: none;
     max-width: none;

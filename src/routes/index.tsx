@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import kit from "@/assets/kit-coca-madeira.jpg";
 import cokeLogo from "@/assets/coke-logo.svg";
 import cokeScript from "@/assets/coca-cola-script.png";
@@ -218,7 +219,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
       {/* HERO */}
       <section id="top" className="relative overflow-hidden bg-white">
         <div className="pointer-events-none absolute inset-y-0 right-0 -z-0 w-1/2 bg-gradient-to-l from-red-50/40 to-transparent" />
-        <div className="mx-auto grid max-w-[1600px] items-center gap-4 px-5 py-5 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,2.05fr)_minmax(300px,0.85fr)] lg:gap-x-8 lg:gap-y-6 lg:px-10 lg:py-10">
+        <div className="mx-auto grid min-w-0 grid-cols-[minmax(0,1fr)] max-w-[1600px] items-center gap-4 px-5 py-5 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,2.05fr)_minmax(300px,0.85fr)] lg:gap-x-8 lg:gap-y-6 lg:px-10 lg:py-10">
           {/* Left: copy + benefits */}
           <div className="relative z-10 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-1 lg:text-left">
             <div
@@ -566,7 +567,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
       </footer>
 
       {/* Floating actions: a fixed dock with the two entries, always on screen. */}
-      <div className="home-actions">
+      {createPortal(<div className="home-actions">
         <div className="home-actions-dock">
           <Button asChild className="home-action home-action-buy">
             <a href="/loja"><ShoppingCart />Lojista</a>
@@ -581,10 +582,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
             </a>
           </Button>
         </div>
-      </div>
-
-
-
+      </div>, document.body)}
     </main>
   );
 }

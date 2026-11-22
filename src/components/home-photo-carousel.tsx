@@ -56,14 +56,12 @@ export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da 
     return () => { alive = false; };
   }, [images, fallback]);
 
-  const frameWidth = `min(100%, calc(min(74svh, 820px) * ${ratio}))`;
-
   return <div role="region" aria-roledescription="carrossel" aria-label={label} className="relative w-full min-w-0 overflow-x-clip" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
     {/* halo vermelho atras da moldura */}
     <div aria-hidden className="pointer-events-none absolute -inset-x-6 -top-8 -bottom-12 -z-10 rounded-[3.5rem] bg-primary/20 blur-3xl" />
 
     {/* moldura em gradiente, centralizada e com o tamanho da foto */}
-    <div className="relative mx-auto" style={{ width: frameWidth }}>
+    <div className="home-photo-frame relative mx-auto" style={{ "--photo-ratio": ratio } as React.CSSProperties}>
       <div className="relative rounded-[1.75rem] p-[3px] shadow-[0_45px_90px_-35px_rgba(122,10,28,0.75)]" style={{ backgroundImage: "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 45%, var(--color-primary) 100%)" }}>
         <div ref={viewport} className="overflow-hidden rounded-[1.6rem] bg-background ring-1 ring-inset ring-foreground/5">
           <div className="flex touch-pan-y">
@@ -72,7 +70,7 @@ export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da 
                 {/* fundo desfocado com a propria foto: preenche as bordas sem faixas brancas */}
                 <img src={src || fallback} aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl" loading="eager" />
                 <div aria-hidden className="absolute inset-0 bg-background/45" />
-                <img src={src || fallback} alt={`${label} ${index + 1}`} className={`relative h-full w-full object-contain ${index === selected && !reduced ? "hero-photo-active" : ""}`} loading="eager" onError={event => { if (event.currentTarget.getAttribute("src") !== fallback) event.currentTarget.src = fallback; }} />
+                <img src={src || fallback} alt={`${label} ${index + 1}`} className="relative h-full w-full object-contain" loading="eager" onError={event => { if (event.currentTarget.getAttribute("src") !== fallback) event.currentTarget.src = fallback; }} />
                 <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-foreground/30 to-transparent" />
               </div>
             </div>)}
@@ -83,8 +81,8 @@ export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da 
           <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-foreground/65 px-3 py-1 text-[11px] font-black tracking-widest text-background backdrop-blur-sm">{selected + 1} / {images.length}</div>
           <Button type="button" variant="ghost" size="icon" className="absolute left-2 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full bg-background/85 text-foreground shadow-lg backdrop-blur-sm hover:bg-background" aria-label="Foto anterior" title="Foto anterior" onClick={() => api?.scrollPrev()}><ChevronLeft className="h-5 w-5" /></Button>
           <Button type="button" variant="ghost" size="icon" className="absolute right-2 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full bg-background/85 text-foreground shadow-lg backdrop-blur-sm hover:bg-background" aria-label="Próxima foto" title="Próxima foto" onClick={() => api?.scrollNext()}><ChevronRight className="h-5 w-5" /></Button>
-          <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-foreground/45 px-2 py-1 backdrop-blur-sm">
-            {images.map((_, index) => <Button key={index} type="button" variant="ghost" size="icon" className="h-6 w-6" aria-label={`Ir para foto ${index + 1}`} aria-current={selected === index ? "true" : undefined} onClick={() => api?.scrollTo(index)}><span className={`h-2 w-2 rounded-full transition-all duration-300 ${selected === index ? "w-5 bg-primary" : "bg-background/60"}`} /></Button>)}
+          <div className="home-photo-pagination absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-foreground/45 px-2 py-1 backdrop-blur-sm">
+            {images.map((_, index) => <Button key={index} type="button" variant="ghost" size="icon" className="home-photo-dot h-6 w-6" aria-label={`Ir para foto ${index + 1}`} aria-current={selected === index ? "true" : undefined} onClick={() => api?.scrollTo(index)}><span className={`h-2 w-2 rounded-full transition-all duration-300 ${selected === index ? "w-5 bg-primary" : "bg-background/60"}`} /></Button>)}
             {!reduced && <Button type="button" variant="ghost" size="icon" className="h-6 w-6 text-background hover:bg-background/20" aria-label={paused ? "Reproduzir fotos" : "Pausar fotos"} title={paused ? "Reproduzir fotos" : "Pausar fotos"} onClick={() => setPaused(value => !value)}>{paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}</Button>}
           </div>
         </>}
