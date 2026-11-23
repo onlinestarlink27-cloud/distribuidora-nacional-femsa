@@ -43,7 +43,13 @@ export type Product = {
   image_url: string;
   sort_order: number;
   active: boolean;
+  units_per_pack?: number | null;
 };
+
+export function packUnits(p: Pick<Product, "description" | "units_per_pack">): number {
+  if (p.units_per_pack && p.units_per_pack > 0) return p.units_per_pack;
+  return Number(p.description?.match(/(\d+)\s*(latas|garrafas|unidades|un\b|long ?necks|pets?)/i)?.[1] ?? 0);
+}
 
 export function productImage(url: string): string {
   if (!url) return coca;

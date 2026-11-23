@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { PRODUCT_CATEGORIES, formatPrice, productImage, resolveProductImages, type Product } from "@/lib/products";
+import { packUnits, PRODUCT_CATEGORIES, formatPrice, productImage, resolveProductImages, type Product } from "@/lib/products";
 
 import { Button } from "@/components/ui/button";
 import { isWebUrl } from "@/lib/store-payments";
 import { Pencil, Eye, EyeOff, Trash2 } from "lucide-react";
 
-const empty = { id: "", name: "", category: PRODUCT_CATEGORIES[0], description: "", price: "", image_url: "", sort_order: "0", active: true };
+const empty = { id: "", name: "", category: PRODUCT_CATEGORIES[0], description: "", price: "", image_url: "", sort_order: "0", active: true, units: "" };
 
 export default function ProductsManager() {
   const [images, setImages] = useState<Record<string, string>>({});
@@ -43,7 +43,7 @@ export default function ProductsManager() {
   }, []);
 
   const edit = (p: Product) => {
-    setF({ id: p.id, name: p.name, category: p.category, description: p.description, price: p.price == null ? "" : String(p.price), image_url: p.image_url, sort_order: String(p.sort_order), active: p.active });
+    setF({ id: p.id, name: p.name, category: p.category, description: p.description, price: p.price == null ? "" : String(p.price), image_url: p.image_url, sort_order: String(p.sort_order), active: p.active, units: p.units_per_pack ? String(p.units_per_pack) : "" });
     setFile(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -66,7 +66,9 @@ export default function ProductsManager() {
         image_url = `storage:${path}`;
       }
       const price = f.price.trim() === "" ? null : Number(f.price.replace(",", "."));
-      const row = { name: f.name.trim(), category: f.category, description: f.description.trim(), price, image_url, sort_order: Number(f.sort_order) || 0, active: f.active };
+      const units = f.units.trim() === "" ? packUnits({ description: f.description, units_per_pack: null }) || null : Math.floor(Number(f.units));
+      if (units !== null && (!Number.isFinite(units) || units < 1)) throw new Error("Informe quantas unidades vêm no fardo (1 ou mais).");
+      const row = { units_per_pack: units, name: f.name.trim(), category: f.category, description: f.description.trim(), price, image_url, sort_order: Number(f.sort_order) || 0, active: f.active };
       const res = f.id ? await supabase.from("products").update(row).eq("id", f.id) : await supabase.from("products").insert(row);
       if (res.error) throw res.error;
       setMsg(f.id ? "Produto atualizado!" : "Produto criado!");
@@ -122,6 +124,7 @@ export default function ProductsManager() {
           </div>
           <div className="sm:col-span-2"><label htmlFor="product-description" className="panel-label">Descrição</label><input id="product-description" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className="panel-input" /></div>
           <div><label htmlFor="product-price" className="panel-label">Preço (R$) — deixe vazio para ocultar</label><input id="product-price" inputMode="decimal" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} className="panel-input" placeholder="Ex: 39,90" /></div>
+          <div><label htmlFor="product-units" className="panel-label">Unidades por fardo (preço por unidade)</label><input id="product-units" type="number" min={1} value={f.units} onChange={(e) => setF({ ...f, units: e.target.value })} className="panel-input" placeholder="Ex: 12" /></div>
           <div><label htmlFor="product-order" className="panel-label">Ordem de exibição</label><input id="product-order" type="number" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: e.target.value })} className="panel-input" /></div>
           <div className="sm:col-span-2">
              <label htmlFor="product-photo-url" className="panel-label">Link da imagem (URL)</label>

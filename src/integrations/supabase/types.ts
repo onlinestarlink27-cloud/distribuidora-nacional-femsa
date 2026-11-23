@@ -84,6 +84,7 @@ export type Database = {
           name: string
           price: number | null
           sort_order: number
+          units_per_pack: number | null
           updated_at: string
         }
         Insert: {
@@ -96,6 +97,7 @@ export type Database = {
           name?: string
           price?: number | null
           sort_order?: number
+          units_per_pack?: number | null
           updated_at?: string
         }
         Update: {
@@ -108,6 +110,7 @@ export type Database = {
           name?: string
           price?: number | null
           sort_order?: number
+          units_per_pack?: number | null
           updated_at?: string
         }
         Relationships: []

@@ -85,6 +85,13 @@
       "when": 1795080759400,
       "tag": "0011_customer_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795425728262,
+      "tag": "0012_product_units_per_pack",
+      "breakpoints": true
     }
   ]
 }

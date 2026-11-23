@@ -1,6 +1,6 @@
 import { BadgeCheck, Check, Clock, Truck, CreditCard, Minus, Package, Plus, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { UNAVAILABLE_MESSAGE, formatPrice, isProductAvailable, productImage, type Product } from "@/lib/products";
+import { UNAVAILABLE_MESSAGE, formatPrice, isProductAvailable, productImage, type Product , packUnits } from "@/lib/products";
 
 type Props = {
   product: Product;
@@ -23,7 +23,7 @@ export default function ProductCard({ product: p, image, qty, onChange, onPay }:
   const description = p.description?.startsWith("Embalagem da referência enviada") ? "" : p.description;
   const { currency, whole, cents } = priceParts(p.price);
   const inCart = available && qty > 0;
-  const units = Number(description.match(/(\d+)\s*(latas|garrafas|unidades|un\b|long ?necks|pets?)/i)?.[1] ?? 0);
+  const units = packUnits(p);
   const unitPrice = available && units > 1 && p.price ? formatPrice(p.price / units) : "";
 
   return <article data-in-cart={inCart || undefined} className="product-card @container group relative flex flex-col overflow-hidden rounded-2xl bg-card">

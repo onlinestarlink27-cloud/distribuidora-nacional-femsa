@@ -1,0 +1,1 @@
+ALTER TABLE public.products ADD COLUMN units_per_pack integer CHECK (units_per_pack IS NULL OR units_per_pack > 0);
