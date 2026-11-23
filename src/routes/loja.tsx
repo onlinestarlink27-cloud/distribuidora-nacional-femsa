@@ -195,8 +195,17 @@ function StoreCatalog() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:gap-6">
         {loading && Array.from({ length: 8 }, (_, i) => <div key={i} className="aspect-[3/4] animate-pulse rounded-xl bg-border motion-reduce:animate-none" />)}
         {!loading && shown.length === 0 && <div className="col-span-full py-16 text-center text-muted-foreground"><Package className="mx-auto mb-3 h-8 w-8" />Nenhum produto encontrado.</div>}
-        {shown.map(p => <ProductCard key={p.id} product={p} image={images[p.image_url] ?? productImage(p.image_url)} qty={cart[p.id] ?? 0} onChange={delta => add(p.id, delta)} onPay={() => payProduct(p.id)} />)}
       </div>
+      {!loading && cats.filter(c => c !== "Todos").map(c => {
+        const group = shown.filter(p => p.category === c);
+        if (!group.length) return null;
+        return <div key={c} className="mt-8 first:mt-0">
+          <h3 className="mb-4 flex items-center gap-3 border-b-2 border-primary pb-2 text-lg font-black uppercase tracking-wide">{c}<span className="text-xs font-semibold normal-case text-muted-foreground">{group.length} produtos</span></h3>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:gap-6">
+            {group.map(p => <ProductCard key={p.id} product={p} image={images[p.image_url] ?? productImage(p.image_url)} qty={cart[p.id] ?? 0} onChange={delta => add(p.id, delta)} onPay={() => payProduct(p.id)} />)}
+          </div>
+        </div>;
+      })}
     </section>
     </>}
     {totalQty > 0 && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-5 py-3 shadow-lg"><div className="mx-auto flex max-w-7xl items-center justify-between gap-3"><div><p className="text-xs text-muted-foreground">{totalQty} {totalQty === 1 ? "item" : "itens"} no pedido</p><p className="font-black">{total > 0 ? formatPrice(total) : "Sob consulta"}{needsQuote && total > 0 && <span className="ml-2 text-xs font-normal text-muted-foreground">+ itens a consultar</span>}</p></div><Button onClick={() => setOpen(true)} className="h-11"><ShoppingCart />Ver pedido<ArrowUpRight /></Button></div></div>}
