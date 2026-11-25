@@ -41,7 +41,6 @@ const BAR = [
 const STEPS = [
   { t: "Fale com o consultor", s: "Atendimento humano no WhatsApp. Tira dúvida, explica tudo e libera o cadastro." },
   { t: "Cadastro simples", s: "Aceitamos CPF, MEI ou CNPJ. Uma foto do ponto e pronto. Sem análise de crédito." },
-  { t: "Entrega no mesmo dia", s: "Solicitou hoje, chega hoje. Nossa equipe leva, monta e organiza tudo dentro da sua loja." },
   { t: "Comece a vender mais", s: "Ponto ativo, bebida gelada exposta e a força da marca Coca-Cola trabalhando pra você." },
 ];
 
@@ -322,7 +321,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
           <div className="mx-auto mt-2 h-1 w-16 rounded-full" style={{ backgroundColor: RED }} />
         </div>
 
-        <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-14 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-10 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+        <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-14 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-10 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {STEPS.map((s, i) => (
             <div key={s.t} className="relative flex w-[75%] shrink-0 snap-center flex-col items-center rounded-2xl border border-neutral-100 bg-white p-5 text-center shadow-sm sm:w-auto sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
               <div className="relative">
