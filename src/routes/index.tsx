@@ -326,7 +326,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
             <div key={s.t} className="relative flex w-[75%] shrink-0 snap-center flex-col items-center rounded-2xl border border-neutral-100 bg-white p-5 text-center shadow-sm sm:w-auto sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
               <div className="relative">
               <div className="grid h-24 w-24 place-items-center rounded-full bg-neutral-100" style={{ color: RED }}>
-                  <Icon d={[I.file, I.clip, I.truck, I.chart][i]} className="h-10 w-10" />
+                  <Icon d={[I.file, I.clip, I.chart][i]} className="h-10 w-10" />
                 </div>
                 <span
                   className="absolute -left-1 -top-1 grid h-8 w-8 place-items-center rounded-full text-[13px] font-black text-white shadow-md"
