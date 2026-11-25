@@ -195,11 +195,6 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
           </span>
           <span className="hidden text-neutral-300 sm:inline">·</span>
           <span className="inline-flex items-center gap-1.5">
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7zM7 20a2 2 0 100-4 2 2 0 000 4zm11 0a2 2 0 100-4 2 2 0 000 4z" stroke={RED} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            <span className="font-bold text-neutral-900">Entrega no mesmo dia</span>
-          </span>
-          <span className="hidden text-neutral-300 sm:inline">·</span>
-          <span className="inline-flex items-center gap-1.5">
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none"><path d="M21 12a9 9 0 11-3.5-7.1L21 3v6h-6" stroke={RED} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
             <span>Atendimento humano no WhatsApp</span>
           </span>
