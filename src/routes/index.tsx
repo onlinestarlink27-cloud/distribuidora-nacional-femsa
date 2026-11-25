@@ -15,7 +15,6 @@ import { HOME_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
 import HomePhotoCarousel from "@/components/home-photo-carousel";
 
 const RED = "#C8102E";
-const RED_DARK = "#7A0A1C";
 
 const NAV = [
   { l: "Benefícios", h: "#beneficios" },
@@ -266,47 +265,6 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
             <HomePhotoCarousel photos={homePhotos} fallback={kit} />
           </div>
 
-          {/* Right: form */}
-          <div
-            id="form"
-            className="relative z-10 order-3 rounded-2xl border border-neutral-200 bg-white p-5 text-center shadow-[0_20px_60px_-20px_rgba(0,0,0,0.15)] sm:p-6 lg:order-none lg:col-start-2 lg:row-start-2 lg:text-left"
-          >
-            <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white">
-              <div className="flex items-center gap-2 border-b border-neutral-200 bg-neutral-50 px-3 py-2">
-                <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5" style={{ color: RED }}><path d="M12 8v5l3 2M12 22a10 10 0 100-20 10 10 0 000 20z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-                <p className="text-[11px] font-black uppercase tracking-wider text-neutral-700">Como funciona o programa</p>
-              </div>
-              <ul className="space-y-2 px-3 py-3 text-left text-[11.5px] leading-snug text-neutral-700">
-                <li className="flex gap-2">
-                  <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full text-white" style={{ backgroundColor: RED }}>
-                    <svg viewBox="0 0 24 24" fill="none" className="h-2.5 w-2.5"><path d="M5 12l5 5L20 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </span>
-                  <span><span className="font-black text-neutral-900">1º mês sem custo.</span> Recebe o kit, instala e começa a operar.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full text-white" style={{ backgroundColor: RED }}>
-                    <svg viewBox="0 0 24 24" fill="none" className="h-2.5 w-2.5"><path d="M5 12l5 5L20 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </span>
-                  <span><span className="font-black text-neutral-900">Instalação inclusa.</span> Nossa equipe entrega e monta na sua loja.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full text-white" style={{ backgroundColor: RED }}>
-                    <svg viewBox="0 0 24 24" fill="none" className="h-2.5 w-2.5"><path d="M5 12l5 5L20 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </span>
-                  <span><span className="font-black text-neutral-900">A partir do 2º mês:</span> pedido mínimo de R$ 200 em mercadoria para manter o comodato ativo.</span>
-                </li>
-                <li className="flex gap-2 border-t border-red-100 pt-2">
-                  <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full text-white" style={{ backgroundColor: RED_DARK }}>
-                    <svg viewBox="0 0 24 24" fill="none" className="h-2.5 w-2.5"><path d="M12 8v5l3 2M12 22a10 10 0 100-20 10 10 0 000 20z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-                  </span>
-                  <span className="font-semibold text-neutral-800">Disponibilidade sujeita à <span className="font-black" style={{ color: RED }}>cobertura da região</span>. Consulte no WhatsApp.</span>
-                </li>
-              </ul>
-            </div>
-            <p className="mt-3 text-center text-[11px] text-neutral-400">
-              Atendimento humano · Resposta rápida no horário comercial
-            </p>
-          </div>
         </div>
 
         {/* O QUE VEM NO KIT */}
