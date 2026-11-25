@@ -5,6 +5,7 @@ import { getCustomerPanelUrl, getPublicOrigin, getTenantPublicUrl } from "@/lib/
 import LeadsMonitor from "@/components/leads-monitor";
 import ProductsManager from "@/components/products-manager";
 import StorePaymentsManager from "@/components/store-payments-manager";
+import { Button } from "@/components/ui/button";
 import StoreCodesManager from "@/components/store-codes-manager";
 import StoreOrdersManager from "@/components/store-orders-manager";
 import HomeImageManager from "@/components/home-image-manager";
@@ -86,7 +87,7 @@ export default function Admin() {
   const [savingDefaultApkUrl, setSavingDefaultApkUrl] = useState(false);
 
   // sidebar view
-  type View = "home" | "create" | "monitor" | "users" | "user" | "products" | "codes" | "orders";
+  type View = "home" | "create" | "monitor" | "users" | "user" | "products" | "codes" | "orders" | "payments";
   const [view, setView] = useState<View>("users");
 
   useEffect(() => {
@@ -503,20 +504,22 @@ export default function Admin() {
 
   // Admin dashboard — sidebar layout
   const NavBtn = ({ id, label, count, icon }: { id: View; label: string; count?: number; icon: string }) => (
-    <button
+    <Button
       type="button"
+      variant="ghost"
       onClick={() => {
         setView(id);
         if (id === "create") resetForm();
       }}
-      className={`panel-nav-btn ${view === id ? "active" : ""}`}
+      className={`panel-nav-btn h-auto justify-start whitespace-normal ${view === id ? "active" : ""}`}
+      aria-current={view === id ? "page" : undefined}
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ico">
         <path d={icon} />
       </svg>
       <span>{label}</span>
       {typeof count === "number" && <span className="count">{count}</span>}
-    </button>
+    </Button>
   );
 
   const renderCreateForm = (mode: "create" | "edit") => (
@@ -596,6 +599,7 @@ export default function Admin() {
           <div className="panel-nav-section">Gestão</div>
           <NavBtn id="products" label="Produtos da loja" icon="M3 3h2l3 12h11l3-9H6M9 21h.01M19 21h.01" />
           <NavBtn id="orders" label="Pedidos dos clientes" icon="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 14l2 2 4-4" />
+          <NavBtn id="payments" label="Pagamentos" icon="M3 5h18v14H3zM3 9h18M7 15h4" />
           <NavBtn id="codes" label="Códigos de compra" icon="M7 14a5 5 0 1 1 4-4l10 0v4h-3v3h-3v-3h-4" />
           <NavBtn id="create" label="Criar usuário" icon="M12 5v14M5 12h14" />
           <NavBtn id="monitor" label="Monitoramento" icon="M3 12l4-4 4 6 5-9 5 7" />
@@ -640,7 +644,8 @@ export default function Admin() {
               </div>
             )}
 
-            {view === "products" && <div className="space-y-6"><HomeImageManager galleryKey={CATALOG_IMAGE_KEY} title="Fotos do catálogo" fallback={catalogBanner.url} /><ProductsManager /><StorePaymentsManager /></div>}
+            {view === "products" && <div className="space-y-6"><HomeImageManager galleryKey={CATALOG_IMAGE_KEY} title="Fotos do catálogo" fallback={catalogBanner.url} /><ProductsManager /></div>}
+            {view === "payments" && <StorePaymentsManager />}
             {view === "codes" && <StoreCodesManager />}
             {view === "orders" && <StoreOrdersManager />}
             {view === "home" && (

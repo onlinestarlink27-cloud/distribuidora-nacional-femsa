@@ -1,4 +1,5 @@
 # Loja
+- [x] Separar as configurações de pagamento do catálogo em uma seção Pagamentos no menu do admin; compilação conferida. Verificação na tela bloqueada porque a sessão disponível não tem permissão administrativa.
 - [ ] Adicionar Red Bull da nova foto sem duplicar variantes existentes, com fotos nítidas e conferência no catálogo.
 - [ ] Aplicar preços de revenda nos Red Bull novos — aguardando valores e quantidade por caixa informados pelo usuário.
 - [x] Ajustar foto e botões fixos da home em celulares pequenos, telas deitadas e tablets; foto sem corte e dois destinos conferidos em dez tamanhos de tela.

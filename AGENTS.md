@@ -14,6 +14,7 @@
 - Resolve seeded catalog photos through CDN asset pointers in the shared product module; stable asset keys keep catalog data independent of delivery URLs.
 - Store uploaded product image paths, not long-lived signed URLs; generate temporary read URLs under product-aware storage policies.
 - Store manual checkout settings as one public allowlisted site_settings entry with admin-only writes; never infer payment confirmation or process money from these settings.
+- Mount manual payment settings in a dedicated admin navigation view, separate from catalog editing, so payment details are directly accessible.
 - Store homepage photos in the existing allowlisted home_image setting as a JSON array, accepting legacy single values and an empty first value for the original photo; resolve temporary URLs through a shared helper to preserve existing selections.
 - Issue homepage photo URLs through a public edge function that derives all selected paths server-side and accepts no caller-selected file; keep direct storage reads admin-only to prevent arbitrary signing or listing.
 - Keep WhatsApp checkout independent of advertising integrations so removing tracking never interrupts order handoff.
