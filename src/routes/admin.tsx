@@ -87,7 +87,7 @@ export default function Admin() {
   const [savingDefaultApkUrl, setSavingDefaultApkUrl] = useState(false);
 
   // sidebar view
-  type View = "home" | "create" | "monitor" | "users" | "user" | "products" | "codes" | "orders" | "payments";
+  type View = "home" | "create" | "monitor" | "users" | "user" | "products" | "codes" | "orders" | "payments" | "photos";
   const [view, setView] = useState<View>("users");
 
   useEffect(() => {
@@ -597,6 +597,7 @@ export default function Admin() {
           </div>
 
           <div className="panel-nav-section">Gestão</div>
+          <NavBtn id="photos" label="Fotos dos carrosséis" icon="M3 5h18v14H3zM8 11a2 2 0 100-4 2 2 0 000 4zM21 15l-5-5L5 19" />
           <NavBtn id="products" label="Produtos da loja" icon="M3 3h2l3 12h11l3-9H6M9 21h.01M19 21h.01" />
           <NavBtn id="orders" label="Pedidos dos clientes" icon="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 14l2 2 4-4" />
           <NavBtn id="payments" label="Pagamentos" icon="M3 5h18v14H3zM3 9h18M7 15h4" />
@@ -644,13 +645,26 @@ export default function Admin() {
               </div>
             )}
 
-            {view === "products" && <div className="space-y-6"><HomeImageManager galleryKey={CATALOG_IMAGE_KEY} title="Fotos do catálogo" fallback={catalogBanner.url} /><ProductsManager /></div>}
+            {view === "products" && <ProductsManager />}
+            {view === "photos" && (
+              <div className="space-y-8">
+                <div>
+                  <h2 className="panel-title text-xl">1. Fotos do site (página inicial)</h2>
+                  <p className="panel-muted mb-3 mt-1 text-sm">Essas fotos aparecem no carrossel da primeira página do site.</p>
+                  <HomeImageManager />
+                </div>
+                <div>
+                  <h2 className="panel-title text-xl">2. Fotos do catálogo (loja)</h2>
+                  <p className="panel-muted mb-3 mt-1 text-sm">Essas fotos aparecem no carrossel do topo do catálogo da loja.</p>
+                  <HomeImageManager galleryKey={CATALOG_IMAGE_KEY} title="Fotos do catálogo" fallback={catalogBanner.url} />
+                </div>
+              </div>
+            )}
             {view === "payments" && <StorePaymentsManager />}
             {view === "codes" && <StoreCodesManager />}
             {view === "orders" && <StoreOrdersManager />}
             {view === "home" && (
               <>
-                <HomeImageManager />
                 <section className="panel-card accent-amber panel-in">
                   <h2 className="panel-title text-lg">Telefone WhatsApp da home</h2>
                   <p className="panel-muted mt-1 text-xs">Usado no botão flutuante e nos CTAs de WhatsApp na página inicial (/).</p>
