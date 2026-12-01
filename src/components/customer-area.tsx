@@ -99,7 +99,7 @@ function PayOrderDialog({ order, payments, phone, error, onClose }: { order: Cus
 
 function OrderCard({ order, onPay }: { order: CustomerOrder; onPay: () => void }) {
   const [open, setOpen] = useState(false);
-  return <article className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+  return <article className="order-card relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
     <span aria-hidden className={`absolute inset-y-0 left-0 w-1 ${order.status === "entregue" ? "bg-success" : order.status === "cancelado" ? "bg-border" : "bg-primary"}`} />
     <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-3.5 sm:px-5">
       <div>
