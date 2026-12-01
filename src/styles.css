@@ -890,3 +890,6 @@
 .order-card:hover { transform: translateY(-2px); border-color: color-mix(in oklch, var(--primary) 35%, var(--border)); box-shadow: 0 22px 40px -22px color-mix(in oklch, var(--primary) 45%, transparent); }
 .spark-bar { border-radius: 4px 4px 1px 1px; box-shadow: 0 6px 12px -6px color-mix(in oklch, var(--primary) 70%, transparent); }
 @media (prefers-reduced-motion: reduce) { .customer-hero::before, .customer-card-shine { animation: none; } .order-card:hover, .customer-card:hover { transform: none; } }
+.quick-action { box-shadow: 0 12px 28px -20px oklch(0.2 0 0 / 0.5); transition: transform .2s, box-shadow .2s; }
+button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -18px color-mix(in oklch, var(--primary) 50%, transparent); }
+.quick-action-hot { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }

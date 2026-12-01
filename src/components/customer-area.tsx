@@ -208,7 +208,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
               </div>}
             </div>
           </div>
-          {area && <div className="customer-card relative hidden w-[22rem] overflow-hidden rounded-2xl p-5 md:block">
+          {area && <div className="customer-card relative w-full max-w-[22rem] overflow-hidden rounded-2xl p-5 justify-self-center md:w-[22rem]">
             <span aria-hidden className="customer-card-shine" />
             <div className="relative flex items-start justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary-foreground/70">Cartão do lojista</p><p className="mt-0.5 text-xs font-black">Coca-Cola · FEMSA</p></div><span className={`tier-badge tier-${tier.name.toLowerCase()}`}><Award className="h-3 w-3" />{tier.name}</span></div>
             <div className="relative mt-4 flex items-center gap-3"><span aria-hidden className="customer-chip" /><Wifi aria-hidden className="h-4 w-4 rotate-90 text-primary-foreground/60" /></div>
@@ -243,6 +243,12 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
         </div>
       </div>
 
+      {area && <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <QuickAction icon={ShoppingBag} title="Fazer novo pedido" text="Abra o catálogo com seus preços" onClick={onBack} />
+        <QuickAction icon={CreditCard} title={pending ? `Pagar ${formatPrice(toPay)}` : "Pagamentos em dia"} text={pending ? `${pending} ${pending === 1 ? "pedido aguardando" : "pedidos aguardando"}` : "Nenhuma pendência"} onClick={pending ? () => openPay(orders.filter(canPayOrder)[0]) : undefined} hot={pending > 0} />
+        <QuickAction icon={Award} title={`Benefícios ${tier.name}`} text={tier.next ? `Faltam ${formatPrice(tier.next - stats.totalSpent)} para subir` : "Você está no topo"} />
+      </div>}
+
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
         <div><h2 className="text-xl font-black tracking-tight">Histórico de pedidos</h2><p className="text-xs text-muted-foreground">Acompanhe o andamento, a entrega e o valor de cada compra.</p></div>
         <div className="flex w-full gap-1 overflow-x-auto rounded-full border border-border bg-card p-1 sm:w-auto" role="tablist" aria-label="Filtrar pedidos">
@@ -273,4 +279,12 @@ function Metric({ icon: Icon, label, value, hint }: { icon: typeof Check; label:
     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground sm:text-[11px]">{label}</p>
     <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{hint}</p>
   </div>;
+}
+
+function QuickAction({ icon: Icon, title, text, onClick, hot }: { icon: typeof Check; title: string; text: string; onClick?: () => void; hot?: boolean }) {
+  const body = <><span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${hot ? "bg-primary-foreground text-primary" : "metric-icon text-primary-foreground"}`}><Icon className="h-5 w-5" /></span>
+    <span className="min-w-0 flex-1 text-left"><span className="block truncate text-sm font-black">{title}</span><span className={`block truncate text-xs ${hot ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{text}</span></span>
+    {onClick && <ArrowUpRight className="h-4 w-4 shrink-0 opacity-70" />}</>;
+  const cls = `quick-action flex items-center gap-3 rounded-2xl border p-4 ${hot ? "quick-action-hot border-transparent text-primary-foreground" : "border-border bg-card"}`;
+  return onClick ? <button type="button" onClick={onClick} className={cls}>{body}</button> : <div className={cls}>{body}</div>;
 }
