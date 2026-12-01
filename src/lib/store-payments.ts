@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 
-export const emptyPayments = { pixKey: "", beneficiary: "", pixCode: "", paymentUrl: "", boletoUrl: "", instructions: "" };
+export const emptyPayments = { pixKey: "", beneficiary: "", pixCode: "", paymentUrl: "", boletoUrl: "", boletoCode: "", instructions: "" };
 export type StorePayments = typeof emptyPayments;
 export const PAYMENT_SETTINGS_KEY = "store_payment_settings";
 
