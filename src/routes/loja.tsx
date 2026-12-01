@@ -105,7 +105,7 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
   const total = items.reduce((s, p) => s + (p.price ?? 0) * cart[p.id], 0);
   const needsQuote = items.some(p => p.price == null);
   const canPay = items.length > 0 && !needsQuote && total > 0;
-  const hasPayments = payments.pixKey || payments.pixCode || payments.paymentUrl || payments.boletoUrl;
+  const hasPayments = payments.pixKey || payments.pixCode || payments.boletoUrl;
   const add = (id: string, delta: number) => setCart(c => {
     const product = products.find(p => p.id === id);
     if (product && !isProductAvailable(product)) return c;
@@ -220,7 +220,6 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
           {canPay && hasPayments && <section className="space-y-3 border-t border-border pt-4"><h3 className="flex items-center gap-2 font-bold"><CreditCard className="h-4 w-4" />Formas de pagamento</h3>
             {payments.pixKey && <div className="border-l-2 border-primary pl-3"><div className="flex items-center justify-between"><strong className="text-sm">Pix</strong><Button size="sm" variant="outline" onClick={copyPix}><Copy />{copied ? "Copiado" : "Copiar chave"}</Button></div><p className="mt-2 break-all text-sm">{payments.pixKey}</p><p className="mt-1 text-xs text-muted-foreground">Beneficiário: {payments.beneficiary}</p></div>}
             {payments.pixCode && <div className="border-l-2 border-primary pl-3"><div className="flex items-center justify-between"><strong className="text-sm">Pix copia e cola</strong><Button size="sm" variant="outline" onClick={copyPixCode}><Copy />{copiedCode ? "Copiado" : "Copiar código"}</Button></div><p className="mt-2 max-h-20 overflow-y-auto break-all text-xs text-muted-foreground">{payments.pixCode}</p><p className="mt-1 text-xs text-muted-foreground">Cole no aplicativo do seu banco para pagar.</p></div>}
-            {payments.paymentUrl && <Button asChild variant="outline" className="w-full"><a href={payments.paymentUrl} target="_blank" rel="noopener noreferrer"><CreditCard />Abrir link de pagamento<ArrowUpRight /></a></Button>}
             {payments.boletoUrl && <Button asChild variant="outline" className="w-full"><a href={payments.boletoUrl} target="_blank" rel="noopener noreferrer"><Barcode />Abrir boleto<ArrowUpRight /></a></Button>}
             <p className="text-xs leading-5 text-muted-foreground">Confira o beneficiário e o valor antes de pagar. O site não confirma o pagamento automaticamente. Envie seu pedido e comprovante pelo WhatsApp.</p>
             {payments.instructions && <p className="whitespace-pre-wrap break-words text-sm">{payments.instructions}</p>}
