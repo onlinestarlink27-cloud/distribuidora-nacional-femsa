@@ -893,3 +893,33 @@
 .quick-action { box-shadow: 0 12px 28px -20px oklch(0.2 0 0 / 0.5); transition: transform .2s, box-shadow .2s; }
 button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -18px color-mix(in oklch, var(--primary) 50%, transparent); }
 .quick-action-hot { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+
+/* Área do cliente: estilo "Black" escuro com dourado */
+.customer-dark {
+  --background: oklch(0.13 0.005 30); --foreground: oklch(0.97 0 0);
+  --card: oklch(0.18 0.006 30); --card-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.23 0.006 30); --muted-foreground: oklch(0.72 0.01 80);
+  --border: oklch(0.32 0.02 75 / 0.6);
+  --gold: oklch(0.82 0.12 85); --gold-dark: oklch(0.62 0.12 70);
+  background: radial-gradient(900px 500px at 85% 0%, oklch(0.35 0.14 29 / 0.35), transparent 60%), var(--background);
+  color: var(--foreground); min-height: 100vh;
+}
+.customer-dark .customer-hero {
+  background: radial-gradient(70% 100% at 100% 0%, oklch(0.5 0.2 29 / 0.55), transparent 60%), linear-gradient(160deg, oklch(0.2 0.01 30), oklch(0.11 0.005 30));
+  border-bottom: 1px solid color-mix(in oklch, var(--gold) 35%, transparent);
+}
+.customer-dark .customer-hero::after { opacity: 0.05; }
+.customer-dark .customer-hero h1 { background: linear-gradient(90deg, #fff, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.customer-dark .customer-card {
+  background: linear-gradient(135deg, oklch(0.3 0.02 75), oklch(0.12 0 0) 55%, oklch(0.22 0.03 75));
+  border: 1px solid color-mix(in oklch, var(--gold) 55%, transparent);
+  box-shadow: 0 30px 60px -25px oklch(0 0 0 / 0.9), 0 0 40px -15px color-mix(in oklch, var(--gold) 60%, transparent);
+}
+.customer-dark .metric-icon { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: oklch(0.18 0.02 70); }
+.customer-dark .spark-bar { background: linear-gradient(to top, var(--gold-dark), var(--gold)); }
+.customer-dark .order-card::before { background: linear-gradient(90deg, var(--gold), var(--primary), transparent); }
+.customer-dark .rounded-3xl.bg-card, .customer-dark .order-card, .customer-dark .quick-action:not(.quick-action-hot) {
+  background: linear-gradient(160deg, oklch(0.21 0.008 30), oklch(0.16 0.005 30));
+  box-shadow: 0 25px 50px -30px oklch(0 0 0 / 0.9), inset 0 1px 0 oklch(1 0 0 / 0.06);
+}
+.customer-dark .order-card:hover, .customer-dark button.quick-action:hover { border-color: color-mix(in oklch, var(--gold) 60%, transparent); }

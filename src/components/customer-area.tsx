@@ -187,7 +187,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   }, [orders]);
   const peak = Math.max(1, ...months.map(m => m.total));
 
-  return <div className="pb-16">
+  return <div className="customer-dark pb-16">
     <section className="customer-hero relative overflow-hidden text-primary-foreground">
       {images.background && <><img src={images.background} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" /><span aria-hidden className="customer-hero-veil absolute inset-0" /></>}
       <div className="relative mx-auto max-w-5xl px-5 pb-20 pt-6 sm:px-8 sm:pb-24 sm:pt-8">
