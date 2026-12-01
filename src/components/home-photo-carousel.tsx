@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 const clampRatio = (n: number) => (Number.isFinite(n) && n > 0.35 && n < 3 ? n : 0.8);
 
-export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da tela inicial" }: { photos: string[]; fallback: string; label?: string }) {
+export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da tela inicial", full = false }: { photos: string[]; fallback: string; label?: string; full?: boolean }) {
   const [viewport, api] = useEmblaCarousel({ loop: true });
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -61,7 +61,7 @@ export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da 
     <div aria-hidden className="pointer-events-none absolute -inset-x-6 -top-8 -bottom-12 -z-10 rounded-[3.5rem] bg-primary/20 blur-3xl" />
 
     {/* moldura em gradiente, centralizada e com o tamanho da foto */}
-    <div className="home-photo-frame relative mx-auto" style={{ "--photo-ratio": ratio } as React.CSSProperties}>
+    <div className={`home-photo-frame relative mx-auto${full ? " home-photo-frame-full" : ""}`} style={{ "--photo-ratio": ratio } as React.CSSProperties}>
       <div className="relative rounded-[1.75rem] p-[3px] shadow-[0_45px_90px_-35px_rgba(122,10,28,0.75)]" style={{ backgroundImage: "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 45%, var(--color-primary) 100%)" }}>
         <div ref={viewport} className="overflow-hidden rounded-[1.6rem] bg-background ring-1 ring-inset ring-foreground/5">
           <div className="flex touch-pan-y">

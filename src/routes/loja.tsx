@@ -167,11 +167,9 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
     </header>
     {view === "account" ? <CustomerArea onBack={() => { setView("catalog"); window.scrollTo({ top: 0 }); }} /> : <>
     <section className="bg-foreground text-background">
-      <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 sm:py-8">
-        <div className="mx-auto mb-5 max-w-2xl"><HomePhotoCarousel photos={catalogPhotos} fallback={catalogBanner.url} label="Fotos do catálogo" /></div>
-        <p className="mb-3 text-xs font-bold uppercase text-background/65">Bebidas · Equipamentos · Divulgação</p>
-        <h1 className="text-3xl font-black sm:text-5xl">Loja Coca-Cola</h1>
-        <p className="mt-3 max-w-xl text-sm text-background/80 sm:text-base">Os clássicos da sua geladeira. Tudo para o seu negócio.</p>
+      <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6">
+        <HomePhotoCarousel photos={catalogPhotos} fallback={catalogBanner.url} label="Fotos do catálogo" full />
+        <h1 className="sr-only">Loja Coca-Cola</h1>
       </div>
     </section>
     <div className="sticky top-0 z-30 border-b border-border bg-card">

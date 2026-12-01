@@ -213,6 +213,16 @@
     .home-photo-frame { --photo-height: min(74svh, max(80px, calc(100svh - 240px))); }
   }
 }
+/* Carrossel da loja do lojista: sem texto na frente, a foto ocupa o máximo da tela */
+.home-photo-frame-full {
+  --photo-height: min(88vh, 980px);
+}
+@media (max-width: 1023px) {
+  .home-photo-frame-full { --photo-height: min(82vh, max(80px, calc(100vh - 150px))); }
+  @supports (height: 100svh) {
+    .home-photo-frame-full { --photo-height: min(82svh, max(80px, calc(100svh - 150px))); }
+  }
+}
 @keyframes hero-photo-in {
   from { transform: scale(1.07); }
   to { transform: scale(1); }
