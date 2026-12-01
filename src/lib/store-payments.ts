@@ -18,7 +18,7 @@ export async function loadStorePayments(): Promise<StorePayments> {
   for (const key of Object.keys(settings) as (keyof StorePayments)[]) {
     if (typeof parsed?.[key] === "string") settings[key] = parsed[key];
   }
-  settings.paymentUrl = "";
+  settings.paymentUrl = ""; settings.pixKey = ""; settings.beneficiary = "";
   if (settings.boletoUrl && !isWebUrl(settings.boletoUrl)) settings.boletoUrl = "";
   return settings;
 }

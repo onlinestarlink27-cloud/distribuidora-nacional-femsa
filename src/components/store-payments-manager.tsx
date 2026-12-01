@@ -21,7 +21,6 @@ export default function StorePaymentsManager() {
       for (const url of [next.paymentUrl, next.boletoUrl]) {
         if (url && !isWebUrl(url)) throw new Error("Informe links completos, começando com https:// ou http://.");
       }
-      if (next.pixKey && !next.beneficiary) throw new Error("Informe o nome do beneficiário do Pix.");
       const { error } = await supabase.from("site_settings").upsert({ key: PAYMENT_SETTINGS_KEY, value: JSON.stringify(next) }, { onConflict: "key" });
       if (error) throw error;
       setMessage("Meios de pagamento salvos!");
@@ -34,8 +33,6 @@ export default function StorePaymentsManager() {
     {error && <p role="alert" className="panel-alert bad mt-3">{error}</p>}
     {message && <p role="status" className="panel-alert ok mt-3">{message}</p>}
     <form onSubmit={save} className="mt-4 grid gap-4 sm:grid-cols-2">
-      <div><label htmlFor="pix-key" className="panel-label">Chave Pix</label><input id="pix-key" className="panel-input" value={settings.pixKey} onChange={e => setSettings({ ...settings, pixKey: e.target.value })} /></div>
-      <div><label htmlFor="pix-beneficiary" className="panel-label">Beneficiário do Pix</label><input id="pix-beneficiary" className="panel-input" value={settings.beneficiary} onChange={e => setSettings({ ...settings, beneficiary: e.target.value })} /></div>
       <div className="sm:col-span-2"><label htmlFor="pix-code" className="panel-label">Código Pix copia e cola (opcional)</label><textarea id="pix-code" rows={3} maxLength={1000} className="panel-input" placeholder="Cole aqui o código copia e cola gerado no seu banco" value={settings.pixCode} onChange={e => setSettings({ ...settings, pixCode: e.target.value })} /></div>
       <div><label htmlFor="boleto-url" className="panel-label">Link para emitir ou consultar boleto</label><input id="boleto-url" type="url" className="panel-input" placeholder="https://" value={settings.boletoUrl} onChange={e => setSettings({ ...settings, boletoUrl: e.target.value })} /></div>
       <p className="panel-muted text-xs sm:col-span-2">Use um link que emita o boleto correto para cada compra, não um boleto fixo reutilizado para vários pedidos.</p>

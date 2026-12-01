@@ -67,7 +67,7 @@ function PayOrderDialog({ order, payments, phone, error, onClose }: { order: Cus
     try { await navigator.clipboard.writeText(value); setCopied(which); setCopyError(""); }
     catch { setCopyError("Não foi possível copiar. Selecione o texto e copie manualmente."); }
   }
-  const hasPayments = !!payments && !!(payments.pixKey || payments.pixCode || payments.boletoUrl);
+  const hasPayments = !!payments && !!(payments.pixCode || payments.boletoUrl);
   const digits = phone.replace(/\D/g, "");
   const receiptMsg = `Olá! Segue o comprovante de pagamento do pedido nº ${order.order_number}, no valor de ${formatPrice(order.total)}.`;
   return <Dialog open onOpenChange={o => { if (!o) onClose(); }}>
@@ -85,11 +85,6 @@ function PayOrderDialog({ order, payments, phone, error, onClose }: { order: Cus
           <div className="flex items-center justify-between gap-2"><strong className="flex items-center gap-2 text-sm"><QrCode className="h-4 w-4 text-primary" />Pix copia e cola</strong><Button size="sm" onClick={() => copy(payments.pixCode, "code")}><Copy />{copied === "code" ? "Copiado" : "Copiar código"}</Button></div>
           <p className="mt-2 max-h-16 overflow-y-auto break-all text-xs text-muted-foreground">{payments.pixCode}</p>
           <p className="mt-1 text-xs text-muted-foreground">Cole no aplicativo do seu banco e confira o valor de {formatPrice(order.total)}.</p>
-        </div>}
-        {payments?.pixKey && <div className="rounded-xl border border-border p-3">
-          <div className="flex items-center justify-between gap-2"><strong className="text-sm">Chave Pix</strong><Button size="sm" variant="outline" onClick={() => copy(payments.pixKey, "key")}><Copy />{copied === "key" ? "Copiado" : "Copiar chave"}</Button></div>
-          <p className="mt-2 break-all text-sm font-semibold">{payments.pixKey}</p>
-          {payments.beneficiary && <p className="mt-1 text-xs text-muted-foreground">Beneficiário: {payments.beneficiary}</p>}
         </div>}
         {payments?.boletoUrl && <Button asChild variant="outline" className="w-full"><a href={payments.boletoUrl} target="_blank" rel="noopener noreferrer"><Barcode />Abrir boleto<ArrowUpRight /></a></Button>}
         {payments?.instructions && <p className="whitespace-pre-wrap break-words rounded-lg bg-muted px-3 py-2 text-sm">{payments.instructions}</p>}
