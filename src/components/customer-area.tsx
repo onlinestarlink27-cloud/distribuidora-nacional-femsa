@@ -231,14 +231,14 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
             <span aria-hidden className="lojista-card-wave" />
             <div className="relative flex h-full flex-col justify-between">
               <div className="flex items-start justify-between gap-2">
-                <div><p className="text-base font-black italic tracking-tight">Coca-Cola</p><p className="text-[9px] font-bold uppercase tracking-[0.3em] text-primary-foreground/60">FEMSA · Lojista</p></div>
-                <span className={`tier-badge tier-${tier.name.toLowerCase()}`}><Award className="h-3 w-3" />{tier.name}</span>
+                <div className="min-w-0 flex-1"><p className="emboss line-clamp-2 break-words text-[13px] font-black uppercase leading-[1.15] tracking-[0.05em] sm:text-sm" title={area.customer_name}>{area.customer_name}</p><p className="mt-1 truncate text-[9px] font-bold uppercase tracking-[0.26em] text-primary-foreground/60">Lojista Coca-Cola FEMSA</p></div>
+                <span className={`tier-badge tier-${tier.name.toLowerCase()} shrink-0`}><Award className="h-3 w-3" />{tier.name}</span>
               </div>
               <div className="flex items-center gap-3"><span aria-hidden className="customer-chip" /><Wifi aria-hidden className="h-5 w-5 rotate-90 text-primary-foreground/60" /></div>
               <p className="emboss font-mono text-lg tracking-[0.18em] sm:text-xl">•••• •••• •••• {cardNumber}</p>
               <div className="flex items-end justify-between gap-3">
-                <div className="min-w-0"><p className="text-[8px] font-bold uppercase tracking-[0.22em] text-primary-foreground/55">Titular</p><p className="emboss truncate text-sm font-bold uppercase tracking-wide">{area.customer_name}</p></div>
-                <div className="shrink-0 text-right"><p className="text-[8px] font-bold uppercase tracking-[0.22em] text-primary-foreground/55">Membro desde</p><p className="emboss font-mono text-sm font-bold">{memberSince}</p></div>
+                <div className="min-w-0"><p className="text-[8px] font-bold uppercase tracking-[0.22em] text-primary-foreground/55">Membro desde</p><p className="emboss font-mono text-sm font-bold">{memberSince}</p></div>
+                <div className="shrink-0 text-right"><p className="text-[8px] font-bold uppercase tracking-[0.22em] text-primary-foreground/55">Nível</p><p className="emboss text-sm font-bold uppercase tracking-wide">{tier.name}</p></div>
               </div>
             </div>
           </div>}
