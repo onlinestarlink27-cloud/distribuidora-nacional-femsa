@@ -923,3 +923,33 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
   box-shadow: 0 25px 50px -30px oklch(0 0 0 / 0.9), inset 0 1px 0 oklch(1 0 0 / 0.06);
 }
 .customer-dark .order-card:hover, .customer-dark button.quick-action:hover { border-color: color-mix(in oklch, var(--gold) 60%, transparent); }
+
+/* Área do cliente: portal premium (topo, cartão realista, jornada) */
+.customer-dark .text-gold { color: var(--gold); }
+.customer-dark .ring-gold\/25 { --tw-ring-color: color-mix(in oklch, var(--gold) 25%, transparent); }
+.hero-chip { display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .4rem .85rem; font-size: .75rem; font-weight: 700;
+  background: oklch(1 0 0 / 0.07); border: 1px solid oklch(1 0 0 / 0.12); backdrop-filter: blur(8px); transition: background .2s, border-color .2s; }
+.hero-chip:hover { background: oklch(1 0 0 / 0.14); border-color: color-mix(in oklch, var(--gold) 50%, transparent); }
+.hero-tag { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; padding: .3rem .75rem; font-size: 11px; font-weight: 700;
+  background: oklch(1 0 0 / 0.06); border: 1px solid oklch(1 0 0 / 0.12); backdrop-filter: blur(6px); }
+.gold-dot { width: .45rem; height: .45rem; border-radius: 999px; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.live-dot { width: .5rem; height: .5rem; border-radius: 999px; background: var(--success); box-shadow: 0 0 0 0 color-mix(in oklch, var(--success) 60%, transparent); animation: live-ping 2s infinite; }
+@keyframes live-ping { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.customer-avatar { padding: 3px; border-radius: 1.35rem; background: conic-gradient(from 140deg, var(--gold), var(--gold-dark), var(--primary), var(--gold));
+  box-shadow: 0 18px 40px -16px color-mix(in oklch, var(--gold) 55%, transparent); }
+.lojista-card { aspect-ratio: 1.586; transform: perspective(900px) rotateY(-8deg) rotateX(4deg);
+  background: radial-gradient(120% 90% at 0% 0%, oklch(0.38 0.03 75), transparent 55%), linear-gradient(135deg, oklch(0.2 0.01 60), oklch(0.09 0 0) 60%, oklch(0.24 0.04 75));
+  border: 1px solid color-mix(in oklch, var(--gold) 55%, transparent);
+  box-shadow: 0 40px 70px -30px oklch(0 0 0 / 0.95), 0 0 50px -18px color-mix(in oklch, var(--gold) 65%, transparent), inset 0 1px 0 oklch(1 0 0 / 0.18);
+  transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.lojista-card:hover { transform: perspective(900px) rotateY(0) rotateX(0) translateY(-4px); }
+.lojista-card-wave { position: absolute; inset: auto -30% -55% -10%; height: 90%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in oklch, var(--primary) 45%, transparent), transparent); opacity: .7; }
+.emboss { text-shadow: 0 1px 0 oklch(0 0 0 / 0.6), 0 -1px 0 oklch(1 0 0 / 0.18); color: oklch(0.93 0.03 85); }
+.customer-dark .premium-panel { background: linear-gradient(160deg, oklch(0.21 0.008 30), oklch(0.155 0.005 30));
+  box-shadow: 0 30px 60px -35px oklch(0 0 0 / 0.95), inset 0 1px 0 oklch(1 0 0 / 0.06); }
+.tier-track-fill { background: linear-gradient(90deg, var(--gold-dark), var(--gold)); box-shadow: 0 0 12px color-mix(in oklch, var(--gold) 60%, transparent); }
+.pay-strip { background: linear-gradient(120deg, var(--primary), var(--primary-dark)); box-shadow: 0 18px 36px -18px color-mix(in oklch, var(--primary) 80%, transparent); transition: transform .2s; }
+.pay-strip:hover { transform: translateY(-2px); }
+.customer-dark a.quick-action:hover { transform: translateY(-2px); border-color: color-mix(in oklch, var(--gold) 60%, transparent); }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } .lojista-card, .lojista-card:hover { transform: none; } }

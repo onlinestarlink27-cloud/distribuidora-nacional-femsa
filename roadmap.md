@@ -36,3 +36,4 @@
 - [x] Corrigir o alerta da foto inicial: removida leitura pública direta; serviço entrega somente a foto escolhida com URL temporária. Exibição pública e bloqueio de caminhos arbitrários verificados; conta atual não permite repetir teste de upload admin.
 - [x] Tirar do cartão da home o título "Solicite o seu kit direto no WhatsApp", a frase miúda e o botão de WhatsApp; ficou somente o explicativo "Como funciona o programa".
 - [x] Agrandar e destacar as fotos do carrossel da home: moldura em gradiente vermelho com brilho, fundo desfocado da própria foto, contador, setas e pontos; fotos maiores no celular e no computador, sem rolagem lateral.
+- [x] Área do cliente com visual de portal premium: cartão realista do lojista, jornada Bronze/Prata/Ouro, atalhos sem cortar texto, atendimento pelo WhatsApp e passo a passo do primeiro pedido.

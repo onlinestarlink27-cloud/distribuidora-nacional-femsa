@@ -21,6 +21,11 @@ const FILTERS = [
   { id: "cancelled", label: "Cancelados" },
 ] as const;
 type Filter = (typeof FILTERS)[number]["id"];
+const TIERS = [
+  { name: "Bronze", range: "até R$ 1 mil" },
+  { name: "Prata", range: "R$ 1 mil a 5 mil" },
+  { name: "Ouro", range: "acima de R$ 5 mil" },
+];
 
 function upperFirst(t: string) { return t.charAt(0).toUpperCase() + t.slice(1); }
 
@@ -167,7 +172,10 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
     finally { setLoading(false); }
   }
   const [images, setImages] = useState({ photo: "", background: "" });
-  useEffect(() => { void load(); loadCustomerImages().then(setImages).catch(() => undefined); }, []);
+  useEffect(() => {
+    void load(); loadCustomerImages().then(setImages).catch(() => undefined);
+    supabase.from("site_settings").select("value").eq("key", "whatsapp_phone").maybeSingle().then(({ data }) => { if (data?.value) setPhone(data.value); });
+  }, []);
 
   const orders = area?.orders ?? [];
   const stats = useMemo(() => summarizeOrders(orders), [orders]);
@@ -187,66 +195,112 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   }, [orders]);
   const peak = Math.max(1, ...months.map(m => m.total));
 
+  const firstName = area?.customer_name.trim().split(/\s+/)[0] ?? "";
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
+  const memberSince = area ? new Date(area.customer_since).toLocaleDateString("pt-BR", { month: "2-digit", year: "2-digit" }) : "";
+  const cardNumber = String(stats.lastOrder ? (stats.lastOrder as CustomerOrder).order_number : 0).padStart(4, "0");
+  const tierIndex = TIERS.findIndex(t => t.name === tier.name);
+  const supportDigits = phone.replace(/\D/g, "");
+
   return <div className="customer-dark pb-16">
     <section className="customer-hero relative overflow-hidden text-primary-foreground">
       {images.background && <><img src={images.background} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" /><span aria-hidden className="customer-hero-veil absolute inset-0" /></>}
-      <div className="relative mx-auto max-w-5xl px-5 pb-20 pt-6 sm:px-8 sm:pb-24 sm:pt-8">
-        <div className="mb-6 flex items-center justify-between gap-3">
-          <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-semibold backdrop-blur hover:bg-primary-foreground/20"><ArrowLeft className="h-4 w-4" />Voltar ao catálogo</button>
-          <button type="button" onClick={load} aria-label="Atualizar meus pedidos" className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-semibold backdrop-blur hover:bg-primary-foreground/20"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /><span className="hidden sm:inline">Atualizar</span></button>
+      <div className="relative mx-auto max-w-5xl px-5 pb-24 pt-5 sm:px-8 sm:pb-28 sm:pt-7">
+        <div className="flex items-center justify-between gap-3">
+          <button type="button" onClick={onBack} className="hero-chip"><ArrowLeft className="h-4 w-4" />Voltar ao catálogo</button>
+          <span className="hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-primary-foreground/70 sm:inline-flex"><span className="gold-dot" />Portal do Lojista · Coca-Cola FEMSA</span>
+          <button type="button" onClick={load} aria-label="Atualizar meus pedidos" className="hero-chip"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /><span className="hidden sm:inline">Atualizar</span></button>
         </div>
-        <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
-          <div className="flex items-center gap-4">
-            <span aria-hidden className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-primary-foreground text-2xl font-black text-primary shadow-2xl ring-4 ring-primary-foreground/30 sm:h-24 sm:w-24 sm:text-3xl">{images.photo ? <img src={images.photo} alt="" className="h-full w-full object-cover" /> : area ? initials(area.customer_name) : <Store />}<span className="absolute bottom-1 right-1 flex h-5 w-5 items-center justify-center rounded-full bg-success text-primary-foreground ring-2 ring-primary-foreground"><Check className="h-3 w-3" strokeWidth={3} /></span></span>
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary-foreground/75">Área do comerciante</p>
-              <h1 className="break-words text-2xl font-black leading-tight tracking-tight sm:text-4xl">{area?.customer_name ?? (loading ? "Carregando…" : "Minha conta")}</h1>
-              {area && <div className="mt-2 flex flex-wrap gap-1.5">
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary-foreground px-2.5 py-0.5 text-[11px] font-bold text-primary"><Check className="h-3 w-3" strokeWidth={3} />Cliente verificado</span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary-foreground/15 px-2.5 py-0.5 text-[11px] font-semibold"><CalendarCheck className="h-3 w-3" />Desde {since}</span>
-                <span className={`tier-badge tier-${tier.name.toLowerCase()}`}><Award className="h-3 w-3" />Lojista {tier.name}</span>
-              </div>}
+        <div className="mt-7 grid items-center gap-8 md:grid-cols-[1fr_auto]">
+          <div className="min-w-0">
+            <div className="flex items-center gap-4 sm:gap-5">
+              <span aria-hidden className="customer-avatar relative shrink-0">
+                <span className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-[1.15rem] bg-card text-2xl font-black text-gold sm:h-24 sm:w-24 sm:text-3xl">{images.photo ? <img src={images.photo} alt="" className="h-full w-full object-cover" /> : area ? initials(area.customer_name) : <Store />}</span>
+                <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-success text-primary-foreground ring-[3px] ring-background"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold">{area ? `${greeting}, ${firstName}` : "Área do comerciante"}</p>
+                <h1 className="mt-1 line-clamp-2 break-words text-2xl font-black leading-[1.1] tracking-tight sm:text-4xl">{area?.customer_name ?? (loading ? "Carregando…" : "Minha conta")}</h1>
+                <p className="mt-1.5 flex items-center gap-2 text-xs text-primary-foreground/70"><span className="live-dot" />Conta ativa · Área do comerciante</p>
+              </div>
             </div>
+            {area && <div className="mt-5 flex flex-wrap gap-2">
+              <span className="hero-tag"><Check className="h-3.5 w-3.5 text-success" strokeWidth={3} />Cliente verificado</span>
+              <span className="hero-tag"><CalendarCheck className="h-3.5 w-3.5 text-gold" />Cliente desde {since}</span>
+              <span className={`tier-badge tier-${tier.name.toLowerCase()}`}><Award className="h-3 w-3" />Lojista {tier.name}</span>
+            </div>}
           </div>
-          {area && <div className="customer-card relative w-full max-w-[22rem] overflow-hidden rounded-2xl p-5 justify-self-center md:w-[22rem]">
+          {area && <div className="lojista-card relative w-full max-w-[23rem] justify-self-center overflow-hidden rounded-[1.25rem] p-5 text-primary-foreground md:w-[23rem]">
             <span aria-hidden className="customer-card-shine" />
-            <div className="relative flex items-start justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary-foreground/70">Cartão do lojista</p><p className="mt-0.5 text-xs font-black">Coca-Cola · FEMSA</p></div><span className={`tier-badge tier-${tier.name.toLowerCase()}`}><Award className="h-3 w-3" />{tier.name}</span></div>
-            <div className="relative mt-4 flex items-center gap-3"><span aria-hidden className="customer-chip" /><Wifi aria-hidden className="h-4 w-4 rotate-90 text-primary-foreground/60" /></div>
-            <p className="relative mt-3 text-[10px] uppercase tracking-[0.18em] text-primary-foreground/60">Total comprado</p>
-            <p className="relative text-3xl font-black tracking-tight">{formatPrice(stats.totalSpent)}</p>
-            <div className="relative mt-3"><div className="h-1.5 overflow-hidden rounded-full bg-primary-foreground/15"><div className="h-full rounded-full bg-primary-foreground" style={{ width: `${Math.round(tier.progress * 100)}%` }} /></div>
-              <p className="mt-1 text-[10px] text-primary-foreground/65">{tier.next ? `Faltam ${formatPrice(tier.next - stats.totalSpent)} para o próximo nível` : "Nível máximo alcançado"}</p></div>
-            <div className="relative mt-3 flex items-end justify-between text-xs"><div className="min-w-0"><p className="font-mono tracking-[0.2em] text-primary-foreground/70">•••• {String(stats.lastOrder ? (stats.lastOrder as CustomerOrder).order_number : 0).padStart(4, "0")}</p><p className="truncate font-bold uppercase tracking-wide">{area.customer_name}</p></div><span className="text-primary-foreground/70">{stats.orderCount} {stats.orderCount === 1 ? "pedido" : "pedidos"}</span></div>
+            <span aria-hidden className="lojista-card-wave" />
+            <div className="relative flex h-full flex-col justify-between">
+              <div className="flex items-start justify-between gap-2">
+                <div><p className="text-base font-black italic tracking-tight">Coca-Cola</p><p className="text-[9px] font-bold uppercase tracking-[0.3em] text-primary-foreground/60">FEMSA · Lojista</p></div>
+                <span className={`tier-badge tier-${tier.name.toLowerCase()}`}><Award className="h-3 w-3" />{tier.name}</span>
+              </div>
+              <div className="flex items-center gap-3"><span aria-hidden className="customer-chip" /><Wifi aria-hidden className="h-5 w-5 rotate-90 text-primary-foreground/60" /></div>
+              <p className="emboss font-mono text-lg tracking-[0.18em] sm:text-xl">•••• •••• •••• {cardNumber}</p>
+              <div className="flex items-end justify-between gap-3">
+                <div className="min-w-0"><p className="text-[8px] font-bold uppercase tracking-[0.22em] text-primary-foreground/55">Titular</p><p className="emboss truncate text-sm font-bold uppercase tracking-wide">{area.customer_name}</p></div>
+                <div className="shrink-0 text-right"><p className="text-[8px] font-bold uppercase tracking-[0.22em] text-primary-foreground/55">Membro desde</p><p className="emboss font-mono text-sm font-bold">{memberSince}</p></div>
+              </div>
+            </div>
           </div>}
         </div>
       </div>
     </section>
 
-    <div className="relative mx-auto -mt-14 max-w-5xl px-5 sm:-mt-16 sm:px-8">
-      <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-xl">
-        <div className="grid sm:grid-cols-[1.2fr_2fr]">
-          <div className="border-b border-border p-5 sm:border-b-0 sm:border-r">
-            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground"><CircleDollarSign className="h-4 w-4 text-primary" />Total em compras</div>
-            <p className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{formatPrice(stats.totalSpent)}</p>
-            <div aria-label="Compras dos últimos 6 meses" className="mt-3 flex h-14 items-end gap-1.5">{months.map(m => <div key={m.label} className="flex flex-1 flex-col items-center gap-1"><span className="spark-bar w-full rounded-t-md" style={{ height: `${Math.max(6, (m.total / peak) * 40)}px`, opacity: m.total ? 1 : 0.25 }} title={`${m.label}: ${formatPrice(m.total)}`} /><span className="text-[9px] uppercase text-muted-foreground">{m.label}</span></div>)}</div>
-            <p className="mt-1 text-xs text-muted-foreground">{stats.orderCount ? `Ticket médio ${formatPrice(stats.averageTicket)}` : "Sem compras ainda"}</p>
-            {pending > 0 && <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-primary/10 px-3 py-2.5">
-              <div><p className="text-[11px] font-semibold text-primary">A pagar · {pending} {pending === 1 ? "pedido" : "pedidos"}</p><p className="text-base font-black">{formatPrice(toPay)}</p></div>
-              <CreditCard className="h-5 w-5 text-primary" />
-            </div>}
+    <div className="relative mx-auto -mt-16 max-w-5xl px-5 sm:-mt-20 sm:px-8">
+      <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+        <div className="premium-panel rounded-3xl border border-border p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground"><CircleDollarSign className="h-4 w-4 text-gold" />Total em compras</p>
+              <p className="mt-2 text-4xl font-black tracking-tight tabular-nums sm:text-5xl">{formatPrice(stats.totalSpent)}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{stats.orderCount ? `Ticket médio ${formatPrice(stats.averageTicket)} · ${stats.orderCount} ${stats.orderCount === 1 ? "pedido" : "pedidos"}` : "Seu histórico começa no primeiro pedido"}</p>
+            </div>
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">6 meses</span>
           </div>
-          <div className="grid grid-cols-3 divide-x divide-border">
-            <Metric icon={ShoppingBag} label="Pedidos" value={String(stats.orderCount)} hint={`${stats.deliveredCount} ${stats.deliveredCount === 1 ? "entregue" : "entregues"}`} />
-            <Metric icon={Clock} label="Em andamento" value={String(stats.openCount)} hint={stats.lastOrder ? `Último ${new Date(stats.lastOrder.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : "—"} />
-            <Metric icon={Truck} label="Próx. entrega" value={stats.nextDelivery ? formatDay(stats.nextDelivery.delivery_date, { day: "2-digit", month: "short" }) : "—"} hint={stats.nextDelivery ? `Pedido #${(stats.nextDelivery as CustomerOrder).order_number}` : "A definir"} />
-          </div>
+          <div aria-label="Compras dos últimos 6 meses" className="mt-5 flex h-24 items-end gap-2 border-b border-dashed border-border pb-1">{months.map(m => <div key={m.label} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+            {m.total > 0 && <span className="text-[9px] font-bold tabular-nums text-gold">{Math.round(m.total).toLocaleString("pt-BR")}</span>}
+            <span className="spark-bar w-full" style={{ height: `${Math.max(6, (m.total / peak) * 64)}px`, opacity: m.total ? 1 : 0.22 }} title={`${m.label}: ${formatPrice(m.total)}`} />
+          </div>)}</div>
+          <div className="mt-1.5 flex gap-2">{months.map(m => <span key={m.label} className="flex-1 text-center text-[10px] font-semibold uppercase text-muted-foreground">{m.label}</span>)}</div>
+          {pending > 0 && <button type="button" onClick={() => openPay(orders.filter(canPayOrder)[0])} className="pay-strip mt-5 flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left text-primary-foreground">
+            <div><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary-foreground/80">A pagar · {pending} {pending === 1 ? "pedido" : "pedidos"}</p><p className="text-xl font-black tabular-nums">{formatPrice(toPay)}</p></div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-foreground px-3 py-1.5 text-xs font-black text-primary"><CreditCard className="h-4 w-4" />Pagar agora</span>
+          </button>}
+        </div>
+
+        <div className="premium-panel flex flex-col rounded-3xl border border-border p-5 sm:p-6">
+          <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground"><Award className="h-4 w-4 text-gold" />Sua jornada de lojista</p>
+          <p className="mt-2 text-2xl font-black tracking-tight">Nível {tier.name}</p>
+          <p className="text-xs text-muted-foreground">{tier.next ? `Faltam ${formatPrice(tier.next - stats.totalSpent)} em compras para o próximo nível` : "Você está no nível mais alto"}</p>
+          <ol className="relative mt-6 grid grid-cols-3" aria-label="Níveis do lojista">
+            <span aria-hidden className="absolute left-[16.66%] right-[16.66%] top-5 h-1 rounded-full bg-muted" />
+            <span aria-hidden className="tier-track-fill absolute left-[16.66%] top-5 h-1 rounded-full" style={{ width: `${(Math.min(2, tierIndex + (tier.next ? tier.progress : 0)) / 2) * 66.66}%` }} />
+            {TIERS.map((t, i) => <li key={t.name} className="relative flex flex-col items-center text-center">
+              <span className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full ${i <= tierIndex ? `tier-${t.name.toLowerCase()} shadow-lg` : "border border-border bg-card text-muted-foreground"} ${i === tierIndex ? "ring-4 ring-gold/25" : ""}`}><Award className="h-5 w-5" /></span>
+              <span className={`mt-2 text-xs font-black ${i === tierIndex ? "text-gold" : i < tierIndex ? "" : "text-muted-foreground"}`}>{t.name}</span>
+              <span className="text-[10px] text-muted-foreground">{t.range}</span>
+            </li>)}
+          </ol>
+          <div className="mt-auto pt-6"><div className="h-2 overflow-hidden rounded-full bg-muted"><div className="tier-track-fill h-full rounded-full" style={{ width: `${Math.round(tier.progress * 100)}%` }} /></div>
+            <div className="mt-1.5 flex justify-between text-[10px] font-semibold text-muted-foreground"><span>{formatPrice(stats.totalSpent)}</span><span>{tier.next ? formatPrice(tier.next) : "Máximo"}</span></div></div>
         </div>
       </div>
 
-      {area && <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <QuickAction icon={ShoppingBag} title="Fazer novo pedido" text="Abra o catálogo com seus preços" onClick={onBack} />
+      <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
+        <Metric icon={ShoppingBag} label="Pedidos" value={String(stats.orderCount)} hint={`${stats.deliveredCount} ${stats.deliveredCount === 1 ? "entregue" : "entregues"}`} />
+        <Metric icon={Clock} label="Em andamento" value={String(stats.openCount)} hint={stats.lastOrder ? `Último ${new Date(stats.lastOrder.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : "Nenhum"} />
+        <Metric icon={Truck} label="Próx. entrega" value={stats.nextDelivery ? formatDay(stats.nextDelivery.delivery_date, { day: "2-digit", month: "short" }) : "—"} hint={stats.nextDelivery ? `Pedido #${(stats.nextDelivery as CustomerOrder).order_number}` : "A definir"} />
+      </div>
+
+      {area && <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <QuickAction icon={ShoppingBag} title="Fazer novo pedido" text="Abrir o catálogo da distribuidora" onClick={onBack} />
         <QuickAction icon={CreditCard} title={pending ? `Pagar ${formatPrice(toPay)}` : "Pagamentos em dia"} text={pending ? `${pending} ${pending === 1 ? "pedido aguardando" : "pedidos aguardando"}` : "Nenhuma pendência"} onClick={pending ? () => openPay(orders.filter(canPayOrder)[0]) : undefined} hot={pending > 0} />
-        <QuickAction icon={Award} title={`Benefícios ${tier.name}`} text={tier.next ? `Faltam ${formatPrice(tier.next - stats.totalSpent)} para subir` : "Você está no topo"} />
+        <QuickAction icon={MessageCircle} title="Falar com a distribuidora" text="Atendimento pelo WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
       </div>}
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
@@ -259,11 +313,19 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
       {error && <p role="alert" className="mt-4 rounded-lg border border-destructive/30 bg-card px-4 py-3 text-sm text-destructive">{error}</p>}
       <div className="mt-4 space-y-4">
         {loading && !area && Array.from({ length: 2 }, (_, i) => <div key={i} className="h-56 animate-pulse rounded-2xl bg-border motion-reduce:animate-none" />)}
-        {!loading && area && shown.length === 0 && <div className="rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center">
-          <Package className="mx-auto h-10 w-10 text-primary" />
-          <p className="mt-3 font-bold">{orders.length ? "Nenhum pedido neste filtro." : "Você ainda não fez nenhum pedido."}</p>
-          <p className="mt-1 text-sm text-muted-foreground">Seus pedidos aparecem aqui assim que você confirmar a compra.</p>
-          {!orders.length && <Button className="mt-5" onClick={onBack}><ShoppingBag />Fazer meu primeiro pedido</Button>}
+        {!loading && area && shown.length === 0 && <div className="premium-panel rounded-3xl border border-border px-5 py-10 text-center sm:px-8">
+          <span className="metric-icon mx-auto flex h-14 w-14 items-center justify-center rounded-2xl"><Package className="h-7 w-7" /></span>
+          <p className="mt-4 text-lg font-black">{orders.length ? "Nenhum pedido neste filtro." : "Seu primeiro pedido começa aqui"}</p>
+          <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{orders.length ? "Escolha outro filtro para ver seus pedidos." : "Em poucos passos você compra direto da distribuidora e acompanha tudo por aqui."}</p>
+          {!orders.length && <>
+            <ol className="mx-auto mt-6 grid max-w-2xl gap-3 text-left sm:grid-cols-3">
+              {[{ icon: ShoppingBag, t: "Escolha os produtos", d: "Monte o pedido no catálogo" }, { icon: MessageCircle, t: "Confirme no WhatsApp", d: "O pedido fica registrado" }, { icon: Truck, t: "Acompanhe a entrega", d: "Andamento e datas aqui" }].map((s, i) => <li key={s.t} className="flex items-center gap-3 rounded-2xl border border-border bg-muted/40 p-3">
+                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl metric-icon"><s.icon className="h-5 w-5" /><span className="absolute -left-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-black text-primary-foreground">{i + 1}</span></span>
+                <span><span className="block text-sm font-bold">{s.t}</span><span className="block text-xs text-muted-foreground">{s.d}</span></span>
+              </li>)}
+            </ol>
+            <Button className="mt-6 h-12 rounded-full px-7 text-base font-black shadow-lg" onClick={onBack}><ShoppingBag />Fazer meu primeiro pedido</Button>
+          </>}
         </div>}
         {shown.map(o => <OrderCard key={o.id} order={o} onPay={() => openPay(o)} />)}
       </div>
@@ -273,18 +335,21 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
 }
 
 function Metric({ icon: Icon, label, value, hint }: { icon: typeof Check; label: string; value: string; hint: string }) {
-  return <div className="flex flex-col items-center justify-center px-2 py-5 text-center">
-    <span className="metric-icon flex h-11 w-11 items-center justify-center rounded-2xl text-primary-foreground"><Icon className="h-5 w-5" /></span>
-    <p className="mt-2 text-xl font-black tracking-tight sm:text-2xl">{value}</p>
-    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground sm:text-[11px]">{label}</p>
-    <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{hint}</p>
+  return <div className="premium-panel flex flex-col items-center rounded-2xl border border-border px-2 py-4 text-center sm:flex-row sm:gap-4 sm:px-5 sm:text-left">
+    <span className="metric-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12"><Icon className="h-5 w-5" /></span>
+    <div className="mt-2 min-w-0 sm:mt-0">
+      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground sm:text-[11px]">{label}</p>
+      <p className="text-xl font-black tracking-tight sm:text-2xl">{value}</p>
+      <p className="truncate text-[11px] text-muted-foreground">{hint}</p>
+    </div>
   </div>;
 }
 
-function QuickAction({ icon: Icon, title, text, onClick, hot }: { icon: typeof Check; title: string; text: string; onClick?: () => void; hot?: boolean }) {
-  const body = <><span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${hot ? "bg-primary-foreground text-primary" : "metric-icon text-primary-foreground"}`}><Icon className="h-5 w-5" /></span>
-    <span className="min-w-0 flex-1 text-left"><span className="block truncate text-sm font-black">{title}</span><span className={`block truncate text-xs ${hot ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{text}</span></span>
-    {onClick && <ArrowUpRight className="h-4 w-4 shrink-0 opacity-70" />}</>;
+function QuickAction({ icon: Icon, title, text, onClick, href, hot }: { icon: typeof Check; title: string; text: string; onClick?: () => void; href?: string; hot?: boolean }) {
+  const body = <><span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${hot ? "bg-primary-foreground text-primary" : "metric-icon"}`}><Icon className="h-5 w-5" /></span>
+    <span className="min-w-0 flex-1 text-left"><span className="block text-sm font-black leading-5">{title}</span><span className={`block text-xs leading-4 ${hot ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{text}</span></span>
+    {(onClick || href) && <ArrowUpRight className="h-4 w-4 shrink-0 opacity-70" />}</>;
   const cls = `quick-action flex items-center gap-3 rounded-2xl border p-4 ${hot ? "quick-action-hot border-transparent text-primary-foreground" : "border-border bg-card"}`;
+  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{body}</a>;
   return onClick ? <button type="button" onClick={onClick} className={cls}>{body}</button> : <div className={cls}>{body}</div>;
 }

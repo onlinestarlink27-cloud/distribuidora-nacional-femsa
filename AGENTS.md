@@ -21,3 +21,4 @@
 - Keep catalog and homepage galleries in separate allowlisted settings, sharing the photo manager and server-selected signing helper so editing one gallery never changes the other.
 - Generate store customer codes only through admin-authorized server functions; validate opaque expiring access sessions server-side before showing the store and handing off orders. Catalog data remains public, while codes and session records are private.
 - Mount homepage fixed actions directly under document.body and size the photo frame with vh fallback plus svh enhancement; this avoids ancestor clipping and keeps mobile browser controls from obscuring the primary actions.
+- Customer area keeps the dark-gold "Portal do Lojista" look (`customer-dark` scope in styles.css); the user rejected the plain red style, so new customer-area UI reuses premium-panel/metric-icon classes.
