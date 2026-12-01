@@ -4,8 +4,11 @@ import { Button } from "@/components/ui/button";
 import { checkStoreAccess, openStoreAccess, REMEMBERED_CODE_KEY } from "@/lib/store-access";
 import entryPhoto from "@/assets/store-entry-hd.jpeg.asset.json";
 
-export default function StoreAccessGate({ children }: { children: ReactNode }) {
+type GateContent = ReactNode | ((justEntered: boolean) => ReactNode);
+
+export default function StoreAccessGate({ children }: { children: GateContent }) {
   const [allowed, setAllowed] = useState(false);
+  const [justEntered, setJustEntered] = useState(false);
   const [checking, setChecking] = useState(true);
   const [code, setCode] = useState(() => localStorage.getItem(REMEMBERED_CODE_KEY) ?? "");
   const [remember, setRemember] = useState(() => !!localStorage.getItem(REMEMBERED_CODE_KEY));
@@ -20,11 +23,12 @@ export default function StoreAccessGate({ children }: { children: ReactNode }) {
       await openStoreAccess(code);
       if (remember) localStorage.setItem(REMEMBERED_CODE_KEY, code.trim());
       else localStorage.removeItem(REMEMBERED_CODE_KEY);
+      setJustEntered(true);
       setAllowed(true);
     } catch (e) { setError(e instanceof Error ? e.message : "Não foi possível entrar."); }
     finally { setBusy(false); }
   }
-  if (allowed) return children;
+  if (allowed) return typeof children === "function" ? children(justEntered) : children;
   return <main className="flex min-h-[calc(100svh-3rem)] flex-col items-center justify-center bg-card px-4 py-8 text-card-foreground">
     {checking ? <p role="status">Verificando acesso…</p> : <>
       <form onSubmit={submit} className="store-entry-frame" aria-label="Identificação do cliente">

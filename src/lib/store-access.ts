@@ -26,3 +26,10 @@ export async function checkStoreAccess() {
   if (!data) clearStoreSession();
   return data === true;
 }
+
+export type StoreView = "catalog" | "account";
+
+/** A customer who has just typed their own code lands on their account page. */
+export function landingView(justEntered: boolean): StoreView {
+  return justEntered ? "account" : "catalog";
+}

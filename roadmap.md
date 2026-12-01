@@ -1,4 +1,5 @@
 # Loja
+- [x] Cliente que entra com o próprio código cai na Área do comerciante; "Fazer meu primeiro pedido" leva ao catálogo; conferido no celular e no computador com código real e teste automatizado.
 - [x] Separar as configurações de pagamento do catálogo em uma seção Pagamentos no menu do admin; compilação conferida. Verificação na tela bloqueada porque a sessão disponível não tem permissão administrativa.
 - [ ] Adicionar Red Bull da nova foto sem duplicar variantes existentes, com fotos nítidas e conferência no catálogo.
 - [ ] Aplicar preços de revenda nos Red Bull novos — aguardando valores e quantidade por caixa informados pelo usuário.

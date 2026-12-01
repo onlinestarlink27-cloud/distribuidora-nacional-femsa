@@ -8,6 +8,7 @@ import HomePhotoCarousel from "@/components/home-photo-carousel";
 import catalogBanner from "@/assets/catalog-banner.png.asset.json";
 import ProductCard from "@/components/product-card";
 import StoreAccessGate from "@/components/store-access-gate";
+import { landingView, type StoreView } from "@/lib/store-access";
 import { loadCustomerArea, loadCustomerImages, placeStoreOrder } from "@/lib/store-orders";
 import { isOpenOrder } from "@/lib/order-summary";
 import CustomerArea from "@/components/customer-area";
@@ -16,10 +17,10 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2, UserRound, ChevronRight, Receipt } from "lucide-react";
 
 export default function Loja() {
-  return <StoreAccessGate><StoreCatalog /></StoreAccessGate>;
+  return <StoreAccessGate>{justEntered => <StoreCatalog initialView={landingView(justEntered)} />}</StoreAccessGate>;
 }
 
-function StoreCatalog() {
+function StoreCatalog({ initialView }: { initialView: StoreView }) {
   const [catalogPhotos, setCatalogPhotos] = useState<string[]>([]);
   useEffect(() => {
     let alive = true;
@@ -48,15 +49,15 @@ function StoreCatalog() {
   const [paymentError, setPaymentError] = useState("");
   const [copied, setCopied] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
-  const [view, setView] = useState<"catalog" | "account">("catalog");
+  const [view, setView] = useState<"catalog" | "account">(initialView);
   const [placing, setPlacing] = useState(false);
   const [account, setAccount] = useState<{ name: string; open: number; orders: number } | null>(null);
   useEffect(() => {
-    if (view !== "catalog") return;
     let alive = true;
     loadCustomerArea().then(a => { if (alive && a) setAccount({ name: a.customer_name, open: a.orders.filter(isOpenOrder).length, orders: a.orders.length }); }).catch(() => { /* Button still works without the summary. */ });
     return () => { alive = false; };
   }, [view]);
+  useEffect(() => { if (initialView === "account") window.scrollTo({ top: 0 }); }, [initialView]);
   const [photo, setPhoto] = useState("");
   useEffect(() => { loadCustomerImages().then(i => setPhoto(i.photo)).catch(() => undefined); }, []);
   const firstName = account?.name.trim().split(/\s+/)[0] ?? "";
