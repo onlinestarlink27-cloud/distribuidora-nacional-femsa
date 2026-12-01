@@ -953,3 +953,15 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 .pay-strip:hover { transform: translateY(-2px); }
 .customer-dark a.quick-action:hover { transform: translateY(-2px); border-color: color-mix(in oklch, var(--gold) 60%, transparent); }
 @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } .lojista-card, .lojista-card:hover { transform: none; } }
+
+/* Área do cliente: botões que se explicam sozinhos */
+.action-tag { display: inline-flex; align-items: center; gap: .3rem; font-size: 9px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.action-tag::before { content: ""; width: .35rem; height: .35rem; border-radius: 999px; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.action-cta { display: inline-flex; align-items: center; gap: .35rem; margin-top: .55rem; border-radius: 999px; padding: .4rem .8rem; font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: var(--primary-foreground);
+  box-shadow: 0 12px 24px -14px color-mix(in oklch, var(--primary) 90%, transparent), inset 0 1px 0 oklch(1 0 0 / .25); }
+.quick-action-hot .action-cta { background: var(--primary-foreground); color: var(--primary); }
+.quick-action { cursor: pointer; text-align: left; }
+.customer-dark .quick-action:not(.quick-action-hot) { border-color: color-mix(in oklch, var(--gold) 30%, transparent); }
+.section-note { font-size: 12px; color: var(--muted-foreground); }
+.info-note { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font-size: 11px; color: var(--muted-foreground); }

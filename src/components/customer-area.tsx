@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { emptyPayments, loadStorePayments, type StorePayments } from "@/lib/store-payments";
-import { ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, CircleDollarSign, Clock, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, CreditCard, Copy, Barcode, ArrowUpRight, MessageCircle, QrCode, Award, Wifi } from "lucide-react";
+import { ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, CircleDollarSign, Clock, Info, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, CreditCard, Copy, Barcode, ArrowUpRight, MessageCircle, QrCode, Award, Wifi } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/products";
 import { loadCustomerArea, loadCustomerImages, type CustomerArea as Area, type CustomerOrder } from "@/lib/store-orders";
@@ -80,7 +80,7 @@ function PayOrderDialog({ order, payments, phone, error, onClose }: { order: Cus
       <div className="space-y-3 px-5 py-5">
         {!payments && !error && <div className="h-24 animate-pulse rounded-xl bg-muted motion-reduce:animate-none" />}
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        {payments && !hasPayments && <p className="text-sm text-muted-foreground">Os dados de pagamento ainda não estão disponíveis. Fale com a distribuidora pelo WhatsApp.</p>}
+        {payments && !hasPayments && <p className="rounded-xl border border-border px-3 py-2 text-sm text-muted-foreground">A distribuidora ainda não cadastrou as formas de pagamento. Toque no botão vermelho abaixo para pedir a chave Pix pelo WhatsApp.</p>}
         {payments?.pixCode && <div className="rounded-xl border border-border p-3">
           <div className="flex items-center justify-between gap-2"><strong className="flex items-center gap-2 text-sm"><QrCode className="h-4 w-4 text-primary" />Pix copia e cola</strong><Button size="sm" onClick={() => copy(payments.pixCode, "code")}><Copy />{copied === "code" ? "Copiado" : "Copiar código"}</Button></div>
           <p className="mt-2 max-h-16 overflow-y-auto break-all text-xs text-muted-foreground">{payments.pixCode}</p>
@@ -96,7 +96,7 @@ function PayOrderDialog({ order, payments, phone, error, onClose }: { order: Cus
         {payments?.instructions && <p className="whitespace-pre-wrap break-words rounded-lg bg-muted px-3 py-2 text-sm">{payments.instructions}</p>}
         {copyError && <p role="alert" className="text-sm text-destructive">{copyError}</p>}
         <p className="text-xs leading-5 text-muted-foreground">Depois de pagar, envie o comprovante. A distribuidora confirma e o pedido aparece como <strong>Pago</strong> aqui.</p>
-        {digits && <Button asChild className="h-11 w-full"><a href={`https://wa.me/${digits}?text=${encodeURIComponent(receiptMsg)}`} target="_blank" rel="noopener noreferrer"><MessageCircle />Enviar comprovante no WhatsApp</a></Button>}
+        {digits && <div className="rounded-xl border border-primary/25 bg-primary/5 p-3"><p className="action-tag">Botão · toque para enviar</p><Button asChild className="mt-1.5 h-11 w-full"><a href={`https://wa.me/${digits}?text=${encodeURIComponent(receiptMsg)}`} target="_blank" rel="noopener noreferrer"><MessageCircle />Enviar comprovante no WhatsApp</a></Button></div>}
       </div>
     </DialogContent>
   </Dialog>;
@@ -121,8 +121,8 @@ function OrderCard({ order, onPay }: { order: CustomerOrder; onPay: () => void }
       <Tracker status={order.status} />
       <DeliveryLine order={order} />
       {canPayOrder(order) && <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 px-3 py-3">
-        <div><p className="text-xs font-semibold text-muted-foreground">Valor a pagar</p><p className="text-lg font-black">{formatPrice(order.total)}</p></div>
-        <Button onClick={onPay} className="h-11 flex-1 rounded-full px-5 font-bold shadow-md sm:flex-none"><CreditCard />Pagar pedido</Button>
+        <div><p className="action-tag">Botão · toque para pagar</p><p className="mt-1 text-xs font-semibold text-muted-foreground">Valor a pagar</p><p className="text-lg font-black">{formatPrice(order.total)}</p></div>
+        <Button onClick={onPay} aria-label={`Pagar pedido ${order.order_number}, ${formatPrice(order.total)}`} className="h-11 flex-1 rounded-full px-5 font-bold shadow-md sm:flex-none"><CreditCard />Pagar pedido</Button>
       </div>}
       {order.note && <p className="flex gap-2 rounded-lg border-l-2 border-primary bg-muted px-3 py-2 text-sm"><MessageSquareText className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span className="whitespace-pre-wrap break-words"><span className="font-semibold">Recado da distribuidora: </span>{order.note}</span></p>}
     </div>
@@ -135,7 +135,7 @@ function OrderCard({ order, onPay }: { order: CustomerOrder; onPay: () => void }
           <span className="shrink-0 font-bold tabular-nums">{formatPrice(it.line_total)}</span>
         </li>)}
       </ul>
-      {order.items.length > 3 && <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className="mt-2 flex items-center gap-1 text-xs font-semibold text-primary">{open ? "Mostrar menos" : `Ver todos os ${order.items.length} produtos`}<ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} /></button>}
+      {order.items.length > 3 && <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-3 py-2 text-xs font-black text-primary">{open ? "Mostrar menos produtos" : `Ver todos os ${order.items.length} produtos`}<ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} /></button>}
       <dl className="mt-4 space-y-1.5 text-sm">
         <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd className="tabular-nums">{formatPrice(order.total)}</dd></div>
         <div className="flex justify-between"><dt className="text-muted-foreground">Entrega</dt><dd>A combinar</dd></div>
@@ -208,9 +208,9 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
       {images.background && <><img src={images.background} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" /><span aria-hidden className="customer-hero-veil absolute inset-0" /></>}
       <div className="relative mx-auto max-w-5xl px-5 pb-24 pt-5 sm:px-8 sm:pb-28 sm:pt-7">
         <div className="flex items-center justify-between gap-3">
-          <button type="button" onClick={onBack} className="hero-chip"><ArrowLeft className="h-4 w-4" />Voltar ao catálogo</button>
+          <button type="button" onClick={onBack} title="Botão: volta para o catálogo da distribuidora" className="hero-chip"><ArrowLeft className="h-4 w-4" />Voltar ao catálogo</button>
           <span className="hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-primary-foreground/70 sm:inline-flex"><span className="gold-dot" />Portal do Lojista · Coca-Cola FEMSA</span>
-          <button type="button" onClick={load} aria-label="Atualizar meus pedidos" className="hero-chip"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /><span className="hidden sm:inline">Atualizar</span></button>
+          <button type="button" onClick={load} aria-label="Atualizar meus pedidos" title="Botão: atualiza a lista de pedidos" className="hero-chip"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /><span>Atualizar</span></button>
         </div>
         <div className="mt-7 grid items-center gap-8 md:grid-cols-[1fr_auto]">
           <div className="min-w-0">
@@ -267,8 +267,8 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
             <span className="spark-bar w-full" style={{ height: `${Math.max(6, (m.total / peak) * 64)}px`, opacity: m.total ? 1 : 0.22 }} title={`${m.label}: ${formatPrice(m.total)}`} />
           </div>)}</div>
           <div className="mt-1.5 flex gap-2">{months.map(m => <span key={m.label} className="flex-1 text-center text-[10px] font-semibold uppercase text-muted-foreground">{m.label}</span>)}</div>
-          {pending > 0 && <button type="button" onClick={() => openPay(orders.filter(canPayOrder)[0])} className="pay-strip mt-5 flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left text-primary-foreground">
-            <div><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary-foreground/80">A pagar · {pending} {pending === 1 ? "pedido" : "pedidos"}</p><p className="text-xl font-black tabular-nums">{formatPrice(toPay)}</p></div>
+          {pending > 0 && <button type="button" onClick={() => openPay(orders.filter(canPayOrder)[0])} aria-label={`Pagar agora ${formatPrice(toPay)} de ${pending} ${pending === 1 ? "pedido" : "pedidos"}`} className="pay-strip mt-5 flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left text-primary-foreground">
+            <div><p className="action-tag">Botão · toque para pagar</p><p className="mt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-primary-foreground/80">A pagar · {pending} {pending === 1 ? "pedido" : "pedidos"}</p><p className="text-xl font-black tabular-nums">{formatPrice(toPay)}</p></div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-foreground px-3 py-1.5 text-xs font-black text-primary"><CreditCard className="h-4 w-4" />Pagar agora</span>
           </button>}
         </div>
@@ -291,22 +291,37 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
+      <div className="mt-6">
+        <p className="info-note"><Info className="h-3.5 w-3.5 text-gold" />Estes três quadros mostram números da sua conta — não são botões.</p>
+      </div>
+      <div className="mt-2 grid grid-cols-3 gap-2 sm:gap-4">
         <Metric icon={ShoppingBag} label="Pedidos" value={String(stats.orderCount)} hint={`${stats.deliveredCount} ${stats.deliveredCount === 1 ? "entregue" : "entregues"}`} />
         <Metric icon={Clock} label="Em andamento" value={String(stats.openCount)} hint={stats.lastOrder ? `Último ${new Date(stats.lastOrder.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : "Nenhum"} />
         <Metric icon={Truck} label="Próx. entrega" value={stats.nextDelivery ? formatDay(stats.nextDelivery.delivery_date, { day: "2-digit", month: "short" }) : "—"} hint={stats.nextDelivery ? `Pedido #${(stats.nextDelivery as CustomerOrder).order_number}` : "A definir"} />
       </div>
 
-      {area && <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <QuickAction icon={ShoppingBag} title="Fazer novo pedido" text="Abrir o catálogo da distribuidora" onClick={onBack} />
-        <QuickAction icon={CreditCard} title={pending ? `Pagar ${formatPrice(toPay)}` : "Pagamentos em dia"} text={pending ? `${pending} ${pending === 1 ? "pedido aguardando" : "pedidos aguardando"}` : "Nenhuma pendência"} onClick={pending ? () => openPay(orders.filter(canPayOrder)[0]) : undefined} hot={pending > 0} />
-        <QuickAction icon={MessageCircle} title="Falar com a distribuidora" text="Atendimento pelo WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
+      {area && <div className="mt-8">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-black tracking-tight">Atalhos rápidos</h2>
+            <p className="section-note">Cada quadro abaixo é um botão. Toque em um para abrir a tela indicada.</p>
+          </div>
+          <span className="action-tag">3 botões</span>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <QuickAction icon={ShoppingBag} title="Fazer novo pedido" text="Abre o catálogo da distribuidora para montar a compra" cta="Abrir catálogo" onClick={onBack} />
+          <QuickAction icon={CreditCard} title={pending ? `Pagar ${formatPrice(toPay)}` : "Pagamentos em dia"} text={pending ? `${pending} ${pending === 1 ? "pedido aguardando" : "pedidos aguardando"}. Abre as formas de pagamento` : "Nenhuma compra em aberto no momento"} cta={pending ? "Pagar agora" : "Tudo certo"} onClick={pending ? () => openPay(orders.filter(canPayOrder)[0]) : undefined} hot={pending > 0} />
+          <QuickAction icon={MessageCircle} title="Falar com a distribuidora" text="Abre o WhatsApp com a mensagem pronta para enviar" cta="Chamar no WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
+        </div>
       </div>}
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
         <div><h2 className="text-xl font-black tracking-tight">Histórico de pedidos</h2><p className="text-xs text-muted-foreground">Acompanhe o andamento, a entrega e o valor de cada compra.</p></div>
-        <div className="flex w-full gap-1 overflow-x-auto rounded-full border border-border bg-card p-1 sm:w-auto" role="tablist" aria-label="Filtrar pedidos">
+        <div className="w-full sm:w-auto">
+          <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Filtros · toque em um para escolher</p>
+          <div className="flex w-full gap-1 overflow-x-auto rounded-full border border-border bg-card p-1 sm:w-auto" role="tablist" aria-label="Filtrar pedidos">
           {FILTERS.map(f => <button key={f.id} role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)} className={`flex-1 shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 sm:flex-none sm:px-3 text-xs font-semibold transition-colors ${filter === f.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"}`}>{f.label}</button>)}
+          </div>
         </div>
       </div>
 
@@ -324,7 +339,8 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
                 <span><span className="block text-sm font-bold">{s.t}</span><span className="block text-xs text-muted-foreground">{s.d}</span></span>
               </li>)}
             </ol>
-            <Button className="mt-6 h-12 rounded-full px-7 text-base font-black shadow-lg" onClick={onBack}><ShoppingBag />Fazer meu primeiro pedido</Button>
+            <p className="section-note mx-auto mt-4 max-w-md">Os três quadros acima são só explicação. O botão é o vermelho abaixo.</p>
+            <Button className="mt-3 h-12 rounded-full px-7 text-base font-black shadow-lg" onClick={onBack}><ShoppingBag />Fazer meu primeiro pedido</Button>
           </>}
         </div>}
         {shown.map(o => <OrderCard key={o.id} order={o} onPay={() => openPay(o)} />)}
@@ -345,11 +361,17 @@ function Metric({ icon: Icon, label, value, hint }: { icon: typeof Check; label:
   </div>;
 }
 
-function QuickAction({ icon: Icon, title, text, onClick, href, hot }: { icon: typeof Check; title: string; text: string; onClick?: () => void; href?: string; hot?: boolean }) {
+function QuickAction({ icon: Icon, title, text, cta, onClick, href, hot }: { icon: typeof Check; title: string; text: string; cta: string; onClick?: () => void; href?: string; hot?: boolean }) {
+  const clickable = !!(onClick || href);
   const body = <><span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${hot ? "bg-primary-foreground text-primary" : "metric-icon"}`}><Icon className="h-5 w-5" /></span>
-    <span className="min-w-0 flex-1 text-left"><span className="block text-sm font-black leading-5">{title}</span><span className={`block text-xs leading-4 ${hot ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{text}</span></span>
-    {(onClick || href) && <ArrowUpRight className="h-4 w-4 shrink-0 opacity-70" />}</>;
-  const cls = `quick-action flex items-center gap-3 rounded-2xl border p-4 ${hot ? "quick-action-hot border-transparent text-primary-foreground" : "border-border bg-card"}`;
-  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{body}</a>;
-  return onClick ? <button type="button" onClick={onClick} className={cls}>{body}</button> : <div className={cls}>{body}</div>;
+    <span className="min-w-0 flex-1 text-left">
+      {clickable && <span className="action-tag">Botão</span>}
+      <span className="block text-sm font-black leading-5">{title}</span>
+      <span className={`block text-xs leading-4 ${hot ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{text}</span>
+      {clickable && <span className="action-cta">{cta}<ArrowUpRight className="h-3.5 w-3.5" /></span>}
+    </span></>;
+  const cls = `quick-action flex items-start gap-3 rounded-2xl border p-4 ${hot ? "quick-action-hot border-transparent text-primary-foreground" : "border-border bg-card"}`;
+  const label = clickable ? `${cta} — ${title}. ${text}` : `${title}. ${text}`;
+  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={label}>{body}</a>;
+  return onClick ? <button type="button" onClick={onClick} className={cls} aria-label={label}>{body}</button> : <div className={cls}>{body}</div>;
 }
