@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { emptyPayments, loadStorePayments, type StorePayments } from "@/lib/store-payments";
 import { ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, CircleDollarSign, Clock, Info, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, CreditCard, Copy, Barcode, ArrowUpRight, MessageCircle, QrCode, Award, Wifi } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ComodatoDownload from "@/components/comodato-download";
 import { formatPrice } from "@/lib/products";
 import { loadCustomerArea, loadCustomerImages, type CustomerArea as Area, type CustomerOrder } from "@/lib/store-orders";
 import { ORDER_STATUS_LABEL, PAYMENT_STATUS_LABEL, canPayOrder, customerTier, formatDateTime, formatDay, isOpenOrder, summarizeOrders, type OrderStatus } from "@/lib/order-summary";
@@ -294,6 +295,8 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
         <Metric icon={Clock} label="Em andamento" value={String(stats.openCount)} hint={stats.lastOrder ? `Último ${new Date(stats.lastOrder.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : "Nenhum"} />
         <Metric icon={Truck} label="Próx. entrega" value={stats.nextDelivery ? formatDay(stats.nextDelivery.delivery_date, { day: "2-digit", month: "short" }) : "—"} hint={stats.nextDelivery ? `Pedido #${(stats.nextDelivery as CustomerOrder).order_number}` : "A definir"} />
       </div>
+
+      {area && <ComodatoDownload />}
 
       {area && <div className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-2">
