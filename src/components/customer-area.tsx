@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { emptyPayments, loadStorePayments, type StorePayments } from "@/lib/store-payments";
-import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, CircleDollarSign, Clock, Info, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, CreditCard, Copy, Barcode, ArrowUpRight, MessageCircle, QrCode, Award, Wifi } from "lucide-react";
+import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, ChevronRight, CircleDollarSign, Clock, Info, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, CreditCard, Copy, Barcode, ArrowUpRight, MessageCircle, QrCode, Award, Wifi, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ComodatoDownload from "@/components/comodato-download";
 import { ACTIVATION_MINIMUM, isFirstPurchase } from "@/lib/activation";
@@ -119,7 +119,7 @@ function OrderCard({ order, onPay }: { order: CustomerOrder; onPay: () => void }
       <DeliveryLine order={order} />
       {canPayOrder(order) && <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 px-3 py-3">
         <div><p className="action-tag">Botão · toque para pagar</p><p className="mt-1 text-xs font-semibold text-muted-foreground">Valor a pagar</p><p className="text-lg font-black">{formatPrice(order.total)}</p></div>
-        <Button onClick={onPay} aria-label={`Pagar pedido ${order.order_number}, ${formatPrice(order.total)}`} className="h-11 flex-1 rounded-full px-5 font-bold shadow-md sm:flex-none"><CreditCard />Pagar pedido</Button>
+        <Button onClick={onPay} aria-label={`Pagar pedido ${order.order_number}, ${formatPrice(order.total)}`} className="customer-primary-button h-11 flex-1 rounded-xl px-5 font-bold sm:flex-none"><CreditCard />Pagar pedido<ChevronRight /></Button>
       </div>}
       {order.note && <p className="flex gap-2 rounded-lg border-l-2 border-primary bg-muted px-3 py-2 text-sm"><MessageSquareText className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span className="whitespace-pre-wrap break-words"><span className="font-semibold">Recado da distribuidora: </span>{order.note}</span></p>}
     </div>
@@ -204,10 +204,16 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
     <section className="customer-hero relative overflow-hidden text-primary-foreground">
       {images.background && <><img src={images.background} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" /><span aria-hidden className="customer-hero-veil absolute inset-0" /></>}
       <div className="relative mx-auto max-w-5xl px-5 pb-24 pt-5 sm:px-8 sm:pb-28 sm:pt-7">
-        <div className="flex items-center justify-between gap-3">
-          <button type="button" onClick={onBack} title="Botão: volta para o catálogo da distribuidora" className="hero-chip"><ArrowLeft className="h-4 w-4" />Voltar ao catálogo</button>
-          <span className="hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-primary-foreground/70 sm:inline-flex"><span className="gold-dot" />Portal do Lojista · Coca-Cola FEMSA</span>
-          <button type="button" onClick={load} aria-label="Atualizar meus pedidos" title="Botão: atualiza a lista de pedidos" className="hero-chip"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /><span>Atualizar</span></button>
+        <div className="customer-topbar flex items-center justify-between gap-3">
+          <button type="button" onClick={onBack} title="Botão: volta para o catálogo da distribuidora" className="hero-chip hero-nav-button"><ArrowLeft className="h-4 w-4" /><span>Voltar ao catálogo</span></button>
+          <div className="hidden items-center gap-3 sm:flex">
+            <span className="portal-mark"><Store className="h-4 w-4" /></span>
+            <span className="leading-tight"><span className="block text-[11px] font-black uppercase tracking-[0.2em]">Portal do Lojista</span><span className="mt-0.5 block text-[10px] text-primary-foreground/55">Coca-Cola FEMSA · Conta e pedidos</span></span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="secure-chip hidden md:inline-flex"><LockKeyhole className="h-3.5 w-3.5" />Acesso protegido</span>
+            <button type="button" onClick={load} aria-label="Atualizar meus pedidos" title="Botão: atualiza a lista de pedidos" className="hero-chip hero-nav-button"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /><span>Atualizar</span></button>
+          </div>
         </div>
         <div className="mt-7 grid items-center gap-8 md:grid-cols-[1fr_auto]">
           <div className="min-w-0">
@@ -217,7 +223,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
                 <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-success text-primary-foreground ring-[3px] ring-background"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold">{area ? `${greeting}, ${firstName}` : "Área do comerciante"}</p>
+                <p className="hero-eyebrow text-xs font-bold uppercase tracking-[0.22em]">{area ? `${greeting}, ${firstName}` : "Área do comerciante"}</p>
                 <h1 className="mt-1 line-clamp-2 break-words text-2xl font-black leading-[1.1] tracking-tight sm:text-4xl">{area?.customer_name ?? (loading ? "Carregando…" : "Minha conta")}</h1>
                 <p className="mt-1.5 flex items-center gap-2 text-xs text-primary-foreground/70"><span className="live-dot" />Conta ativa · Área do comerciante</p>
               </div>
@@ -249,6 +255,10 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
     </section>
 
     <div className="relative mx-auto -mt-16 max-w-5xl px-5 sm:-mt-20 sm:px-8">
+      <div className="overview-heading mb-3 flex items-end justify-between gap-3 px-1">
+        <div><p className="overview-kicker">Visão geral</p><h2 className="mt-0.5 text-lg font-black tracking-tight">Resumo da sua conta</h2></div>
+        <span className="overview-status"><span className="live-dot" />Dados da sua conta</span>
+      </div>
       <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
         <div className="premium-panel rounded-3xl border border-border p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3">
@@ -308,7 +318,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
               <p className="mt-1 text-sm text-muted-foreground">Sua primeira compra é a compra de ativação: pedido de no mínimo {formatPrice(ACTIVATION_MINIMUM)}.</p>
             </div>
           </div>
-          <Button className="pay-strip h-12 w-full gap-2 border-0 px-5 text-sm font-black uppercase tracking-wide sm:w-auto" onClick={onBack}><ShoppingBag />Fazer compra de ativação</Button>
+          <Button className="customer-primary-button pay-strip h-12 w-full gap-2 border-0 px-5 text-sm font-black uppercase tracking-wide sm:w-auto" onClick={onBack}><ShoppingBag />Fazer compra de ativação<ChevronRight /></Button>
         </div>
       </section>}
 
@@ -318,12 +328,12 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
             <h2 className="text-xl font-black tracking-tight">Atalhos rápidos</h2>
             <p className="section-note">Cada quadro abaixo é um botão. Toque em um para abrir a tela indicada.</p>
           </div>
-          <span className="action-tag">3 botões</span>
+          <span className="action-tag">{pending ? "3 botões" : "2 botões + status"}</span>
         </div>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          <QuickAction icon={ShoppingBag} title="Fazer novo pedido" text="Abre o catálogo da distribuidora para montar a compra" cta="Abrir catálogo" onClick={onBack} />
-          <QuickAction icon={CreditCard} title={pending ? `Pagar ${formatPrice(toPay)}` : "Pagamentos em dia"} text={pending ? `${pending} ${pending === 1 ? "pedido aguardando" : "pedidos aguardando"}. Abre as formas de pagamento` : "Nenhuma compra em aberto no momento"} cta={pending ? "Pagar agora" : "Tudo certo"} onClick={pending ? () => openPay(orders.filter(canPayOrder)[0]) : undefined} hot={pending > 0} />
-          <QuickAction icon={MessageCircle} title="Falar com a distribuidora" text="Abre o WhatsApp com a mensagem pronta para enviar" cta="Chamar no WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
+          <QuickAction number="01" icon={ShoppingBag} title="Fazer novo pedido" text="Escolha os produtos e monte sua compra no catálogo." cta="Abrir catálogo" onClick={onBack} />
+          <QuickAction number="02" icon={CreditCard} title={pending ? `Pagar ${formatPrice(toPay)}` : "Pagamentos em dia"} text={pending ? `${pending} ${pending === 1 ? "pedido aguardando" : "pedidos aguardando"} pagamento.` : "Nenhuma compra em aberto no momento."} cta={pending ? "Ver formas de pagamento" : "Tudo certo"} onClick={pending ? () => openPay(orders.filter(canPayOrder)[0]) : undefined} hot={pending > 0} />
+          <QuickAction number="03" icon={MessageCircle} title="Falar com a distribuidora" text="Tire dúvidas sobre pedidos, entrega e pagamento." cta="Chamar no WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
         </div>
       </div>}
 
@@ -352,7 +362,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
               </li>)}
             </ol>
             <p className="section-note mx-auto mt-4 max-w-md">Os três quadros acima são só explicação. O botão é o vermelho abaixo.</p>
-            <Button className="mt-3 h-12 rounded-full px-7 text-base font-black shadow-lg" onClick={onBack}><ShoppingBag />Fazer meu primeiro pedido</Button>
+            <Button className="customer-primary-button mt-4 h-13 rounded-xl px-7 text-base font-black" onClick={onBack}><ShoppingBag />Fazer meu primeiro pedido<ChevronRight /></Button>
           </>}
         </div>}
         {shown.map(o => <OrderCard key={o.id} order={o} onPay={() => openPay(o)} />)}
@@ -373,16 +383,23 @@ function Metric({ icon: Icon, label, value, hint }: { icon: typeof Check; label:
   </div>;
 }
 
-function QuickAction({ icon: Icon, title, text, cta, onClick, href, hot }: { icon: typeof Check; title: string; text: string; cta: string; onClick?: () => void; href?: string; hot?: boolean }) {
+function QuickAction({ number, icon: Icon, title, text, cta, onClick, href, hot }: { number: string; icon: typeof Check; title: string; text: string; cta: string; onClick?: () => void; href?: string; hot?: boolean }) {
   const clickable = !!(onClick || href);
-  const body = <><span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${hot ? "bg-primary-foreground text-primary" : "metric-icon"}`}><Icon className="h-5 w-5" /></span>
-    <span className="min-w-0 flex-1 text-left">
-      {clickable && <span className="action-tag">Botão</span>}
-      <span className="block text-sm font-black leading-5">{title}</span>
-      <span className={`block text-xs leading-4 ${hot ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{text}</span>
-      {clickable && <span className="action-cta">{cta}<ArrowUpRight className="h-3.5 w-3.5" /></span>}
-    </span></>;
-  const cls = `quick-action flex items-start gap-3 rounded-2xl border p-4 ${hot ? "quick-action-hot border-transparent text-primary-foreground" : "border-border bg-card"}`;
+  const body = <>
+    <span className="quick-action-top flex items-start justify-between gap-3">
+      <span className={`quick-action-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${hot ? "bg-primary-foreground text-primary" : "metric-icon"}`}><Icon className="h-5 w-5" /></span>
+      <span className="flex items-center gap-2"><span className="quick-action-number">{number}</span>{clickable && <span className="quick-action-arrow"><ArrowUpRight className="h-4 w-4" /></span>}</span>
+    </span>
+    <span className="mt-4 block min-w-0 flex-1 text-left">
+      <span className="block text-base font-black leading-5 tracking-tight">{title}</span>
+      <span className={`mt-1.5 block min-h-8 text-xs leading-4 ${hot ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{text}</span>
+    </span>
+    <span className={`quick-action-footer mt-4 flex items-center justify-between gap-2 border-t pt-3 ${hot ? "border-primary-foreground/20" : "border-border"}`}>
+      <span className="text-[10px] font-bold uppercase tracking-[0.12em] opacity-70">{clickable ? "Toque para abrir" : "Situação da conta"}</span>
+      {clickable ? <span className="action-cta">{cta}<ChevronRight className="h-3.5 w-3.5" /></span> : <span className="inline-flex items-center gap-1 text-xs font-black text-success"><Check className="h-3.5 w-3.5" />{cta}</span>}
+    </span>
+  </>;
+  const cls = `quick-action ${clickable ? "" : "quick-action-static"} flex flex-col rounded-2xl border p-4 ${hot ? "quick-action-hot border-transparent text-primary-foreground" : "border-border bg-card"}`;
   const label = clickable ? `${cta} — ${title}. ${text}` : `${title}. ${text}`;
   if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={label}>{body}</a>;
   return onClick ? <button type="button" onClick={onClick} className={cls} aria-label={label}>{body}</button> : <div className={cls}>{body}</div>;
