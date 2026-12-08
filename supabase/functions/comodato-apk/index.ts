@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { isComodatoPath, COMODATO_APK_KEY } from "../../../supabase/functions/_shared/comodato-validation.ts";
+import { isComodatoPath, COMODATO_APK_KEY } from "./validation.ts";
 
 Deno.serve(async (req) => {
   const reply = (body: object, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" } });

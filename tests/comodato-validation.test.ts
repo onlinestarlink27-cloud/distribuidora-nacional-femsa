@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { isComodatoPath, validateApk, MAX_APK_BYTES } from "../supabase/functions/_shared/comodato-validation";
+import { isComodatoPath, validateApk, MAX_APK_BYTES } from "../supabase/functions/comodato-apk/validation";
 
 test("Comodato accepts Android APK files only", () => {
   expect(() => validateApk("app.apk", 100)).not.toThrow();

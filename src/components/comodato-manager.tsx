@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Download, FileUp, Smartphone, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { COMODATO_APK_KEY, validateApk } from "../../supabase/functions/_shared/comodato-validation";
+import { COMODATO_APK_KEY, validateApk } from "../../supabase/functions/comodato-apk/validation";
 
 export default function ComodatoManager() {
   const [path, setPath] = useState("");
