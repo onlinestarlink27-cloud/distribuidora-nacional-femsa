@@ -7,7 +7,7 @@ export type CustomerOrder = {
   id: string; order_number: number; status: OrderStatus; payment_status: PaymentStatus; total: number; item_count: number;
   delivery_date: string | null; delivered_at: string | null; note: string; created_at: string; items: CustomerOrderItem[];
 };
-export type CustomerArea = { customer_name: string; customer_since: string; orders: CustomerOrder[] };
+export type CustomerArea = { customer_name: string; customer_since: string; comodato_validated: boolean; orders: CustomerOrder[] };
 
 export async function placeStoreOrder(items: { product_id: string; quantity: number }[]) {
   const token = getStoreSession();
@@ -15,6 +15,8 @@ export async function placeStoreOrder(items: { product_id: string; quantity: num
   const { data, error } = await supabase.rpc("place_store_order", { access_token: token, items });
   if (error) {
     if (error.message.includes("Acesso expirado")) throw new Error("Seu código foi desativado ou seu acesso expirou. Entre novamente na loja.");
+    if (error.message.includes("Comodato pendente")) throw new Error("Valide seu comodato na Área do comerciante para liberar as compras.");
+    if (error.message.includes("Compra de ativação")) throw new Error("Sua primeira compra é a compra de ativação: o pedido precisa ter no mínimo R$ 200,00.");
     if (error.message.includes("indisponível")) throw new Error("Um produto do pedido ficou indisponível. Atualize a página e confira o carrinho.");
     throw new Error("Não foi possível registrar o pedido. Tente novamente.");
   }

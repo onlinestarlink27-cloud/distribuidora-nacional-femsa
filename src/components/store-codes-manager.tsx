@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Copy, ImagePlus, KeyRound, RefreshCw, Trash2, UserRound } from "lucide-react";
+import { BadgeCheck, Copy, ImagePlus, KeyRound, RefreshCw, Trash2, UserRound } from "lucide-react";
 
-type AccessCode = { id: string; customer_name: string; code: string; active: boolean; photo_path: string | null; background_path: string | null };
+type AccessCode = { id: string; customer_name: string; code: string; active: boolean; photo_path: string | null; background_path: string | null; comodato_validated_at: string | null };
 type Slot = "photo_path" | "background_path";
 async function signed(path: string | null | undefined) {
   if (!path) return "";
@@ -18,7 +18,7 @@ export default function StoreCodesManager() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   async function load() {
-    const { data, error } = await supabase.from("store_access_codes").select("id,customer_name,code,active,photo_path,background_path").order("created_at", { ascending: false });
+    const { data, error } = await supabase.from("store_access_codes").select("id,customer_name,code,active,photo_path,background_path,comodato_validated_at").order("created_at", { ascending: false });
     if (error) { setError("Não foi possível carregar os códigos."); return; }
     setCodes(data ?? []);
     const entries = await Promise.all((data ?? []).flatMap(c => [[`${c.id}:p`, c.photo_path], [`${c.id}:b`, c.background_path]] as [string, string | null][]).map(async ([k, p]) => [k, await signed(p)] as const));
@@ -76,6 +76,15 @@ export default function StoreCodesManager() {
     if (error) setError("Não foi possível alterar o código."); else await load();
     setBusy(false);
   }
+  async function toggleComodato(c: AccessCode) {
+    const validating = !c.comodato_validated_at;
+    if (!validating && !window.confirm(`Tirar a validação do comodato de ${c.customer_name}? As compras dele ficam bloqueadas de novo.`)) return;
+    setBusy(true); setError(""); setMessage("");
+    const { error } = await supabase.from("store_access_codes").update({ comodato_validated_at: validating ? new Date().toISOString() : null }).eq("id", c.id);
+    if (error) setError("Não foi possível alterar a validação do comodato.");
+    else { setMessage(validating ? `Comodato de ${c.customer_name} validado. A validação sumiu da área dele e a compra de ativação (mínimo R$ 200,00) está liberada.` : "Validação removida."); await load(); }
+    setBusy(false);
+  }
   async function remove(c: AccessCode) {
     if (!window.confirm(`Excluir o código de ${c.customer_name}? Os pedidos desse cliente também serão apagados e ele não consegue mais entrar na loja.`)) return;
     setBusy(true); setError(""); setMessage("");
@@ -112,7 +121,7 @@ export default function StoreCodesManager() {
     </div>
     <ul className="divide-y divide-border">{codes.map(c => <li key={c.id} className="flex flex-wrap items-center gap-3 py-4">
       <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted">{previews[`${c.id}:p`] ? <img src={previews[`${c.id}:p`]} alt={`Foto de ${c.customer_name}`} className="h-full w-full object-cover" /> : <UserRound className="text-muted-foreground" />}</div>
-      <div className="min-w-0 flex-1"><p className="panel-title break-words">{c.customer_name}</p><p className="mt-1 break-all font-mono text-sm">{c.code}</p><p className="panel-muted mt-1 text-xs">{c.active ? "Ativo" : "Desativado"}{c.background_path ? " · fundo próprio" : ""}</p>
+      <div className="min-w-0 flex-1"><p className="panel-title break-words">{c.customer_name}</p><p className="mt-1 break-all font-mono text-sm">{c.code}</p><p className="panel-muted mt-1 text-xs">{c.active ? "Ativo" : "Desativado"} · {c.comodato_validated_at ? "Comodato validado" : "Comodato pendente"}{c.background_path ? " · fundo próprio" : ""}</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {pick(c.photo_path ? "Trocar foto do cliente" : "Enviar foto do cliente", f => void setSlot(c, "photo_path", f))}
           {c.photo_path && <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setSlot(c, "photo_path", null)}><Trash2 />Foto</Button>}
@@ -120,6 +129,7 @@ export default function StoreCodesManager() {
           {c.background_path && <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setSlot(c, "background_path", null)}><Trash2 />Fundo</Button>}
         </div></div>
       <Button variant="outline" size="icon" aria-label={`Copiar código de ${c.customer_name}`} onClick={() => copy(c.code)}><Copy /></Button>
+      <Button variant={c.comodato_validated_at ? "outline" : "default"} disabled={busy} aria-label={`${c.comodato_validated_at ? "Desfazer validação do comodato de" : "Validar comodato de"} ${c.customer_name}`} onClick={() => toggleComodato(c)}><BadgeCheck />{c.comodato_validated_at ? "Desfazer validação" : "Validar comodato"}</Button>
       <Button variant={c.active ? "destructive" : "default"} disabled={busy} onClick={() => toggle(c)}>{c.active ? "Desativar" : "Ativar"}</Button>
       <Button variant="destructive" disabled={busy} aria-label={`Excluir código de ${c.customer_name}`} onClick={() => remove(c)}><Trash2 />Excluir</Button>
     </li>)}</ul>

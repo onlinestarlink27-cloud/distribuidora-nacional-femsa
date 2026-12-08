@@ -18,7 +18,7 @@ export default function ComodatoDownload() {
     } catch (e) { setError(e instanceof Error ? e.message : "Não foi possível baixar o aplicativo."); }
     finally { setBusy(false); }
   }
-  const status = loading ? "Consultando aplicativo…" : available ? "Aplicativo para Android" : "Aplicativo ainda não disponibilizado";
+  const status = loading ? "Consultando aplicativo…" : available ? "" : "Aplicativo ainda não disponibilizado";
 
   return <section className="premium-panel mt-6 overflow-hidden rounded-3xl border border-border">
     <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-5">
@@ -26,7 +26,7 @@ export default function ComodatoDownload() {
         <span className="metric-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-lg"><ShieldCheck className="h-5 w-5" /></span>
         <div className="min-w-0">
           <h2 className="text-base font-black uppercase tracking-wide">Validar meu comodato</h2>
-          <p className="text-xs text-muted-foreground">{status}</p>
+          {status && <p className="text-xs text-muted-foreground">{status}</p>}
         </div>
       </div>
       <Button onClick={download} disabled={loading || busy || (!available && !error)} className="comodato-cta h-12 w-full gap-2 border-0 px-5 text-sm font-black uppercase tracking-wide sm:w-auto">

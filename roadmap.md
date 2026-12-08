@@ -1,4 +1,5 @@
 # Loja
+- [x] Comodato: tirei "Aplicativo para Android"; admin valida o comodato por cliente (Códigos de compra); validado some o bloco da área dele e libera a compra de ativação (pedido mínimo R$ 200,00 no primeiro pedido; sem validação não fecha pedido). Conferido na tela com cliente de teste (apagado) e no servidor.
 - [x] Adicionar Validação Comodato na área do cliente e aba própria no admin para enviar APK; envio, releitura, download real, celular, bloqueio de cliente desativado e remoção conferidos com conta temporária; arquivos e cliente de teste removidos.
 - [x] Deixar claro na área do cliente o que é botão: cada atalho ganhou selo "Botão" + pílula com a ação ("Abrir catálogo", "Pagar agora", "Chamar no WhatsApp"), aviso de que os três quadros de números não são botões, filtros e "Ver todos os produtos" com cara de botão, e explicação na janela de pagar; conferido no celular e no computador com código real e pedido de teste (apagado depois).
 - [x] Cliente que entra com o próprio código cai na Área do comerciante; "Fazer meu primeiro pedido" leva ao catálogo; conferido no celular e no computador com código real e teste automatizado.

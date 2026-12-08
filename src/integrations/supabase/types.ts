@@ -31,6 +31,7 @@ export type Database = {
           tenant_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           business_name?: string
@@ -87,6 +88,7 @@ export type Database = {
           units_per_pack: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string
@@ -121,6 +123,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -138,6 +141,7 @@ export type Database = {
           active: boolean
           background_path: string | null
           code: string
+          comodato_validated_at: string | null
           created_at: string
           customer_name: string
           first_access_at: string | null
@@ -145,10 +149,12 @@ export type Database = {
           last_access_at: string | null
           photo_path: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           background_path?: string | null
           code: string
+          comodato_validated_at?: string | null
           created_at?: string
           customer_name: string
           first_access_at?: string | null
@@ -160,6 +166,7 @@ export type Database = {
           active?: boolean
           background_path?: string | null
           code?: string
+          comodato_validated_at?: string | null
           created_at?: string
           customer_name?: string
           first_access_at?: string | null
@@ -175,6 +182,7 @@ export type Database = {
           expires_at: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           code_id: string
           expires_at?: string
@@ -206,6 +214,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           id?: string
@@ -251,6 +260,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string
           code_id: string
@@ -302,6 +312,7 @@ export type Database = {
           phone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           apk_path?: string | null
@@ -335,6 +346,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

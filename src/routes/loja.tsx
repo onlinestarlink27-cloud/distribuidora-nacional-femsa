@@ -11,10 +11,11 @@ import StoreAccessGate from "@/components/store-access-gate";
 import { landingView, type StoreView } from "@/lib/store-access";
 import { loadCustomerArea, loadCustomerImages, placeStoreOrder } from "@/lib/store-orders";
 import { isOpenOrder } from "@/lib/order-summary";
+import { ACTIVATION_MINIMUM, isFirstPurchase, orderGate } from "@/lib/activation";
 import CustomerArea from "@/components/customer-area";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2, UserRound, ChevronRight, Receipt } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2, UserRound, ChevronRight, Receipt, ShieldCheck } from "lucide-react";
 
 export default function Loja() {
   return <StoreAccessGate>{justEntered => <StoreCatalog initialView={landingView(justEntered)} />}</StoreAccessGate>;
@@ -51,10 +52,10 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
   const [copiedCode, setCopiedCode] = useState(false);
   const [view, setView] = useState<"catalog" | "account">(initialView);
   const [placing, setPlacing] = useState(false);
-  const [account, setAccount] = useState<{ name: string; open: number; orders: number } | null>(null);
+  const [account, setAccount] = useState<{ name: string; open: number; orders: number; validated: boolean; first: boolean } | null>(null);
   useEffect(() => {
     let alive = true;
-    loadCustomerArea().then(a => { if (alive && a) setAccount({ name: a.customer_name, open: a.orders.filter(isOpenOrder).length, orders: a.orders.length }); }).catch(() => { /* Button still works without the summary. */ });
+    loadCustomerArea().then(a => { if (alive && a) setAccount({ name: a.customer_name, open: a.orders.filter(isOpenOrder).length, orders: a.orders.length, validated: a.comodato_validated, first: isFirstPurchase(a.orders) }); }).catch(() => { /* Button still works without the summary. */ });
     return () => { alive = false; };
   }, [view]);
   useEffect(() => { if (initialView === "account") window.scrollTo({ top: 0 }); }, [initialView]);
@@ -119,8 +120,12 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
     setCart(c => ({ ...c, [id]: c[id] || 1 }));
     setOpen(true);
   };
+  const gate = account ? orderGate({ validated: account.validated, firstPurchase: account.first, total }) : "ok";
+  const gateMessage = gate === "comodato_pending" ? "Para liberar as compras, valide primeiro seu comodato na Área do comerciante."
+    : gate === "below_minimum" ? `Sua primeira compra é a compra de ativação: o pedido precisa ter no mínimo ${formatPrice(ACTIVATION_MINIMUM)}. Faltam ${formatPrice(ACTIVATION_MINIMUM - total)}.` : "";
   const finish = async () => {
     if (!items.length || placing) return;
+    if (gate !== "ok") { setPaymentError(gateMessage); return; }
     if (!phone.replace(/\D/g, "")) { setPaymentError("Contato indisponível no momento."); return; }
     setPlacing(true); setPaymentError("");
     let order: { order_number: number; total: number };
@@ -227,8 +232,9 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
             {payments.instructions && <p className="whitespace-pre-wrap break-words text-sm">{payments.instructions}</p>}
           </section>}
           {!paymentError && (!canPay || !hasPayments) && <p className="text-xs text-muted-foreground">{needsQuote ? "Confirme o preço pelo WhatsApp para receber os dados de pagamento." : "Solicite os dados de pagamento pelo WhatsApp."}</p>}
-          {paymentError && <p role="alert" className="text-sm text-destructive">{paymentError}</p>}
-          <Button onClick={finish} disabled={placing} className="h-11 w-full"><MessageCircle />{placing ? "Registrando pedido…" : canPay && hasPayments ? "Enviar pedido e comprovante" : "Confirmar pedido no WhatsApp"}</Button>
+          {(paymentError || gateMessage) && <p role="alert" className="text-sm text-destructive">{paymentError || gateMessage}</p>}
+          {gate === "comodato_pending" && <Button type="button" variant="outline" className="h-11 w-full" onClick={() => { setOpen(false); openAccount(); }}><ShieldCheck />Validar meu comodato</Button>}
+          <Button onClick={finish} disabled={placing || gate !== "ok"} className="h-11 w-full"><MessageCircle />{placing ? "Registrando pedido…" : canPay && hasPayments ? "Enviar pedido e comprovante" : "Confirmar pedido no WhatsApp"}</Button>
         </>}
       </DialogContent>
     </Dialog>

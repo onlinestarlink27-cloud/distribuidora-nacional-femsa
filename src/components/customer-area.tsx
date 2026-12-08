@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { emptyPayments, loadStorePayments, type StorePayments } from "@/lib/store-payments";
-import { ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, CircleDollarSign, Clock, Info, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, CreditCard, Copy, Barcode, ArrowUpRight, MessageCircle, QrCode, Award, Wifi } from "lucide-react";
+import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, CircleDollarSign, Clock, Info, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, CreditCard, Copy, Barcode, ArrowUpRight, MessageCircle, QrCode, Award, Wifi } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ComodatoDownload from "@/components/comodato-download";
+import { ACTIVATION_MINIMUM, isFirstPurchase } from "@/lib/activation";
 import { formatPrice } from "@/lib/products";
 import { loadCustomerArea, loadCustomerImages, type CustomerArea as Area, type CustomerOrder } from "@/lib/store-orders";
 import { ORDER_STATUS_LABEL, PAYMENT_STATUS_LABEL, canPayOrder, customerTier, formatDateTime, formatDay, isOpenOrder, summarizeOrders, type OrderStatus } from "@/lib/order-summary";
@@ -296,7 +297,20 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
         <Metric icon={Truck} label="Próx. entrega" value={stats.nextDelivery ? formatDay(stats.nextDelivery.delivery_date, { day: "2-digit", month: "short" }) : "—"} hint={stats.nextDelivery ? `Pedido #${(stats.nextDelivery as CustomerOrder).order_number}` : "A definir"} />
       </div>
 
-      {area && <ComodatoDownload />}
+      {area && !area.comodato_validated && <ComodatoDownload />}
+      {area && area.comodato_validated && isFirstPurchase(orders) && <section className="premium-panel mt-6 overflow-hidden rounded-3xl border border-border px-5 py-5" aria-labelledby="activation-title">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="metric-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-lg"><ShieldCheck className="h-5 w-5" /></span>
+            <div className="min-w-0">
+              <p className="action-tag">Comodato validado</p>
+              <h2 id="activation-title" className="mt-1 text-base font-black uppercase tracking-wide">Compras liberadas</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Sua primeira compra é a compra de ativação: pedido de no mínimo {formatPrice(ACTIVATION_MINIMUM)}.</p>
+            </div>
+          </div>
+          <Button className="pay-strip h-12 w-full gap-2 border-0 px-5 text-sm font-black uppercase tracking-wide sm:w-auto" onClick={onBack}><ShoppingBag />Fazer compra de ativação</Button>
+        </div>
+      </section>}
 
       {area && <div className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-2">
