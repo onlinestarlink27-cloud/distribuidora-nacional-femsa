@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { emptyPayments, loadStorePayments, type StorePayments } from "@/lib/store-payments";
-import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, ChevronRight, CircleDollarSign, Clock, Info, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, CreditCard, Copy, Barcode, ArrowUpRight, MessageCircle, QrCode, Award, Wifi, LockKeyhole } from "lucide-react";
+import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, ChevronRight, CircleDollarSign, Clock, Info, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, ArrowUpRight, MessageCircle, Award, Wifi, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ComodatoDownload from "@/components/comodato-download";
 import { ACTIVATION_MINIMUM, isFirstPurchase } from "@/lib/activation";
 import { formatPrice } from "@/lib/products";
 import { loadCustomerArea, loadCustomerImages, type CustomerArea as Area, type CustomerOrder } from "@/lib/store-orders";
-import { ORDER_STATUS_LABEL, PAYMENT_STATUS_LABEL, canPayOrder, customerTier, formatDateTime, formatDay, isOpenOrder, summarizeOrders, type OrderStatus } from "@/lib/order-summary";
+import { ORDER_STATUS_LABEL, PAYMENT_STATUS_LABEL, customerTier, formatDateTime, formatDay, isOpenOrder, summarizeOrders, type OrderStatus } from "@/lib/order-summary";
 
 const STEPS: { status: OrderStatus; label: string; icon: typeof Check }[] = [
   { status: "recebido", label: "Recebido", icon: Receipt },
@@ -62,44 +60,7 @@ function DeliveryLine({ order }: { order: CustomerOrder }) {
   return <p className="flex items-center gap-2 text-sm text-muted-foreground"><Clock className="h-4 w-4" />Data de entrega a definir pela distribuidora</p>;
 }
 
-function PayOrderDialog({ order, payments, phone, error, onClose }: { order: CustomerOrder; payments: StorePayments | null; phone: string; error: string; onClose: () => void }) {
-  const [copied, setCopied] = useState("");
-  const [copyError, setCopyError] = useState("");
-  async function copy(value: string, which: string) {
-    try { await navigator.clipboard.writeText(value); setCopied(which); setCopyError(""); }
-    catch { setCopyError("Não foi possível copiar. Selecione o texto e copie manualmente."); }
-  }
-  const hasPayments = !!payments && !!(payments.pixCode || payments.boletoUrl || payments.boletoCode);
-  const digits = phone.replace(/\D/g, "");
-  const receiptMsg = `Olá! Segue o comprovante de pagamento do pedido nº ${order.order_number}, no valor de ${formatPrice(order.total)}.`;
-  return <Dialog open onOpenChange={o => { if (!o) onClose(); }}>
-    <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl p-0">
-      <div className="bg-primary px-5 py-5 text-primary-foreground">
-        <DialogTitle className="text-xs font-bold uppercase tracking-[0.16em] text-primary-foreground/80">Pagar pedido #{order.order_number}</DialogTitle>
-        <p className="mt-1 text-3xl font-black tracking-tight">{formatPrice(order.total)}</p>
-        <DialogDescription className="mt-1 text-sm text-primary-foreground/85">{order.item_count} {order.item_count === 1 ? "fardo" : "fardos"} · {order.items.length} {order.items.length === 1 ? "produto" : "produtos"}</DialogDescription>
-      </div>
-      <div className="space-y-3 px-5 py-5">
-        {!payments && !error && <div className="h-24 animate-pulse rounded-xl bg-muted motion-reduce:animate-none" />}
-        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        {payments && !hasPayments && <p className="rounded-xl border border-border px-3 py-2 text-sm text-muted-foreground">A distribuidora ainda não cadastrou as formas de pagamento. Toque no botão vermelho abaixo para pedir a chave Pix pelo WhatsApp.</p>}
-        {payments?.pixCode && <div className="rounded-xl border border-border p-3">
-          <div className="flex items-center justify-between gap-2"><strong className="flex items-center gap-2 text-sm"><QrCode className="h-4 w-4 text-primary" />Pix copia e cola</strong><Button size="sm" onClick={() => copy(payments.pixCode, "code")}><Copy />{copied === "code" ? "Copiado" : "Copiar código"}</Button></div>
-          <p className="mt-2 max-h-16 overflow-y-auto break-all text-xs text-muted-foreground">{payments.pixCode}</p>
-          <p className="mt-1 text-xs text-muted-foreground">Cole no aplicativo do seu banco e confira o valor de {formatPrice(order.total)}.</p>
-        </div>}
-        {payments?.boletoCode && <div className="rounded-xl border border-border p-3"><div className="flex items-center justify-between gap-2"><strong className="flex items-center gap-2 text-sm"><Barcode className="h-4 w-4 text-primary" />Código do boleto</strong><Button size="sm" variant="outline" onClick={() => copy(payments.boletoCode, "boleto")}><Copy />{copied === "boleto" ? "Copiado" : "Copiar código"}</Button></div><p className="mt-2 break-all font-mono text-xs">{payments.boletoCode}</p><p className="mt-1 text-xs text-muted-foreground">Cole no aplicativo do seu banco, na opção pagar boleto.</p></div>}
-            {payments?.boletoUrl && <Button asChild variant="outline" className="w-full"><a href={payments.boletoUrl} target="_blank" rel="noopener noreferrer"><Barcode />Abrir boleto<ArrowUpRight /></a></Button>}
-        {payments?.instructions && <p className="whitespace-pre-wrap break-words rounded-lg bg-muted px-3 py-2 text-sm">{payments.instructions}</p>}
-        {copyError && <p role="alert" className="text-sm text-destructive">{copyError}</p>}
-        <p className="text-xs leading-5 text-muted-foreground">Depois de pagar, envie o comprovante. A distribuidora confirma e o pedido aparece como <strong>Pago</strong> aqui.</p>
-        {digits && <div className="rounded-xl border border-primary/25 bg-primary/5 p-3"><p className="action-tag">Botão · toque para enviar</p><Button asChild className="mt-1.5 h-11 w-full"><a href={`https://wa.me/${digits}?text=${encodeURIComponent(receiptMsg)}`} target="_blank" rel="noopener noreferrer"><MessageCircle />Enviar comprovante no WhatsApp</a></Button></div>}
-      </div>
-    </DialogContent>
-  </Dialog>;
-}
-
-function OrderCard({ order, onPay }: { order: CustomerOrder; onPay: () => void }) {
+function OrderCard({ order }: { order: CustomerOrder }) {
   const [open, setOpen] = useState(false);
   return <article className="order-card relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
     <span aria-hidden className={`absolute inset-y-0 left-0 w-1 ${order.status === "entregue" ? "bg-success" : order.status === "cancelado" ? "bg-border" : "bg-primary"}`} />
@@ -117,10 +78,6 @@ function OrderCard({ order, onPay }: { order: CustomerOrder; onPay: () => void }
     <div className="space-y-4 px-4 py-4 sm:px-5">
       <Tracker status={order.status} />
       <DeliveryLine order={order} />
-      {canPayOrder(order) && <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 px-3 py-3">
-        <div><p className="action-tag">Botão · toque para pagar</p><p className="mt-1 text-xs font-semibold text-muted-foreground">Valor a pagar</p><p className="text-lg font-black">{formatPrice(order.total)}</p></div>
-        <Button onClick={onPay} aria-label={`Pagar pedido ${order.order_number}, ${formatPrice(order.total)}`} className="customer-primary-button h-11 flex-1 rounded-xl px-5 font-bold sm:flex-none"><CreditCard />Pagar pedido<ChevronRight /></Button>
-      </div>}
       {order.note && <p className="flex gap-2 rounded-lg border-l-2 border-primary bg-muted px-3 py-2 text-sm"><MessageSquareText className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span className="whitespace-pre-wrap break-words"><span className="font-semibold">Recado da distribuidora: </span>{order.note}</span></p>}
     </div>
     <div className="border-t border-border px-4 py-4 sm:px-5">
@@ -147,17 +104,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
-  const [paying, setPaying] = useState<CustomerOrder | null>(null);
-  const [payments, setPayments] = useState<StorePayments | null>(null);
-  const [payError, setPayError] = useState("");
   const [phone, setPhone] = useState("");
-  function openPay(order: CustomerOrder) {
-    setPaying(order);
-    if (payments) return;
-    setPayError("");
-    loadStorePayments().then(setPayments).catch(() => { setPayments({ ...emptyPayments }); setPayError("Não foi possível carregar os dados de pagamento. Tente novamente."); });
-    supabase.from("site_settings").select("value").eq("key", "whatsapp_phone").maybeSingle().then(({ data }) => { if (data?.value) setPhone(data.value); });
-  }
 
   async function load() {
     setLoading(true); setError("");
@@ -179,8 +126,6 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   const shown = orders.filter(o => filter === "all" || (filter === "open" ? isOpenOrder(o) : filter === "delivered" ? o.status === "entregue" : o.status === "cancelado"));
   const since = area ? new Date(area.customer_since).toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) : "";
 
-  const toPay = orders.filter(canPayOrder).reduce((t, o) => t + Number(o.total || 0), 0);
-  const pending = orders.filter(canPayOrder).length;
   const tier = customerTier(stats.totalSpent);
   const months = useMemo(() => {
     const now = new Date();
@@ -274,10 +219,6 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
             <span className="spark-bar w-full" style={{ height: `${Math.max(6, (m.total / peak) * 64)}px`, opacity: m.total ? 1 : 0.22 }} title={`${m.label}: ${formatPrice(m.total)}`} />
           </div>)}</div>
           <div className="mt-1.5 flex gap-2">{months.map(m => <span key={m.label} className="flex-1 text-center text-[10px] font-semibold uppercase text-muted-foreground">{m.label}</span>)}</div>
-          {pending > 0 && <button type="button" onClick={() => openPay(orders.filter(canPayOrder)[0])} aria-label={`Pagar agora ${formatPrice(toPay)} de ${pending} ${pending === 1 ? "pedido" : "pedidos"}`} className="pay-strip mt-5 flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left text-primary-foreground">
-            <div><p className="action-tag">Botão · toque para pagar</p><p className="mt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-primary-foreground/80">A pagar · {pending} {pending === 1 ? "pedido" : "pedidos"}</p><p className="text-xl font-black tabular-nums">{formatPrice(toPay)}</p></div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-foreground px-3 py-1.5 text-xs font-black text-primary"><CreditCard className="h-4 w-4" />Pagar agora</span>
-          </button>}
         </div>
 
         <div className="premium-panel flex flex-col rounded-3xl border border-border p-5 sm:p-6">
@@ -328,12 +269,11 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
             <h2 className="text-xl font-black tracking-tight">Atalhos rápidos</h2>
             <p className="section-note">Cada quadro abaixo é um botão. Toque em um para abrir a tela indicada.</p>
           </div>
-          <span className="action-tag">{pending ? "3 botões" : "2 botões + status"}</span>
+          <span className="action-tag">2 botões</span>
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <QuickAction number="01" icon={ShoppingBag} title="Fazer novo pedido" text="Escolha os produtos e monte sua compra no catálogo." cta="Abrir catálogo" onClick={onBack} />
-          <QuickAction number="02" icon={CreditCard} title={pending ? `Pagar ${formatPrice(toPay)}` : "Pagamentos em dia"} text={pending ? `${pending} ${pending === 1 ? "pedido aguardando" : "pedidos aguardando"} pagamento.` : "Nenhuma compra em aberto no momento."} cta={pending ? "Ver formas de pagamento" : "Tudo certo"} onClick={pending ? () => openPay(orders.filter(canPayOrder)[0]) : undefined} hot={pending > 0} />
-          <QuickAction number="03" icon={MessageCircle} title="Falar com a distribuidora" text="Tire dúvidas sobre pedidos, entrega e pagamento." cta="Chamar no WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
+          <QuickAction number="02" icon={MessageCircle} title="Falar com a distribuidora" text="Tire dúvidas sobre pedidos, entrega e pagamento." cta="Chamar no WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
         </div>
       </div>}
 
@@ -365,10 +305,9 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
             <Button className="customer-primary-button mt-4 h-13 rounded-xl px-7 text-base font-black" onClick={onBack}><ShoppingBag />Fazer meu primeiro pedido<ChevronRight /></Button>
           </>}
         </div>}
-        {shown.map(o => <OrderCard key={o.id} order={o} onPay={() => openPay(o)} />)}
+        {shown.map(o => <OrderCard key={o.id} order={o} />)}
       </div>
     </div>
-    {paying && <PayOrderDialog order={paying} payments={payments} phone={phone} error={payError} onClose={() => setPaying(null)} />}
   </div>;
 }
 
