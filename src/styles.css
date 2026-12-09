@@ -1140,3 +1140,52 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 .customer-dark .quick-action:not(.quick-action-hot) { border-radius: 0.9rem; box-shadow: 0 1px 2px oklch(0.2 0.01 250 / .06); }
 .customer-dark .order-card:hover { transform: none; }
 .customer-dark .customer-avatar { background: transparent; }
+
+/* Área do cliente — estilo app comercial com animações */
+@keyframes ca-rise { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes ca-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ca-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ca-blob { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-4%,6%) scale(1.12); } }
+@keyframes ca-sweep { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(220%) skewX(-20deg); } }
+@keyframes ca-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes ca-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 45%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+
+.customer-dark .customer-hero { overflow: hidden; background: radial-gradient(60% 90% at 95% 0%, color-mix(in oklch, var(--primary) 14%, transparent), transparent 60%), var(--card); }
+.customer-dark .customer-hero > div::before { content: ""; position: absolute; right: -8%; top: -30%; width: 28rem; height: 28rem; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklch, var(--primary) 16%, transparent), transparent 65%); animation: ca-blob 9s ease-in-out infinite; pointer-events: none; z-index: -1; }
+.customer-dark .customer-hero > div { isolation: isolate; }
+.customer-dark .customer-avatar { animation: ca-rise .6s both; }
+.customer-dark .customer-avatar > span:first-child { background: linear-gradient(145deg, var(--primary), var(--primary-dark)); color: var(--primary-foreground); box-shadow: 0 12px 24px -12px var(--primary); }
+.customer-dark .customer-avatar > span:last-child { animation: ca-pulse 2s infinite; }
+.customer-dark .lojista-card { animation: ca-rise .7s .1s both, ca-float 6s 1s ease-in-out infinite; }
+.customer-dark .lojista-card::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 35%; background: linear-gradient(90deg, transparent, oklch(1 0 0 / .14), transparent); animation: ca-sweep 4.5s 1.5s ease-in-out infinite; pointer-events: none; }
+.customer-dark .hero-tag, .customer-dark .tier-badge { animation: ca-rise .5s .25s both; }
+
+.customer-dark .premium-panel, .customer-dark .quick-action, .customer-dark .order-card, .customer-dark .overview-heading { animation: ca-rise .6s cubic-bezier(.2,.8,.2,1) both; }
+.customer-dark .grid > .premium-panel:nth-child(2) { animation-delay: .08s; }
+.customer-dark .quick-action:nth-child(2) { animation-delay: .1s; }
+.customer-dark .spark-bar { transform-origin: bottom; animation: ca-grow .9s .3s cubic-bezier(.2,.8,.2,1) both; }
+.customer-dark .tier-track-fill { transform-origin: left; animation: ca-fill 1.1s .4s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Botões como blocos de app */
+.customer-dark .quick-action { overflow: hidden; border-radius: 1.4rem !important; min-height: 11.5rem; background: linear-gradient(160deg, var(--card), color-mix(in oklch, var(--muted) 70%, var(--card))); box-shadow: 0 1px 0 oklch(1 0 0 / .9) inset, 0 10px 24px -16px oklch(.2 .02 250 / .35), 0 3px 0 var(--border) !important; }
+.customer-dark .quick-action::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, oklch(1 0 0 / .55), transparent); transform: translateX(-130%) skewX(-20deg); pointer-events: none; }
+.customer-dark .quick-action:hover::after { animation: ca-sweep .8s ease-out; }
+.customer-dark .quick-action-icon { width: 3.5rem; height: 3.5rem; border-radius: 1.1rem; background: linear-gradient(145deg, var(--primary), var(--primary-dark)) !important; color: var(--primary-foreground) !important; border: 0 !important; box-shadow: 0 10px 20px -10px var(--primary), inset 0 1px 0 oklch(1 0 0 / .35) !important; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.customer-dark .quick-action:hover .quick-action-icon { transform: rotate(-8deg) scale(1.1); }
+.customer-dark .quick-action:nth-child(2) .quick-action-icon { background: linear-gradient(145deg, oklch(.68 .17 150), oklch(.5 .14 155)) !important; box-shadow: 0 10px 20px -10px oklch(.55 .15 150) !important; }
+.customer-dark .action-cta { border-radius: 999px; padding: .55rem .9rem; transition: gap .2s, padding .2s; }
+.customer-dark .quick-action:hover .action-cta { padding-right: 1.15rem; }
+.customer-dark .quick-action:active { transform: scale(.97) !important; }
+.customer-dark .hero-nav-button { border-radius: 999px; transition: transform .2s, background .2s, color .2s; }
+.customer-dark .hero-nav-button:hover { transform: translateY(-2px); }
+.customer-dark .customer-primary-button { border-radius: 999px; position: relative; overflow: hidden; }
+.customer-dark .customer-primary-button::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 35%; background: linear-gradient(90deg, transparent, oklch(1 0 0 / .35), transparent); animation: ca-sweep 3s 1s ease-in-out infinite; }
+.customer-dark [role="tablist"] [role="tab"] { transition: background .25s, color .25s, transform .2s; }
+.customer-dark [role="tablist"] [role="tab"]:active { transform: scale(.94); }
+.customer-dark .order-card { border-radius: 1.25rem !important; transition: transform .25s, box-shadow .25s; }
+.customer-dark .order-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -24px oklch(.2 .02 250 / .45); }
+.customer-dark .metric-icon { border-radius: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-dark *, .customer-dark *::before, .customer-dark *::after { animation: none !important; transition: none !important; }
+}
