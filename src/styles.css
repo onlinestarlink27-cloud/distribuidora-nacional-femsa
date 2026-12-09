@@ -1108,3 +1108,35 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
   .quick-action, .customer-primary-button, .quick-action-arrow { transition: none; }
   .customer-dark button.quick-action:hover, .customer-dark a.quick-action:hover, .customer-primary-button:hover { transform: none; }
 }
+
+/* Área do cliente — modelo corporativo B2B (portal de distribuidora, claro e sóbrio) */
+.customer-dark { background: oklch(0.965 0.003 250); }
+.customer-dark .customer-hero {
+  background: var(--card);
+  color: var(--foreground);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--border), 0 10px 30px -28px oklch(0.2 0.02 250 / .5);
+}
+.customer-dark .customer-hero::before { background: linear-gradient(90deg, var(--primary) 0 100%); inset: 0 0 auto 0; height: 4px; animation: none; }
+.customer-dark .customer-hero::after { display: none; }
+.customer-dark .customer-hero-veil { background: linear-gradient(90deg, var(--card) 35%, color-mix(in oklch, var(--card) 70%, transparent)); }
+.customer-dark .customer-hero h1 { color: var(--foreground); }
+.customer-dark .customer-hero [class*="text-primary-foreground"]:not(.lojista-card *):not(.portal-mark *) { color: var(--muted-foreground); }
+.customer-dark .customer-topbar { border-bottom-color: var(--border); }
+.customer-dark .hero-nav-button { background: var(--card); color: var(--foreground); border: 1px solid var(--border); box-shadow: 0 1px 2px oklch(0.2 0.01 250 / .08); }
+.customer-dark .hero-nav-button:hover { background: var(--muted); border-color: color-mix(in oklch, var(--primary) 35%, var(--border)); color: var(--primary); }
+.customer-dark .secure-chip { border-color: var(--border); color: var(--muted-foreground); background: var(--muted); }
+.customer-dark .hero-eyebrow { color: var(--primary); letter-spacing: .14em; }
+.customer-dark .hero-tag { background: var(--muted); border-color: var(--border); color: var(--foreground); }
+.customer-dark .customer-avatar { background: var(--border); box-shadow: none; }
+.customer-dark .customer-avatar > span:first-child { border-radius: 999px; background: color-mix(in oklch, var(--primary) 8%, var(--card)); color: var(--primary); }
+.customer-dark .lojista-card { transform: none; border-radius: 1rem; box-shadow: 0 18px 35px -22px oklch(0 0 0 / .6); }
+.customer-dark .lojista-card:hover { transform: translateY(-2px); }
+.customer-dark .overview-heading { color: var(--foreground); }
+.customer-dark .overview-kicker { color: var(--primary); }
+.customer-dark .overview-status { background: var(--card); border-color: var(--border); color: var(--muted-foreground); }
+.customer-dark .premium-panel,
+.customer-dark .order-card,
+.customer-dark .quick-action:not(.quick-action-hot) { border-radius: 0.9rem; box-shadow: 0 1px 2px oklch(0.2 0.01 250 / .06); }
+.customer-dark .order-card:hover { transform: none; }
+.customer-dark .customer-avatar { background: transparent; }

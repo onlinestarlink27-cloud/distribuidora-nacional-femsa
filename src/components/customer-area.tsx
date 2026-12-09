@@ -148,7 +148,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   return <div className="customer-dark pb-16">
     <section className="customer-hero relative overflow-hidden text-primary-foreground">
       {images.background && <><img src={images.background} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" /><span aria-hidden className="customer-hero-veil absolute inset-0" /></>}
-      <div className="relative mx-auto max-w-5xl px-5 pb-24 pt-5 sm:px-8 sm:pb-28 sm:pt-7">
+      <div className="relative mx-auto max-w-5xl px-5 pb-8 pt-5 sm:px-8 sm:pb-10 sm:pt-7">
         <div className="customer-topbar flex items-center justify-between gap-3">
           <button type="button" onClick={onBack} title="Botão: volta para o catálogo da distribuidora" className="hero-chip hero-nav-button"><ArrowLeft className="h-4 w-4" /><span>Voltar ao catálogo</span></button>
           <div className="hidden items-center gap-3 sm:flex">
@@ -199,7 +199,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
       </div>
     </section>
 
-    <div className="relative mx-auto -mt-16 max-w-5xl px-5 sm:-mt-20 sm:px-8">
+    <div className="relative mx-auto mt-6 max-w-5xl px-5 sm:px-8">
       <div className="overview-heading mb-3 flex items-end justify-between gap-3 px-1">
         <div><p className="overview-kicker">Visão geral</p><h2 className="mt-0.5 text-lg font-black tracking-tight">Resumo da sua conta</h2></div>
         <span className="overview-status"><span className="live-dot" />Dados da sua conta</span>
