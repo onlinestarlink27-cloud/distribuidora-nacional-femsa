@@ -15,7 +15,7 @@ import { ACTIVATION_MINIMUM, isFirstPurchase, orderGate } from "@/lib/activation
 import CustomerArea from "@/components/customer-area";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2, UserRound, ChevronRight, Receipt, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2, UserRound, ShieldCheck } from "lucide-react";
 
 export default function Loja() {
   return <StoreAccessGate>{justEntered => <StoreCatalog initialView={landingView(justEntered)} />}</StoreAccessGate>;
@@ -183,15 +183,6 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
       </div>
     </div>
     <section className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
-      <button type="button" onClick={openAccount} className="account-banner group mb-6">
-        <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm"><Receipt className="h-5 w-5" /></span>
-        <span className="min-w-0 flex-1 text-left">
-          <span className="block text-sm font-black sm:text-base">Área do comerciante{firstName ? ` · ${firstName}` : ""}</span>
-          <span className="block text-xs text-muted-foreground sm:text-sm">{account && account.orders > 0 ? `${account.orders} ${account.orders === 1 ? "pedido" : "pedidos"}${account.open ? ` · ${account.open} em andamento` : ""} — veja compras, entregas e quanto já gastou.` : "Veja tudo o que você comprou, as datas de entrega e quanto já gastou."}</span>
-        </span>
-        <span className="hidden shrink-0 items-center gap-1 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground sm:inline-flex">Ver meus pedidos<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
-        <ChevronRight className="h-5 w-5 shrink-0 text-primary sm:hidden" />
-      </button>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div><h2 className="text-xl font-bold">{cat === "Todos" ? "Nosso catálogo" : cat}</h2><p className="mt-1 text-xs text-muted-foreground">{loading ? "Carregando..." : `${shown.length} produtos`}</p></div>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
