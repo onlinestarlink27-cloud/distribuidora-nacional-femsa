@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, ChevronRight, CircleDollarSign, Clock, Info, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, ArrowUpRight, MessageCircle, Award, Wifi, LockKeyhole } from "lucide-react";
+import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, ChevronRight, CircleDollarSign, Clock, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, ArrowUpRight, MessageCircle, Award, Wifi, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ComodatoDownload from "@/components/comodato-download";
 import { ACTIVATION_MINIMUM, isFirstPurchase } from "@/lib/activation";
@@ -239,15 +239,6 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
         </div>
       </div>
 
-      <div className="mt-6">
-        <p className="info-note"><Info className="h-3.5 w-3.5 text-gold" />Estes três quadros mostram números da sua conta — não são botões.</p>
-      </div>
-      <div className="mt-2 grid grid-cols-3 gap-2 sm:gap-4">
-        <Metric icon={ShoppingBag} label="Pedidos" value={String(stats.orderCount)} hint={`${stats.deliveredCount} ${stats.deliveredCount === 1 ? "entregue" : "entregues"}`} />
-        <Metric icon={Clock} label="Em andamento" value={String(stats.openCount)} hint={stats.lastOrder ? `Último ${new Date(stats.lastOrder.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : "Nenhum"} />
-        <Metric icon={Truck} label="Próx. entrega" value={stats.nextDelivery ? formatDay(stats.nextDelivery.delivery_date, { day: "2-digit", month: "short" }) : "—"} hint={stats.nextDelivery ? `Pedido #${(stats.nextDelivery as CustomerOrder).order_number}` : "A definir"} />
-      </div>
-
       {area && !area.comodato_validated && <ComodatoDownload />}
       {area && area.comodato_validated && isFirstPurchase(orders) && <section className="premium-panel mt-6 overflow-hidden rounded-3xl border border-border px-5 py-5" aria-labelledby="activation-title">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -307,17 +298,6 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
         </div>}
         {shown.map(o => <OrderCard key={o.id} order={o} />)}
       </div>
-    </div>
-  </div>;
-}
-
-function Metric({ icon: Icon, label, value, hint }: { icon: typeof Check; label: string; value: string; hint: string }) {
-  return <div className="premium-panel flex flex-col items-center rounded-2xl border border-border px-2 py-4 text-center sm:flex-row sm:gap-4 sm:px-5 sm:text-left">
-    <span className="metric-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12"><Icon className="h-5 w-5" /></span>
-    <div className="mt-2 min-w-0 sm:mt-0">
-      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground sm:text-[11px]">{label}</p>
-      <p className="text-xl font-black tracking-tight sm:text-2xl">{value}</p>
-      <p className="truncate text-[11px] text-muted-foreground">{hint}</p>
     </div>
   </div>;
 }
