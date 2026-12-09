@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, ChevronRight, CircleDollarSign, Clock, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, ArrowUpRight, MessageCircle, Award, Wifi, LockKeyhole } from "lucide-react";
+import whatsappGlyph from "@/assets/whatsapp-glyph-white-crop.png.asset.json";
 import { Button } from "@/components/ui/button";
 import ComodatoDownload from "@/components/comodato-download";
 import { ACTIVATION_MINIMUM, isFirstPurchase } from "@/lib/activation";
@@ -264,7 +265,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
         </div>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <QuickAction number="01" icon={ShoppingBag} title="Fazer novo pedido" text="Escolha os produtos e monte sua compra no catálogo." cta="Abrir catálogo" onClick={onBack} />
-          <QuickAction number="02" icon={MessageCircle} title="Falar com a distribuidora" text="Tire dúvidas sobre pedidos, entrega e pagamento." cta="Chamar no WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
+          <QuickAction number="02" icon={MessageCircle} iconSrc={whatsappGlyph.url} title="Falar com a distribuidora" text="Tire dúvidas sobre pedidos, entrega e pagamento." cta="Chamar no WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
         </div>
       </div>}
 
@@ -302,11 +303,11 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   </div>;
 }
 
-function QuickAction({ number, icon: Icon, title, text, cta, onClick, href, hot }: { number: string; icon: typeof Check; title: string; text: string; cta: string; onClick?: () => void; href?: string; hot?: boolean }) {
+function QuickAction({ number, icon: Icon, iconSrc, title, text, cta, onClick, href, hot }: { number: string; icon: typeof Check; iconSrc?: string; title: string; text: string; cta: string; onClick?: () => void; href?: string; hot?: boolean }) {
   const clickable = !!(onClick || href);
   const body = <>
     <span className="quick-action-top flex items-start justify-between gap-3">
-      <span className={`quick-action-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${hot ? "bg-primary-foreground text-primary" : "metric-icon"}`}><Icon className="h-5 w-5" /></span>
+      <span className={`quick-action-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${hot ? "bg-primary-foreground text-primary" : "metric-icon"}`}>{iconSrc ? <img src={iconSrc} alt="" aria-hidden="true" className="h-9 w-9 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]" /> : <Icon className="h-5 w-5" />}</span>
       <span className="flex items-center gap-2"><span className="quick-action-number">{number}</span>{clickable && <span className="quick-action-arrow"><ArrowUpRight className="h-4 w-4" /></span>}</span>
     </span>
     <span className="mt-4 block min-w-0 flex-1 text-left">

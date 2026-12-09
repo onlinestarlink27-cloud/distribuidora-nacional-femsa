@@ -1,4 +1,5 @@
 # Loja
+- [x] Trocar o ícone de balão de conversa do atalho "Falar com a distribuidora" na área do cliente pelo logo oficial do WhatsApp (branco sobre o quadrado verde); conferido no computador e no celular com código real.
 - [x] Área do cliente mais realista e profissional: topo grafite, quadros brancos, vermelho nas ações, dourado só nos níveis e botões com número, explicação, seta e profundidade; computador, celular, catálogo, filtros, atualização e pedido conferidos sem erros.
 - [x] Comodato: tirei "Aplicativo para Android"; admin valida o comodato por cliente (Códigos de compra); validado some o bloco da área dele e libera a compra de ativação (pedido mínimo R$ 200,00 no primeiro pedido; sem validação não fecha pedido). Conferido na tela com cliente de teste (apagado) e no servidor.
 - [x] Adicionar Validação Comodato na área do cliente e aba própria no admin para enviar APK; envio, releitura, download real, celular, bloqueio de cliente desativado e remoção conferidos com conta temporária; arquivos e cliente de teste removidos.
