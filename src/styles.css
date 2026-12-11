@@ -236,7 +236,7 @@
 
 /* Cards de produto da loja */
 .product-card {
-  box-shadow: var(--shadow-product);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--primary) 55%, transparent), 0 12px 28px -12px color-mix(in oklch, var(--primary) 60%, transparent);
   outline: 1px solid var(--border);
   outline-offset: -1px;
   transition: box-shadow 0.3s ease, transform 0.3s ease, outline-color 0.3s ease;
@@ -259,7 +259,8 @@
 }
 .product-card:hover::before, .product-card[data-in-cart]::before { transform: scaleX(1); }
 .product-card[data-in-cart] { outline-color: color-mix(in oklch, var(--primary) 45%, var(--border)); }
-.product-stage { background: var(--product-stage); }
+.product-stage { background: radial-gradient(90% 80% at 50% 40%, var(--card) 40%, color-mix(in oklch, var(--muted) 80%, var(--card)) 100%); }
+.product-cart-btn { background: linear-gradient(180deg, color-mix(in oklch, var(--primary) 85%, white), var(--primary) 55%, color-mix(in oklch, var(--primary) 75%, black)); box-shadow: 0 6px 14px -6px var(--primary), inset 0 1px 0 oklch(1 0 0 / .35); }
 .product-floor {
   position: absolute;
   left: 18%;
