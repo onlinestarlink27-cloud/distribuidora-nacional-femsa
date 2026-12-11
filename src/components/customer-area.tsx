@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, ChevronRight, CircleDollarSign, Clock, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, ArrowUpRight, MessageCircle, Award, Wifi, LockKeyhole } from "lucide-react";
+import merchantBottles from "@/assets/merchant-bottles-detail.jpg.asset.json";
+import merchantCan from "@/assets/merchant-can-detail.jpg.asset.json";
+import merchantSupport from "@/assets/merchant-support-detail.jpg.asset.json";
+import cokeLogo from "@/assets/merchant-brand.jpg.asset.json";
 import whatsappGlyph from "@/assets/whatsapp-glyph-white-crop.png.asset.json";
 import { Button } from "@/components/ui/button";
 import ComodatoDownload from "@/components/comodato-download";
@@ -146,67 +150,33 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   const tierIndex = TIERS.findIndex(t => t.name === tier.name);
   const supportDigits = phone.replace(/\D/g, "");
 
-  return <div className="customer-dark pb-16">
-    <section className="customer-hero relative overflow-hidden text-primary-foreground">
-      {images.background && <><img src={images.background} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" /><span aria-hidden className="customer-hero-veil absolute inset-0" /></>}
-      <div className="relative mx-auto max-w-5xl px-5 pb-8 pt-5 sm:px-8 sm:pb-10 sm:pt-7">
-        <div className="customer-topbar flex items-center justify-between gap-3">
-          <button type="button" onClick={onBack} title="Botão: volta para o catálogo da distribuidora" className="hero-chip hero-nav-button"><ArrowLeft className="h-4 w-4" /><span>Voltar ao catálogo</span></button>
-          <div className="hidden items-center gap-3 sm:flex">
-            <span className="portal-mark"><Store className="h-4 w-4" /></span>
-            <span className="leading-tight"><span className="block text-[11px] font-black uppercase tracking-[0.2em]">Portal do Lojista</span><span className="mt-0.5 block text-[10px] text-primary-foreground/55">Coca-Cola FEMSA · Conta e pedidos</span></span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="secure-chip hidden md:inline-flex"><LockKeyhole className="h-3.5 w-3.5" />Acesso protegido</span>
-            <button type="button" onClick={load} aria-label="Atualizar meus pedidos" title="Botão: atualiza a lista de pedidos" className="hero-chip hero-nav-button"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin motion-reduce:animate-none" : ""}`} /><span>Atualizar</span></button>
-          </div>
+  return <div className="customer-dark merchant-reference pb-12">
+    <header className="merchant-brandbar">
+      <div className="merchant-width flex flex-wrap items-center justify-between gap-4 py-4">
+        <div className="flex items-center gap-4"><img src={cokeLogo.url} alt="Coca-Cola" className="merchant-coke-logo" /><span className="merchant-brand-divider" /><span className="merchant-juntos">Juntos<span>+</span></span><span className="merchant-brand-caption hidden md:block">Mais vantagens<br />para o seu comércio</span></div>
+        <span className="merchant-account-label"><Store className="h-5 w-5" /><span><strong>Olá, {firstName || "lojista"}</strong><small>Área do comerciante</small></span></span>
+      </div>
+    </header>
+    <nav className="merchant-nav" aria-label="Área do cliente"><div className="merchant-width flex gap-2 overflow-x-auto py-2">
+      <Button size="sm" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><Store />Minha conta</Button>
+      <Button size="sm" variant="ghost" onClick={() => document.getElementById("merchant-summary")?.scrollIntoView({ behavior: "smooth" })}><Award />Meu nível</Button>
+      <Button size="sm" variant="ghost" onClick={() => document.getElementById("merchant-history")?.scrollIntoView({ behavior: "smooth" })}><Receipt />Meus pedidos</Button>
+      <Button size="sm" variant="ghost" onClick={onBack}><ShoppingBag />Catálogo</Button>
+    </div></nav>
+    <section className="merchant-welcome">
+      <img src={images.background || merchantBottles.url} onError={event => { if (event.currentTarget.getAttribute("src") !== merchantBottles.url) event.currentTarget.src = merchantBottles.url; }} alt="" aria-hidden className={images.background ? "merchant-welcome-custom" : "merchant-welcome-bottles"} />
+      <div className="merchant-width merchant-welcome-inner">
+        <div className="flex min-w-0 items-center gap-4">
+          <span className="merchant-avatar">{images.photo ? <img src={images.photo} alt="" /> : area ? initials(area.customer_name) : <Store />}</span>
+          <div className="min-w-0"><p className="merchant-hello">Olá, associado!</p><h1>{area?.customer_name ?? (loading ? "Carregando…" : "Minha conta")}</h1><span className="merchant-active"><Check className="h-4 w-4" />{area?.comodato_validated ? "Comodato validado" : "Cadastro ativo"}</span></div>
         </div>
-        <div className="mt-7 grid items-center gap-8 md:grid-cols-[1fr_auto]">
-          <div className="min-w-0">
-            <div className="flex items-center gap-4 sm:gap-5">
-              <span aria-hidden className="customer-avatar relative shrink-0">
-                <span className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-[1.15rem] bg-card text-2xl font-black text-gold sm:h-24 sm:w-24 sm:text-3xl">{images.photo ? <img src={images.photo} alt="" className="h-full w-full object-cover" /> : area ? initials(area.customer_name) : <Store />}</span>
-                <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-success text-primary-foreground ring-[3px] ring-background"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>
-              </span>
-              <div className="min-w-0">
-                <p className="hero-eyebrow text-xs font-bold uppercase tracking-[0.22em]">{area ? `${greeting}, ${firstName}` : "Área do comerciante"}</p>
-                <h1 className="mt-1 line-clamp-2 break-words text-2xl font-black leading-[1.1] tracking-tight sm:text-4xl">{area?.customer_name ?? (loading ? "Carregando…" : "Minha conta")}</h1>
-                <p className="mt-1.5 flex items-center gap-2 text-xs text-primary-foreground/70"><span className="live-dot" />Conta ativa · Área do comerciante</p>
-              </div>
-            </div>
-            {area && <div className="mt-5 flex flex-wrap gap-2">
-              <span className="hero-tag"><Check className="h-3.5 w-3.5 text-success" strokeWidth={3} />Cliente verificado</span>
-              <span className="hero-tag"><CalendarCheck className="h-3.5 w-3.5 text-gold" />Cliente desde {since}</span>
-              <span className={`tier-badge tier-${tier.name.toLowerCase()}`}><Award className="h-3 w-3" />Lojista {tier.name}</span>
-            </div>}
-          </div>
-          {area && <div className="lojista-card relative w-full max-w-[23rem] justify-self-center overflow-hidden rounded-[1.25rem] p-5 text-primary-foreground md:w-[23rem]">
-            <span aria-hidden className="customer-card-shine" />
-            <span aria-hidden className="lojista-card-wave" />
-            <div className="relative flex h-full flex-col justify-between">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0 flex-1"><p className="emboss line-clamp-2 break-words text-[13px] font-black uppercase leading-[1.15] tracking-[0.05em] sm:text-sm" title={area.customer_name}>{area.customer_name}</p><p className="mt-1 truncate text-[9px] font-bold uppercase tracking-[0.26em] text-primary-foreground/60">Lojista Coca-Cola FEMSA</p></div>
-                <span className={`tier-badge tier-${tier.name.toLowerCase()} shrink-0`}><Award className="h-3 w-3" />{tier.name}</span>
-              </div>
-              <div className="flex items-center gap-3"><span aria-hidden className="customer-chip" /><Wifi aria-hidden className="h-5 w-5 rotate-90 text-primary-foreground/60" /></div>
-              <p className="emboss font-mono text-lg tracking-[0.18em] sm:text-xl">•••• •••• •••• {cardNumber}</p>
-              <div className="flex items-end justify-between gap-3">
-                <div className="min-w-0"><p className="text-[8px] font-bold uppercase tracking-[0.22em] text-primary-foreground/55">Membro desde</p><p className="emboss font-mono text-sm font-bold">{memberSince}</p></div>
-                <div className="shrink-0 text-right"><p className="text-[8px] font-bold uppercase tracking-[0.22em] text-primary-foreground/55">Nível</p><p className="emboss text-sm font-bold uppercase tracking-wide">{tier.name}</p></div>
-              </div>
-            </div>
-          </div>}
-        </div>
+        <div className="merchant-welcome-slogan"><span className="merchant-juntos">Juntos<span>+</span></span><p>Firmes com você,<br />sempre!</p></div>
       </div>
     </section>
-
-    <div className="relative mx-auto mt-6 max-w-5xl px-5 sm:px-8">
-      <div className="overview-heading mb-3 flex items-end justify-between gap-3 px-1">
-        <div><p className="overview-kicker">Visão geral</p><h2 className="mt-0.5 text-lg font-black tracking-tight">Resumo da sua conta</h2></div>
-        <span className="overview-status"><span className="live-dot" />Dados da sua conta</span>
-      </div>
+    <div className="merchant-width pt-5">
+      <div id="merchant-summary" className="merchant-section-heading flex flex-wrap items-center justify-between gap-3"><h2>Resumo da sua conta</h2><Button variant="outline" size="sm" onClick={load} aria-label="Atualizar meus pedidos"><RefreshCw className={loading ? "animate-spin motion-reduce:animate-none" : ""} />Atualizar dados</Button></div>
       <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
-        <div className="premium-panel rounded-3xl border border-border p-5 sm:p-6">
+        <div className="premium-panel merchant-purchase-panel rounded-lg border border-border p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground"><CircleDollarSign className="h-4 w-4 text-gold" />Total em compras</p>
@@ -222,7 +192,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
           <div className="mt-1.5 flex gap-2">{months.map(m => <span key={m.label} className="flex-1 text-center text-[10px] font-semibold uppercase text-muted-foreground">{m.label}</span>)}</div>
         </div>
 
-        <div className="premium-panel flex flex-col rounded-3xl border border-border p-5 sm:p-6">
+        <div className="premium-panel merchant-tier-panel flex flex-col rounded-lg border border-border p-5 sm:p-6">
           <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground"><Award className="h-4 w-4 text-gold" />Sua jornada de lojista</p>
           <p className="mt-2 text-2xl font-black tracking-tight">Nível {tier.name}</p>
           <p className="text-xs text-muted-foreground">{tier.next ? `Faltam ${formatPrice(tier.next - stats.totalSpent)} em compras para o próximo nível` : "Você está no nível mais alto"}</p>
@@ -256,25 +226,19 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
       </section>}
 
       {area && <div className="mt-8">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-xl font-black tracking-tight">Atalhos rápidos</h2>
-            <p className="section-note">Cada quadro abaixo é um botão. Toque em um para abrir a tela indicada.</p>
-          </div>
-          <span className="action-tag">2 botões</span>
-        </div>
+        <div className="merchant-section-heading"><h2>Acesso rápido</h2></div>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <QuickAction number="01" icon={ShoppingBag} title="Fazer novo pedido" text="Escolha os produtos e monte sua compra no catálogo." cta="Abrir catálogo" onClick={onBack} />
-          <QuickAction number="02" icon={MessageCircle} iconSrc={whatsappGlyph.url} title="Falar com a distribuidora" text="Tire dúvidas sobre pedidos, entrega e pagamento." cta="Chamar no WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
+          <QuickAction image={merchantCan.url} number="01" icon={ShoppingBag} title="Fazer novo pedido" text="Escolha os produtos e monte sua compra no catálogo." cta="Abrir catálogo" onClick={onBack} />
+          <QuickAction image={merchantSupport.url} number="02" icon={MessageCircle} iconSrc={whatsappGlyph.url} title="Falar com a distribuidora" text="Tire dúvidas sobre pedidos, entrega e pagamento." cta="Chamar no WhatsApp" href={supportDigits ? `https://wa.me/${supportDigits}?text=${encodeURIComponent(`Olá! Sou ${area.customer_name} e preciso de ajuda com meus pedidos.`)}` : undefined} />
         </div>
       </div>}
 
-      <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
-        <div><h2 className="text-xl font-black tracking-tight">Histórico de pedidos</h2><p className="text-xs text-muted-foreground">Acompanhe o andamento, a entrega e o valor de cada compra.</p></div>
+      <div id="merchant-history" className="merchant-section-heading mt-8 flex flex-wrap items-end justify-between gap-3">
+        <div><h2>Histórico de pedidos</h2><p className="text-xs text-muted-foreground">Acompanhe o andamento, a entrega e o valor de cada compra.</p></div>
         <div className="w-full sm:w-auto">
-          <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Filtros · toque em um para escolher</p>
+          
           <div className="flex w-full gap-1 overflow-x-auto rounded-full border border-border bg-card p-1 sm:w-auto" role="tablist" aria-label="Filtrar pedidos">
-          {FILTERS.map(f => <button key={f.id} role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)} className={`flex-1 shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 sm:flex-none sm:px-3 text-xs font-semibold transition-colors ${filter === f.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"}`}>{f.label}</button>)}
+          {FILTERS.map(f => <Button variant="ghost" size="sm" key={f.id} role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)} className={`flex-1 shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 sm:flex-none sm:px-3 text-xs font-semibold transition-colors ${filter === f.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"}`}>{f.label}</Button>)}
           </div>
         </div>
       </div>
@@ -287,27 +251,22 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
           <p className="mt-4 text-lg font-black">{orders.length ? "Nenhum pedido neste filtro." : "Seu primeiro pedido começa aqui"}</p>
           <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{orders.length ? "Escolha outro filtro para ver seus pedidos." : "Em poucos passos você compra direto da distribuidora e acompanha tudo por aqui."}</p>
           {!orders.length && <>
-            <ol className="mx-auto mt-6 grid max-w-2xl gap-3 text-left sm:grid-cols-3">
-              {[{ icon: ShoppingBag, t: "Escolha os produtos", d: "Monte o pedido no catálogo" }, { icon: MessageCircle, t: "Confirme no WhatsApp", d: "O pedido fica registrado" }, { icon: Truck, t: "Acompanhe a entrega", d: "Andamento e datas aqui" }].map((s, i) => <li key={s.t} className="flex items-center gap-3 rounded-2xl border border-border bg-muted/40 p-3">
-                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl metric-icon"><s.icon className="h-5 w-5" /><span className="absolute -left-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-black text-primary-foreground">{i + 1}</span></span>
-                <span><span className="block text-sm font-bold">{s.t}</span><span className="block text-xs text-muted-foreground">{s.d}</span></span>
-              </li>)}
-            </ol>
-            <p className="section-note mx-auto mt-4 max-w-md">Os três quadros acima são só explicação. O botão é o vermelho abaixo.</p>
             <Button className="customer-primary-button mt-4 h-13 rounded-xl px-7 text-base font-black" onClick={onBack}><ShoppingBag />Fazer meu primeiro pedido<ChevronRight /></Button>
           </>}
         </div>}
         {shown.map(o => <OrderCard key={o.id} order={o} />)}
       </div>
     </div>
+    <footer className="merchant-footer merchant-width mt-8 flex flex-wrap items-center justify-between gap-5 py-5"><div className="flex items-center gap-4"><img src={cokeLogo.url} alt="Coca-Cola" className="merchant-coke-logo" /><span className="merchant-juntos">Juntos<span>+</span></span></div><span className="flex items-center gap-2 text-xs"><ShieldCheck className="h-6 w-6" />Acesso protegido</span><span className="flex items-center gap-2 text-xs"><Store className="h-6 w-6" />Parceria com seu comércio</span></footer>
   </div>;
 }
 
-function QuickAction({ number, icon: Icon, iconSrc, title, text, cta, onClick, href, hot }: { number: string; icon: typeof Check; iconSrc?: string; title: string; text: string; cta: string; onClick?: () => void; href?: string; hot?: boolean }) {
+function QuickAction({ image, number, icon: Icon, iconSrc, title, text, cta, onClick, href, hot }: { image?: string; number: string; icon: typeof Check; iconSrc?: string; title: string; text: string; cta: string; onClick?: () => void; href?: string; hot?: boolean }) {
   const clickable = !!(onClick || href);
   const body = <>
+    {image && <img src={image} alt="" aria-hidden className="merchant-action-photo" />}
     <span className="quick-action-top flex items-start justify-between gap-3">
-      <span className={`quick-action-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${hot ? "bg-primary-foreground text-primary" : "metric-icon"}`}>{iconSrc ? <img src={iconSrc} alt="" aria-hidden="true" className="h-9 w-9 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]" /> : <Icon className="h-5 w-5" />}</span>
+      <span className={`quick-action-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${hot ? "bg-primary-foreground text-primary" : "metric-icon"}`}>{iconSrc ? <img src={iconSrc} alt="" aria-hidden="true" className="h-9 w-9 object-contain" /> : <Icon className="h-5 w-5" />}</span>
       <span className="flex items-center gap-2"><span className="quick-action-number">{number}</span>{clickable && <span className="quick-action-arrow"><ArrowUpRight className="h-4 w-4" /></span>}</span>
     </span>
     <span className="mt-4 block min-w-0 flex-1 text-left">
@@ -315,12 +274,12 @@ function QuickAction({ number, icon: Icon, iconSrc, title, text, cta, onClick, h
       <span className={`mt-1.5 block min-h-8 text-xs leading-4 ${hot ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{text}</span>
     </span>
     <span className={`quick-action-footer mt-4 flex items-center justify-between gap-2 border-t pt-3 ${hot ? "border-primary-foreground/20" : "border-border"}`}>
-      <span className="text-[10px] font-bold uppercase tracking-[0.12em] opacity-70">{clickable ? "Toque para abrir" : "Situação da conta"}</span>
+      
       {clickable ? <span className="action-cta">{cta}<ChevronRight className="h-3.5 w-3.5" /></span> : <span className="inline-flex items-center gap-1 text-xs font-black text-success"><Check className="h-3.5 w-3.5" />{cta}</span>}
     </span>
   </>;
   const cls = `quick-action ${clickable ? "" : "quick-action-static"} flex flex-col rounded-2xl border p-4 ${hot ? "quick-action-hot border-transparent text-primary-foreground" : "border-border bg-card"}`;
   const label = clickable ? `${cta} — ${title}. ${text}` : `${title}. ${text}`;
-  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={label}>{body}</a>;
-  return onClick ? <button type="button" onClick={onClick} className={cls} aria-label={label}>{body}</button> : <div className={cls}>{body}</div>;
+  if (href) return <Button asChild variant="ghost" className={cls}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>{body}</a></Button>;
+  return onClick ? <Button variant="ghost" type="button" onClick={onClick} className={cls} aria-label={label}>{body}</Button> : <div className={cls}>{body}</div>;
 }

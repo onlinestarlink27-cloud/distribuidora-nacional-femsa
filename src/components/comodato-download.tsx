@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import merchantPhone from "@/assets/merchant-phone-detail.jpg.asset.json";
 import { Download, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { requestComodato } from "@/lib/comodato";
@@ -21,7 +22,8 @@ export default function ComodatoDownload() {
   const status = loading ? "Consultando aplicativo…" : available ? "" : "Aplicativo ainda não disponibilizado";
 
   return <section className="premium-panel mt-6 overflow-hidden rounded-3xl border border-border">
-    <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-5">
+    <div className="merchant-comodato-header flex flex-wrap items-center justify-between gap-4 px-5 py-5">
+      <img src={merchantPhone.url} alt="" aria-hidden className="merchant-comodato-photo" />
       <div className="flex min-w-0 items-center gap-3">
         <span className="metric-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-lg"><ShieldCheck className="h-5 w-5" /></span>
         <div className="min-w-0">

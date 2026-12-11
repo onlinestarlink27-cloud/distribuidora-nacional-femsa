@@ -1,3 +1,6 @@
+# Área do cliente
+- [x] Recriar o visual pela foto enviada: cabeçalho vermelho Juntos+, fundo escuro, imagens nos atalhos e pedidos preservados; código real, celular, computador e abertura do catálogo conferidos.
+
 # Loja
 - [x] Trocar o ícone de balão de conversa do atalho "Falar com a distribuidora" na área do cliente pelo logo oficial do WhatsApp (branco sobre o quadrado verde); conferido no computador e no celular com código real.
 - [x] Área do cliente mais realista e profissional: topo grafite, quadros brancos, vermelho nas ações, dourado só nos níveis e botões com número, explicação, seta e profundidade; computador, celular, catálogo, filtros, atualização e pedido conferidos sem erros.

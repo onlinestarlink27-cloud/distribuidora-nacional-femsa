@@ -1189,3 +1189,94 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 @media (prefers-reduced-motion: reduce) {
   .customer-dark *, .customer-dark *::before, .customer-dark *::after { animation: none !important; transition: none !important; }
 }
+
+/* Merchant portal — customer-supplied Coca-Cola/Juntos+ reference. */
+.customer-dark.merchant-reference {
+  --background: oklch(.17 0 0); --foreground: oklch(.97 0 0);
+  --card: oklch(.23 0 0); --card-foreground: oklch(.97 0 0);
+  --muted: oklch(.29 0 0); --muted-foreground: oklch(.76 0 0);
+  --border: oklch(.43 0 0); --gold: oklch(.85 .14 85); --gold-dark: oklch(.7 .12 75);
+  --merchant-light: oklch(.97 0 0); --merchant-dark-text: oklch(.2 0 0);
+  --merchant-red-surface: linear-gradient(125deg, var(--primary), var(--primary-hover));
+  --merchant-panel-surface: linear-gradient(120deg, var(--card), var(--muted));
+  --merchant-shadow: 0 8px 22px -12px oklch(0 0 0 / .6);
+  background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+}
+.merchant-width { width: min(100% - 40px, 1100px); margin-inline: auto; }
+.merchant-brandbar { background: var(--merchant-red-surface); color: var(--primary-foreground); }
+.merchant-coke-logo { width: 115px; height: 40px; object-fit: contain; filter: brightness(0) invert(1); }
+.merchant-juntos { font-size: 30px; font-weight: 900; line-height: 1; white-space: nowrap; }
+.merchant-juntos > span { color: var(--primary); font-size: 1.25em; }
+.merchant-brandbar .merchant-juntos > span { color: var(--primary-foreground); }
+.merchant-brand-divider { height: 32px; width: 1px; background: var(--primary-foreground); opacity: .65; }
+.merchant-brand-caption { font-size: 11px; line-height: 1.3; border-left: 1px solid var(--primary-foreground); padding-left: 16px; }
+.merchant-account-label { display: flex; gap: 9px; align-items: center; padding: 8px 14px; background: color-mix(in oklch, var(--primary-dark) 55%, transparent); border-radius: 8px; font-size: 12px; }
+.merchant-account-label small { display: block; font-size: 10px; }
+.merchant-nav { background: var(--merchant-light); color: var(--merchant-dark-text); }
+.merchant-nav button { border-radius: 999px; flex-shrink: 0; }
+.merchant-nav button:not(:first-child) { background: color-mix(in oklch, var(--merchant-dark-text) 6%, var(--merchant-light)); }
+.merchant-welcome { position: relative; overflow: hidden; background: var(--background); border-bottom: 1px solid var(--border); }
+.merchant-welcome-bottles { position: absolute; right: 0; height: 100%; width: 28%; object-fit: cover; object-position: right; }
+.merchant-welcome-custom { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.merchant-welcome::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--background), color-mix(in oklch, var(--background) 88%, transparent) 48%, transparent 80%); }
+.merchant-welcome-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center; min-height: 225px; padding-block: 32px; }
+.merchant-avatar { display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; border-radius: 50%; background: var(--merchant-red-surface); border: 2px solid color-mix(in oklch, var(--primary-foreground) 35%, var(--primary)); flex-shrink: 0; font-size: 32px; font-weight: 900; overflow: hidden; }
+.merchant-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.merchant-hello { color: var(--primary); font-weight: 800; font-size: 18px; }
+.merchant-welcome h1 { font-size: 28px; line-height: 1.1; font-weight: 900; overflow-wrap: anywhere; margin: 4px 0 8px; }
+.merchant-active { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; background: color-mix(in oklch, var(--success) 45%, var(--background)); border-radius: 999px; padding: 4px 10px; }
+.merchant-welcome-slogan { padding-left: 15px; transform: rotate(-4deg); }
+.merchant-welcome-slogan .merchant-juntos { font-size: 44px; }
+.merchant-welcome-slogan p { font-size: 25px; font-weight: 900; line-height: 1.1; margin-top: 8px; }
+.merchant-section-heading { margin-bottom: 12px; scroll-margin-top: 18px; }
+.merchant-section-heading h2 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.merchant-section-heading h2::before { content: ''; width: 6px; height: 20px; border-radius: 2px; background: var(--primary); }
+.merchant-reference .premium-panel, .merchant-reference .order-card { border-radius: 8px !important; background: var(--merchant-panel-surface); color: var(--foreground); box-shadow: var(--merchant-shadow); }
+.merchant-reference .merchant-purchase-panel { background: var(--merchant-red-surface); border-color: var(--primary); }
+.merchant-purchase-panel .text-muted-foreground, .merchant-purchase-panel .text-gold { color: var(--primary-foreground); }
+.merchant-purchase-panel .spark-bar { background: var(--primary-foreground); }
+.merchant-purchase-panel .border-border { border-color: color-mix(in oklch, var(--primary-foreground) 30%, transparent); }
+.merchant-reference .merchant-tier-panel { background: var(--merchant-panel-surface); }
+.merchant-reference .merchant-tier-panel .text-gold { color: var(--gold); }
+.merchant-reference .quick-action { position: relative; min-height: 205px; height: auto; align-items: flex-start; justify-content: flex-start; border-radius: 8px !important; padding: 20px; white-space: normal; background: var(--merchant-panel-surface) !important; color: var(--foreground); box-shadow: var(--merchant-shadow) !important; }
+.merchant-reference .quick-action:first-child { background: var(--merchant-red-surface) !important; border-color: var(--primary); }
+.merchant-action-photo { position: absolute; right: 0; bottom: 0; height: 100%; width: 38%; object-fit: cover; object-position: top center; mask-image: linear-gradient(90deg, transparent, black 25%); pointer-events: none; }
+.merchant-reference .quick-action > span { position: relative; z-index: 1; width: 66%; }
+.merchant-reference .quick-action-top { width: auto; }
+.merchant-reference .quick-action-top > span:last-child { display: none; }
+.merchant-reference .quick-action-icon { background: transparent !important; box-shadow: none !important; width: 32px; height: 32px; border-radius: 0; }
+.merchant-reference .quick-action-icon svg { width: 30px; height: 30px; }
+.merchant-reference .quick-action .text-muted-foreground { color: var(--foreground); }
+.merchant-reference .quick-action .mt-4 { margin-top: 9px; }
+.merchant-reference .quick-action .min-h-8 { min-height: 32px; }
+.merchant-reference .quick-action-footer { border: 0; padding-top: 4px; }
+.merchant-reference .action-cta { background: var(--merchant-light); color: var(--merchant-dark-text); box-shadow: none; font-size: 11px; text-transform: none; }
+.merchant-reference .quick-action:hover { transform: translateY(-3px); }
+.merchant-reference .merchant-comodato-header { position: relative; padding-left: 140px; min-height: 120px; background: var(--merchant-light); color: var(--merchant-dark-text); }
+.merchant-comodato-photo { position: absolute; left: 0; bottom: 0; width: 120px; height: 100%; object-fit: cover; }
+.merchant-reference .merchant-comodato-header .text-muted-foreground { color: var(--merchant-dark-text); }
+.merchant-reference .merchant-comodato-header .metric-icon { background: var(--primary); color: var(--primary-foreground); border: 0; }
+.merchant-footer { border-top: 1px solid var(--border); }
+.merchant-reference .order-card li { color: var(--foreground); }
+@media (max-width: 639px) {
+  .merchant-width { width: calc(100% - 28px); }
+  .merchant-brandbar .merchant-width { gap: 8px; }
+  .merchant-coke-logo { width: 85px; height: 30px; }
+  .merchant-brandbar .merchant-juntos { font-size: 25px; }
+  .merchant-account-label { padding: 7px 8px; font-size: 10px; }
+  .merchant-account-label > svg { display: none; }
+  .merchant-welcome-inner { grid-template-columns: 1fr; min-height: 215px; padding-block: 28px; }
+  .merchant-welcome-inner > div:first-child { padding-right: 40px; }
+  .merchant-avatar { width: 64px; height: 64px; font-size: 25px; }
+  .merchant-welcome h1 { font-size: 23px; }
+  .merchant-hello { font-size: 15px; }
+  .merchant-welcome-slogan { display: none; }
+  .merchant-welcome-bottles { width: 35%; opacity: .65; }
+  .merchant-reference .merchant-comodato-header { padding-left: 20px; padding-top: 20px; }
+  .merchant-comodato-photo { display: none; }
+  .merchant-section-heading h2 { font-size: 16px; }
+  .merchant-reference .quick-action { min-height: 190px; }
+}
+.merchant-reference .merchant-coke-logo { filter: none; border-radius: 2px; }
+.merchant-reference .merchant-active { background: color-mix(in oklch, var(--success) 65%, var(--background)); color: var(--primary-foreground); }
