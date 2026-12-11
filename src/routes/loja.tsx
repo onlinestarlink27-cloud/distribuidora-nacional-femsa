@@ -6,7 +6,9 @@ import { emptyPayments, loadStorePayments } from "@/lib/store-payments";
 import { CATALOG_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
 import HomePhotoCarousel from "@/components/home-photo-carousel";
 import catalogBanner from "@/assets/catalog-banner.png.asset.json";
-import lojaTopo from "@/assets/loja-topo-catalogo.jpg.asset.json";
+import cokeLogo from "@/assets/coca-cola-script.png.asset.json";
+import juntosLogo from "@/assets/juntos-plus.png.asset.json";
+import bottlesPhoto from "@/assets/merchant-bottles-detail.jpg.asset.json";
 import ProductCard from "@/components/product-card";
 import StoreAccessGate from "@/components/store-access-gate";
 import { landingView, type StoreView } from "@/lib/store-access";
@@ -16,7 +18,7 @@ import { ACTIVATION_MINIMUM, isFirstPurchase, orderGate } from "@/lib/activation
 import CustomerArea from "@/components/customer-area";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2, UserRound, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ShoppingCart, Plus, Minus, Search, Copy, CreditCard, Barcode, MessageCircle, Package, Trash2, UserRound, ShieldCheck, Handshake, BadgeCheck, Headset, Gift, LayoutGrid } from "lucide-react";
 
 export default function Loja() {
   return <StoreAccessGate>{justEntered => <StoreCatalog initialView={landingView(justEntered)} />}</StoreAccessGate>;
@@ -152,10 +154,14 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
   }
 
   return <main className="min-h-screen bg-muted pb-28">
-    <header className="border-b border-border bg-card">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
-        <Link to="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Voltar ao início</span></Link>
-        <span className="whitespace-nowrap text-base font-black text-primary sm:text-lg">Coca-Cola <span className="hidden font-normal text-foreground min-[440px]:inline">| Loja</span></span>
+    <header className="bg-gradient-to-r from-[#c8102e] to-[#e41e2b] text-white shadow-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+          <Link to="/" aria-label="Voltar ao início" className="rounded-full p-1.5 hover:bg-white/15"><ArrowLeft className="h-4 w-4" /></Link>
+          <img src={cokeLogo.url} alt="Coca-Cola" className="h-7 w-auto brightness-0 invert sm:h-9" />
+          <span className="hidden h-8 w-px bg-white/40 sm:block" />
+          <span className="hidden flex-col leading-tight sm:flex"><strong className="text-lg font-black">Juntos+</strong><span className="text-[11px] text-white/85">Mais vantagens para o seu comércio</span></span>
+        </div>
         <div className="flex items-center gap-2">
           <button type="button" aria-label="Minha conta e meus pedidos" aria-pressed={view === "account"} onClick={() => { if (view === "account") { setView("catalog"); window.scrollTo({ top: 0 }); } else openAccount(); }} className={`account-pill ${view === "account" ? "account-pill-active" : ""}`}>
             <span aria-hidden className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-foreground text-xs font-black text-primary">
@@ -167,16 +173,31 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
               <span className="whitespace-nowrap text-sm font-black">Meus pedidos</span>
             </span>
           </button>
-          <Button variant="outline" aria-label={`Abrir carrinho, ${totalQty} itens`} onClick={() => setOpen(true)}><ShoppingCart /><span>{totalQty}</span></Button>
+          <Button variant="secondary" aria-label={`Abrir carrinho, ${totalQty} itens`} onClick={() => setOpen(true)}><ShoppingCart /><span>{totalQty}</span></Button>
         </div>
       </div>
+      {view === "catalog" && <nav className="border-t border-white/20 bg-white text-foreground">
+        <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-3 py-1.5 text-sm font-semibold sm:px-8">
+          {[["Minha conta", UserRound, openAccount], ["Catálogo", LayoutGrid, () => { setView("catalog"); window.setTimeout(() => document.getElementById("produtos")?.scrollIntoView({ behavior: "smooth" }), 50); }], ["Meus benefícios", Gift, openAccount], ["Fale conosco", Headset, () => phone && window.open(`https://wa.me/${phone.replace(/\D/g, "")}`, "_blank", "noopener")]].map(([label, Icon, go]) => {
+            const I = Icon as typeof UserRound;
+            return <button key={label as string} type="button" onClick={go as () => void} className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 transition hover:bg-primary/10 hover:text-primary"><I className="h-4 w-4 text-primary" />{label as string}</button>;
+          })}
+        </div>
+      </nav>}
     </header>
     {view === "account" ? <CustomerArea onBack={() => { setView("catalog"); window.scrollTo({ top: 0 }); }} /> : <>
-    <section className="bg-foreground text-background">
-      <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6">
-        <img src={lojaTopo.url} alt="Loja Coca-Cola Juntos+: catálogo, categorias e produtos em destaque" className="mb-4 w-full rounded-xl border border-border/60" />
-        <HomePhotoCarousel photos={catalogPhotos} fallback={catalogBanner.url} label="Fotos do catálogo" full />
-        <h1 className="sr-only">Loja Coca-Cola</h1>
+    <section className="bg-card">
+      <div className="mx-auto max-w-7xl px-3 pt-4 sm:px-8 sm:pt-6">
+        <div className="overflow-hidden rounded-2xl shadow-lg ring-1 ring-border"><HomePhotoCarousel photos={catalogPhotos} fallback={catalogBanner.url} label="Fotos do catálogo" full /></div>
+        <h1 className="sr-only">Loja Coca-Cola Juntos+</h1>
+        <h2 className="mt-6 text-lg font-black">Navegue por categoria:</h2>
+        <div className="mt-3 flex gap-3 overflow-x-auto pb-3">
+          {cats.filter(c => c !== "Todos").map(c => { const first = products.find(p => p.category === c);
+            return <button key={c} type="button" aria-pressed={cat === c} onClick={() => { setCat(c); document.getElementById("produtos")?.scrollIntoView({ behavior: "smooth" }); }} className={`group flex w-28 shrink-0 flex-col items-center gap-2 rounded-2xl border bg-card p-3 text-center shadow-sm transition hover:-translate-y-1 hover:border-primary hover:shadow-md sm:w-32 ${cat === c ? "border-primary ring-2 ring-primary/30" : "border-border"}`}>
+              <span className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-muted">{first && <img src={images[first.image_url] ?? productImage(first.image_url)} alt="" className="h-14 w-14 object-contain transition group-hover:scale-110" />}</span>
+              <span className="text-xs font-bold leading-tight">{c}</span>
+            </button>; })}
+        </div>
       </div>
     </section>
     <div className="sticky top-0 z-30 border-b border-border bg-card">
@@ -184,9 +205,9 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
         {cats.map(c => <Button key={c} variant={cat === c ? "default" : "outline"} aria-pressed={cat === c} onClick={() => setCat(c)} size="sm" className={`shrink-0 rounded-full px-4 text-xs font-semibold ${cat === c ? "shadow-sm" : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:bg-card hover:text-primary"}`}>{c}</Button>)}
       </div>
     </div>
-    <section className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
+    <section id="produtos" className="mx-auto max-w-7xl scroll-mt-16 px-5 py-6 sm:px-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div><h2 className="text-xl font-bold">{cat === "Todos" ? "Nosso catálogo" : cat}</h2><p className="mt-1 text-xs text-muted-foreground">{loading ? "Carregando..." : `${shown.length} produtos`}</p></div>
+        <div><h2 className="text-xl font-bold">{cat === "Todos" ? "Produtos em destaque" : cat}</h2><p className="mt-1 text-xs text-muted-foreground">{loading ? "Carregando..." : `${shown.length} produtos`}</p></div>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
           <div className="relative min-w-0 flex-1 sm:w-64"><Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" /><input aria-label="Buscar produtos" value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar produtos" className="h-10 w-full rounded-md border border-input bg-card pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-ring" /></div>
           <select aria-label="Ordenar produtos" value={sort} onChange={e => setSort(e.target.value)} className="h-10 rounded-md border border-input bg-card px-2 text-xs"><option value="catalog">Ordem do catálogo</option><option value="name">Nome A–Z</option><option value="price">Menor preço</option></select>
@@ -208,6 +229,14 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
         </div>;
       })}
     </section>
+    <section className="border-y border-border bg-card"><div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-5 py-6 sm:grid-cols-3 sm:px-8">
+      {[[Handshake, "Parceria de confiança", "Distribuidora oficial ao seu lado"], [BadgeCheck, "Produtos de qualidade", "Marcas que seu cliente procura"], [Headset, "Atendimento especializado", "Fale com a gente no WhatsApp"]].map(([Icon, t, d]) => { const I = Icon as typeof Handshake;
+        return <div key={t as string} className="flex items-center gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><I className="h-6 w-6" /></span><div><p className="font-bold">{t as string}</p><p className="text-xs text-muted-foreground">{d as string}</p></div></div>; })}
+    </div></section>
+    <section className="mx-auto max-w-7xl px-3 py-6 sm:px-8"><div className="relative flex min-h-36 items-center overflow-hidden rounded-2xl bg-gradient-to-r from-[#a50d24] to-[#e41e2b] p-6 text-white shadow-lg">
+      <div className="relative z-10 max-w-[60%]"><img src={juntosLogo.url} alt="Juntos+" className="mb-2 h-10 w-auto" /><p className="text-xl font-black sm:text-2xl">Crescendo juntos pelo seu negócio!</p></div>
+      <img src={bottlesPhoto.url} alt="" className="absolute inset-y-0 right-0 h-full w-1/2 object-cover opacity-90 [mask-image:linear-gradient(to_right,transparent,black_40%)]" />
+    </div></section>
     </>}
     {totalQty > 0 && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-5 py-3 shadow-lg"><div className="mx-auto flex max-w-7xl items-center justify-between gap-3"><div><p className="text-xs text-muted-foreground">{totalQty} {totalQty === 1 ? "item" : "itens"} no pedido</p><p className="font-black">{total > 0 ? formatPrice(total) : "Sob consulta"}{needsQuote && total > 0 && <span className="ml-2 text-xs font-normal text-muted-foreground">+ itens a consultar</span>}</p></div><Button onClick={() => setOpen(true)} className="h-11"><ShoppingCart />Ver pedido<ArrowUpRight /></Button></div></div>}
     <Dialog open={open} onOpenChange={setOpen}>
