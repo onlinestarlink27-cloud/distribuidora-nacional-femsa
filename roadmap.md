@@ -1,4 +1,5 @@
 # Área do cliente
+- [x] Ajustar a validação do comodato ao modelo enviado: faixa clara com celular, selo vermelho, mensagem curta e botão destacado; aviso completo preservado em detalhes expansíveis.
 - [x] Recriar o visual pela foto enviada: cabeçalho vermelho Juntos+, fundo escuro, imagens nos atalhos e pedidos preservados; código real, celular, computador e abertura do catálogo conferidos.
 
 # Loja

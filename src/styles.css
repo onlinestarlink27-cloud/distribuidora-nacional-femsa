@@ -1253,10 +1253,24 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 .merchant-reference .quick-action-footer { border: 0; padding-top: 4px; }
 .merchant-reference .action-cta { background: var(--merchant-light); color: var(--merchant-dark-text); box-shadow: none; font-size: 11px; text-transform: none; }
 .merchant-reference .quick-action:hover { transform: translateY(-3px); }
-.merchant-reference .merchant-comodato-header { position: relative; padding-left: 140px; min-height: 120px; background: var(--merchant-light); color: var(--merchant-dark-text); }
-.merchant-comodato-photo { position: absolute; left: 0; bottom: 0; width: 120px; height: 100%; object-fit: cover; }
-.merchant-reference .merchant-comodato-header .text-muted-foreground { color: var(--merchant-dark-text); }
-.merchant-reference .merchant-comodato-header .metric-icon { background: var(--primary); color: var(--primary-foreground); border: 0; }
+.merchant-comodato-banner { overflow: hidden; border-radius: 8px; background: var(--merchant-light); color: var(--merchant-dark-text); box-shadow: var(--merchant-shadow); }
+.merchant-reference .merchant-comodato-header { position: relative; display: grid; grid-template-columns: 122px minmax(0, 1fr) auto; gap: 18px; align-items: center; min-height: 112px; padding: 0 22px 0 0; isolation: isolate; background: var(--merchant-light); color: var(--merchant-dark-text); }
+.merchant-comodato-header::before, .merchant-comodato-header::after { content: ''; position: absolute; z-index: -1; background: var(--merchant-red-surface); pointer-events: none; }
+.merchant-comodato-header::before { bottom: 0; left: 0; width: 185px; height: 24px; clip-path: polygon(0 0, 35% 0, 100% 100%, 0 100%); }
+.merchant-comodato-header::after { top: 0; right: 0; width: 72px; height: 60px; clip-path: polygon(30% 0, 100% 0, 100% 100%); }
+.merchant-comodato-photo { align-self: stretch; width: 122px; height: 112px; object-fit: cover; }
+.merchant-comodato-copy { display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding-block: 18px; }
+.merchant-comodato-copy h2 { font-size: 15px; font-weight: 900; line-height: 1.25; text-transform: uppercase; }
+.merchant-comodato-copy p { margin-top: 6px; max-width: 390px; font-size: 12px; line-height: 1.45; }
+.merchant-comodato-check { flex-shrink: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); }
+.merchant-comodato-check svg { width: 17px; height: 17px; stroke-width: 3; }
+.merchant-comodato-status { opacity: .75; }
+.merchant-reference .merchant-comodato-button { height: 46px; border-radius: 999px; padding-inline: 18px; gap: 8px; font-size: 11px; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
+.merchant-comodato-button svg { width: 16px; height: 16px; }
+.merchant-comodato-details { border-top: 1px solid color-mix(in oklch, var(--merchant-dark-text) 12%, transparent); }
+.merchant-comodato-details summary { cursor: pointer; padding: 10px 20px; font-size: 11px; font-weight: 700; }
+.merchant-comodato-details .text-gold { color: var(--primary); }
+.merchant-comodato-details .action-tag { color: var(--merchant-dark-text); }
 .merchant-footer { border-top: 1px solid var(--border); }
 .merchant-reference .order-card li { color: var(--foreground); }
 @media (max-width: 639px) {
@@ -1273,8 +1287,12 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
   .merchant-hello { font-size: 15px; }
   .merchant-welcome-slogan { display: none; }
   .merchant-welcome-bottles { width: 35%; opacity: .65; }
-  .merchant-reference .merchant-comodato-header { padding-left: 20px; padding-top: 20px; }
-  .merchant-comodato-photo { display: none; }
+  .merchant-reference .merchant-comodato-header { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 0 14px 16px 0; }
+  .merchant-comodato-photo { display: block; width: 88px; height: 128px; }
+  .merchant-comodato-copy { gap: 8px; padding-block: 14px; }
+  .merchant-comodato-copy h2 { font-size: 13px; }
+  .merchant-comodato-check { width: 22px; height: 22px; }
+  .merchant-reference .merchant-comodato-button { grid-column: 1 / -1; justify-self: stretch; margin-left: 14px; }
   .merchant-section-heading h2 { font-size: 16px; }
   .merchant-reference .quick-action { min-height: 190px; }
 }
