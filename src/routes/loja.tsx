@@ -6,6 +6,7 @@ import { emptyPayments, loadStorePayments } from "@/lib/store-payments";
 import { CATALOG_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
 import HomePhotoCarousel from "@/components/home-photo-carousel";
 import catalogBanner from "@/assets/catalog-banner.png.asset.json";
+import lojaTopo from "@/assets/loja-topo-catalogo.jpg.asset.json";
 import ProductCard from "@/components/product-card";
 import StoreAccessGate from "@/components/store-access-gate";
 import { landingView, type StoreView } from "@/lib/store-access";
@@ -173,6 +174,7 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
     {view === "account" ? <CustomerArea onBack={() => { setView("catalog"); window.scrollTo({ top: 0 }); }} /> : <>
     <section className="bg-foreground text-background">
       <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6">
+        <img src={lojaTopo.url} alt="Loja Coca-Cola Juntos+: catálogo, categorias e produtos em destaque" className="mb-4 w-full rounded-xl border border-border/60" />
         <HomePhotoCarousel photos={catalogPhotos} fallback={catalogBanner.url} label="Fotos do catálogo" full />
         <h1 className="sr-only">Loja Coca-Cola</h1>
       </div>
