@@ -13,7 +13,6 @@ import marcaKuat from "@/assets/loja/marca-kuat.jpg.asset.json";
 import marcaSchweppes from "@/assets/loja/marca-schweppes.jpg.asset.json";
 import marcaDelValle from "@/assets/loja/marca-del-valle.jpg.asset.json";
 import marcaAguas from "@/assets/loja/marca-aguas.jpg.asset.json";
-import catalogBanner from "@/assets/catalog-banner.png.asset.json";
 import juntosLogo from "@/assets/juntos-plus.png.asset.json";
 import bottlesPhoto from "@/assets/merchant-bottles-detail.jpg.asset.json";
 import ProductCard from "@/components/product-card";
@@ -48,7 +47,7 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
     const load = async () => {
       try {
         const gallery = await loadHomeImage(CATALOG_IMAGE_KEY);
-        if (alive) setCatalogPhotos(gallery.images.map(photo => photo.url || catalogBanner.url));
+        if (alive) setCatalogPhotos(gallery.images.map(photo => photo.url));
       } catch { /* Preserve the original catalog photo if refresh fails. */ }
     };
     void load();

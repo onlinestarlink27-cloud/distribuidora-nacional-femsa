@@ -45,7 +45,7 @@ export default function CatalogBanner({ photos, onShop }: { photos: string[]; on
       <button type="button" aria-label="Próxima foto" onClick={() => api?.scrollNext()} className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm hover:bg-black/70 sm:h-10 sm:w-10"><ChevronRight className="h-5 w-5" /></button>
     </>}
     {/* bolinhas reais por cima das desenhadas na arte */}
-    <div className="absolute bottom-[1.5%] left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1.5 sm:gap-2">
+    <div className="absolute bottom-[0.8%] left-[50.3%] flex h-[8%] min-h-5 min-w-[9.5%] -translate-x-1/2 items-center justify-center gap-1.5 rounded-full bg-[#1a1a1a]/90 px-2.5 sm:gap-2">
       {slides.map((_, i) => <button key={i} type="button" aria-label={`Ir para foto ${i + 1}`} aria-current={selected === i ? "true" : undefined} onClick={() => api?.scrollTo(i)} className={`h-2 rounded-full transition-all sm:h-2.5 ${selected === i ? "w-5 bg-[#e41e2b] sm:w-6" : "w-2 bg-white sm:w-2.5"}`} />)}
     </div>
   </div>;
