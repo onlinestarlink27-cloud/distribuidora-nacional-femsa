@@ -223,6 +223,14 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
               <img src={b.img} alt="" className="aspect-[118/104] w-full object-cover transition group-hover:scale-105" />
               <span className="flex min-h-9 items-center justify-center px-1 py-1.5 text-center text-[11px] font-semibold leading-tight text-white sm:text-[13px]">{b.label}</span>
             </button>)}
+            {cats.filter(c => !["Todos", "Refrigerantes", "Sucos e Águas"].includes(c)).map(c => {
+              const product = products.find(p => p.category === c);
+              if (!product) return null;
+              return <button key={c} type="button" aria-pressed={cat === c} onClick={() => { setCat(cat === c ? "Todos" : c); setBrand(""); setSearch(""); goProducts(); }} className={`group flex w-[5.6rem] shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-[#2a2a2a] ring-2 transition hover:-translate-y-1 sm:w-[7.4rem] ${cat === c ? "ring-[#e41e2b] shadow-[0_0_18px_rgba(228,30,43,0.7)]" : "ring-white/10 hover:ring-white/40"}`}>
+                <img src={images[product.image_url] || productImage(product.image_url)} alt="" className="aspect-[118/104] w-full bg-white object-contain p-1 transition group-hover:scale-105" />
+                <span className="flex min-h-9 items-center justify-center px-1 py-1.5 text-center text-[11px] font-semibold leading-tight text-white sm:text-[13px]">{c}</span>
+              </button>;
+            })}
           </div>
           <button type="button" aria-label="Ver mais marcas" onClick={() => scrollBrands(1)} className="absolute -right-1 top-[40%] z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-black shadow hover:bg-white"><ChevronRight className="h-4 w-4" /></button>
         </div>
