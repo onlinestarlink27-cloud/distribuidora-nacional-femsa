@@ -14,6 +14,10 @@ import marcaKuat from "@/assets/loja/marca-kuat.jpg.asset.json";
 import marcaSchweppes from "@/assets/loja/marca-schweppes.jpg.asset.json";
 import marcaDelValle from "@/assets/loja/marca-del-valle.jpg.asset.json";
 import marcaAguas from "@/assets/loja/marca-aguas.jpg.asset.json";
+import tileCervejas from "@/assets/loja/categoria-cervejas.jpg.asset.json";
+import tileChas from "@/assets/loja/categoria-chas.jpg.asset.json";
+import tileIsotonicos from "@/assets/loja/categoria-isotonicos.jpg.asset.json";
+import tileEnergeticos from "@/assets/loja/categoria-energeticos.jpg.asset.json";
 import juntosLogo from "@/assets/juntos-plus.png.asset.json";
 import bottlesPhoto from "@/assets/merchant-bottles-detail.jpg.asset.json";
 import ProductCard from "@/components/product-card";
@@ -36,6 +40,27 @@ const BRANDS = [
   { label: "del Valle", img: marcaDelValle.url, re: /del ?valle/i },
   { label: "Águas e Hidratantes", img: marcaAguas.url, re: /água|agua|crystal|powerade|aquarius|hidrat/i },
 ];
+
+/** Fundo de cada botão de categoria, no mesmo estilo das artes de marca. */
+const CATEGORY_TILE_BG: Record<string, string> = {
+  "Cervejas": "from-[#f6b21b] to-[#8a4b08]",
+  "Chás": "from-[#3fae4a] to-[#12572a]",
+  "Isotônicos": "from-[#28a8e8] to-[#0b4a75]",
+  "Energéticos": "from-[#9ad317] to-[#20360a]",
+  "Equipamentos": "from-[#8d99a6] to-[#2b3440]",
+  "Material de divulgação": "from-[#ee2b36] to-[#7c0c14]",
+};
+
+/** Categorias cuja foto é uma cena real: ocupa o quadrinho inteiro, sem mesclar com o fundo. */
+const CATEGORY_TILE_COVER = new Set(["Equipamentos", "Material de divulgação"]);
+
+/** Quadrinhos prontos, no mesmo estilo das artes de marca. */
+const CATEGORY_TILE_IMG: Record<string, string> = {
+  "Cervejas": tileCervejas.url,
+  "Chás": tileChas.url,
+  "Isotônicos": tileIsotonicos.url,
+  "Energéticos": tileEnergeticos.url,
+};
 
 export default function Loja() {
   return <StoreAccessGate>{justEntered => <StoreCatalog initialView={landingView(justEntered)} />}</StoreAccessGate>;
@@ -227,7 +252,11 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
               const product = products.find(p => p.category === c);
               if (!product) return null;
               return <button key={c} type="button" aria-pressed={cat === c} onClick={() => { setCat(cat === c ? "Todos" : c); setBrand(""); setSearch(""); goProducts(); }} className={`group flex w-[5.6rem] shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-[#2a2a2a] ring-2 transition hover:-translate-y-1 sm:w-[7.4rem] ${cat === c ? "ring-[#e41e2b] shadow-[0_0_18px_rgba(228,30,43,0.7)]" : "ring-white/10 hover:ring-white/40"}`}>
-                <img src={images[product.image_url] || productImage(product.image_url)} alt="" className="aspect-[118/104] w-full bg-white object-contain p-1 transition group-hover:scale-105" />
+                <span className={`flex aspect-[118/104] w-full items-center justify-center overflow-hidden bg-gradient-to-b ${CATEGORY_TILE_BG[c] ?? "from-[#ee2b36] to-[#7c0c14]"}`}>
+                  {CATEGORY_TILE_IMG[c]
+                    ? <img src={CATEGORY_TILE_IMG[c]} alt="" className="h-full w-full object-cover transition group-hover:scale-105" />
+                    : <img src={images[product.image_url] || productImage(product.image_url)} alt="" className={`h-full w-full transition group-hover:scale-105 ${CATEGORY_TILE_COVER.has(c) ? "object-cover" : "object-contain p-1 mix-blend-multiply"}`} />}
+                </span>
                 <span className="flex min-h-9 items-center justify-center px-1 py-1.5 text-center text-[11px] font-semibold leading-tight text-white sm:text-[13px]">{c}</span>
               </button>;
             })}
