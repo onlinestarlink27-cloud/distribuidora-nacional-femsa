@@ -23,3 +23,4 @@
 - Mount homepage fixed actions directly under document.body and size the photo frame with vh fallback plus svh enhancement; this avoids ancestor clipping and keeps mobile browser controls from obscuring the primary actions.
 - Scope the customer reference design under `merchant-reference` and keep existing customer loaders, order cards and validation controls so presentation changes do not alter purchase rules.
 - Keep the Comodato APK in the private `apks/comodato/` namespace and an independent admin-only setting; a session-validating edge function signs only the configured file so existing app downloads remain unchanged.
+- Open the supplied benefits artwork in an accessible dismissible catalog dialog, using its CDN pointer unchanged; keep promotional content separate from customer entitlement and purchase rules.

@@ -6,6 +6,7 @@ import { emptyPayments, loadStorePayments } from "@/lib/store-payments";
 import { CATALOG_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
 import CatalogBanner from "@/components/catalog-banner";
 import headerLogo from "@/assets/loja/juntos-header-logo.png.asset.json";
+import benefitsImage from "@/assets/beneficios-juntos.jpeg.asset.json";
 import marcaCoca from "@/assets/loja/marca-coca-cola.jpg.asset.json";
 import marcaFanta from "@/assets/loja/marca-fanta.jpg.asset.json";
 import marcaSprite from "@/assets/loja/marca-sprite.jpg.asset.json";
@@ -62,6 +63,7 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
   const [cat, setCat] = useState("Todos");
   const [brand, setBrand] = useState("");
   const [helpOpen, setHelpOpen] = useState(false);
+  const [benefitsOpen, setBenefitsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("catalog");
   const [cart, setCart] = useState<Record<string, number>>({});
@@ -180,7 +182,7 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
   const navItems: [string, typeof UserRound, () => void, boolean][] = [
     ["Minha conta", House, openAccount, view === "account"],
     ["Catálogo", Box, goProducts, view === "catalog"],
-    ["Meus benefícios", Gift, () => { openAccount(); window.setTimeout(() => document.getElementById("merchant-summary")?.scrollIntoView({ behavior: "smooth" }), 250); }, false],
+    ["Meus benefícios", Gift, () => setBenefitsOpen(true), benefitsOpen],
     ["Fale conosco", Headset, () => talk(), false],
     ["Ajuda", CircleHelp, () => setHelpOpen(true), false],
   ];
@@ -290,6 +292,16 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
           {gate === "comodato_pending" && <Button type="button" variant="outline" className="h-11 w-full" onClick={() => { setOpen(false); openAccount(); }}><ShieldCheck />Validar meu comodato</Button>}
           <Button onClick={finish} disabled={placing || gate !== "ok"} className="h-11 w-full"><MessageCircle />{placing ? "Registrando pedido…" : canPay && hasPayments ? "Enviar pedido e comprovante" : "Confirmar pedido no WhatsApp"}</Button>
         </>}
+      </DialogContent>
+    </Dialog>
+    <Dialog open={benefitsOpen} onOpenChange={setBenefitsOpen}>
+      <DialogContent className="w-[calc(100%-1rem)] max-w-[1228px] gap-0 overflow-y-auto border-0 bg-transparent p-0 shadow-none max-h-[94dvh] [&>button]:hidden">
+        <DialogTitle className="sr-only">Meus benefícios Juntos+</DialogTitle>
+        <DialogDescription className="sr-only">Conheça os benefícios do Juntos+: freezers expositores, mesas com cadeiras, banner promocional e fachada para seu comércio.</DialogDescription>
+        <div className="relative">
+          <img src={benefitsImage.url} alt="Conheça os benefícios do Juntos+: freezer expositor de 1 porta, freezer expositor de 2 portas, 4 mesas com cadeiras, banner promocional e fachada para seu comércio. Parceria de longo prazo, mais vendas para seu negócio, suporte e acompanhamento e qualidade Coca-Cola no seu comércio. Juntos+, crescendo juntos!" className="block h-auto w-full" />
+          <button type="button" aria-label="Fechar benefícios" onClick={() => setBenefitsOpen(false)} className="absolute right-[7.4%] top-[3.5%] h-[7%] w-[5%] min-h-8 min-w-8 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
+        </div>
       </DialogContent>
     </Dialog>
     <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
