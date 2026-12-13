@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, ChevronRight, CircleDollarSign, Clock, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, ArrowUpRight, MessageCircle, Award, Wifi, LockKeyhole } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { emptyPayments, loadStorePayments, type StorePayments } from "@/lib/store-payments";
+import { ShieldCheck, ArrowLeft, CalendarClock, CalendarCheck, Check, ChevronDown, ChevronRight, CircleDollarSign, Clock, MessageSquareText, Package, PackageCheck, Receipt, RefreshCw, ShoppingBag, Store, Truck, X, ArrowUpRight, MessageCircle, Award, Wifi, LockKeyhole, CreditCard, Copy, Barcode, QrCode } from "lucide-react";
 import merchantBottles from "@/assets/merchant-bottles-detail.jpg.asset.json";
 import merchantCan from "@/assets/merchant-can-detail.jpg.asset.json";
 import merchantSupport from "@/assets/merchant-support-detail.jpg.asset.json";
@@ -11,7 +13,7 @@ import ComodatoDownload from "@/components/comodato-download";
 import { ACTIVATION_MINIMUM, isFirstPurchase } from "@/lib/activation";
 import { formatPrice } from "@/lib/products";
 import { loadCustomerArea, loadCustomerImages, type CustomerArea as Area, type CustomerOrder } from "@/lib/store-orders";
-import { ORDER_STATUS_LABEL, PAYMENT_STATUS_LABEL, customerTier, formatDateTime, formatDay, isOpenOrder, summarizeOrders, type OrderStatus } from "@/lib/order-summary";
+import { ORDER_STATUS_LABEL, PAYMENT_STATUS_LABEL, canPayOrder, customerTier, formatDateTime, formatDay, isOpenOrder, summarizeOrders, type OrderStatus } from "@/lib/order-summary";
 
 const STEPS: { status: OrderStatus; label: string; icon: typeof Check }[] = [
   { status: "recebido", label: "Recebido", icon: Receipt },
@@ -65,7 +67,44 @@ function DeliveryLine({ order }: { order: CustomerOrder }) {
   return <p className="flex items-center gap-2 text-sm text-muted-foreground"><Clock className="h-4 w-4" />Data de entrega a definir pela distribuidora</p>;
 }
 
-function OrderCard({ order }: { order: CustomerOrder }) {
+function PayOrderDialog({ order, payments, phone, error, onClose }: { order: CustomerOrder; payments: StorePayments | null; phone: string; error: string; onClose: () => void }) {
+  const [copied, setCopied] = useState("");
+  const [copyError, setCopyError] = useState("");
+  async function copy(value: string, which: string) {
+    try { await navigator.clipboard.writeText(value); setCopied(which); setCopyError(""); }
+    catch { setCopyError("Não foi possível copiar. Selecione o texto e copie manualmente."); }
+  }
+  const hasPayments = !!payments && !!(payments.pixCode || payments.boletoUrl || payments.boletoCode);
+  const digits = phone.replace(/\D/g, "");
+  const receiptMsg = `Olá! Segue o comprovante de pagamento do pedido nº ${order.order_number}, no valor de ${formatPrice(order.total)}.`;
+  return <Dialog open onOpenChange={open => { if (!open) onClose(); }}>
+    <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl p-0">
+      <div className="bg-primary px-5 py-5 text-primary-foreground">
+        <DialogTitle className="text-xs font-bold uppercase tracking-[0.16em] text-primary-foreground/80">Pagar pedido #{order.order_number}</DialogTitle>
+        <p className="mt-1 text-3xl font-black tracking-tight">{formatPrice(order.total)}</p>
+        <DialogDescription className="mt-1 text-sm text-primary-foreground/85">{order.item_count} {order.item_count === 1 ? "fardo" : "fardos"} · {order.items.length} {order.items.length === 1 ? "produto" : "produtos"}</DialogDescription>
+      </div>
+      <div className="space-y-3 px-5 py-5">
+        {!payments && !error && <div className="h-24 animate-pulse rounded-xl bg-muted motion-reduce:animate-none" />}
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        {payments && !hasPayments && <p className="rounded-xl border border-border px-3 py-2 text-sm text-muted-foreground">A distribuidora ainda não cadastrou as formas de pagamento. Solicite os dados pelo WhatsApp.</p>}
+        {payments?.pixCode && <div className="rounded-xl border border-border p-3">
+          <div className="flex items-center justify-between gap-2"><strong className="flex items-center gap-2 text-sm"><QrCode className="h-4 w-4 text-primary" />Pix copia e cola</strong><Button size="sm" onClick={() => copy(payments.pixCode, "code")}><Copy />{copied === "code" ? "Copiado" : "Copiar código"}</Button></div>
+          <p className="mt-2 max-h-20 overflow-y-auto break-all text-xs text-muted-foreground">{payments.pixCode}</p>
+          <p className="mt-1 text-xs text-muted-foreground">Cole no aplicativo do seu banco e confira o valor de {formatPrice(order.total)}.</p>
+        </div>}
+        {payments?.boletoCode && <div className="rounded-xl border border-border p-3"><div className="flex items-center justify-between gap-2"><strong className="flex items-center gap-2 text-sm"><Barcode className="h-4 w-4 text-primary" />Código do boleto</strong><Button size="sm" variant="outline" onClick={() => copy(payments.boletoCode, "boleto")}><Copy />{copied === "boleto" ? "Copiado" : "Copiar código"}</Button></div><p className="mt-2 break-all font-mono text-xs">{payments.boletoCode}</p><p className="mt-1 text-xs text-muted-foreground">Cole no aplicativo do seu banco, na opção pagar boleto.</p></div>}
+        {payments?.boletoUrl && <Button asChild variant="outline" className="w-full"><a href={payments.boletoUrl} target="_blank" rel="noopener noreferrer"><Barcode />Abrir boleto<ArrowUpRight /></a></Button>}
+        {payments?.instructions && <p className="whitespace-pre-wrap break-words rounded-lg bg-muted px-3 py-2 text-sm">{payments.instructions}</p>}
+        {copyError && <p role="alert" className="text-sm text-destructive">{copyError}</p>}
+        <p className="text-xs leading-5 text-muted-foreground">Confira o beneficiário e o valor antes de pagar. O site não confirma o pagamento automaticamente. Depois de pagar, envie o comprovante para a distribuidora confirmar.</p>
+        {digits && <Button asChild className="h-11 w-full"><a href={`https://wa.me/${digits}?text=${encodeURIComponent(receiptMsg)}`} target="_blank" rel="noopener noreferrer"><MessageCircle />Enviar comprovante no WhatsApp</a></Button>}
+      </div>
+    </DialogContent>
+  </Dialog>;
+}
+
+function OrderCard({ order, onPay }: { order: CustomerOrder; onPay: () => void }) {
   const [open, setOpen] = useState(false);
   return <article className="order-card relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
     <span aria-hidden className={`absolute inset-y-0 left-0 w-1 ${order.status === "entregue" ? "bg-success" : order.status === "cancelado" ? "bg-border" : "bg-primary"}`} />
@@ -100,6 +139,7 @@ function OrderCard({ order }: { order: CustomerOrder }) {
         <div className="flex justify-between"><dt className="text-muted-foreground">Entrega</dt><dd>A combinar</dd></div>
         <div className="flex items-baseline justify-between border-t border-dashed border-border pt-2"><dt className="font-bold">Total</dt><dd className="text-xl font-black tabular-nums">{formatPrice(order.total)}</dd></div>
       </dl>
+      {canPayOrder(order) && <Button onClick={onPay} aria-label={`Pagar pedido ${order.order_number}, ${formatPrice(order.total)}`} className="customer-primary-button mt-4 h-12 w-full rounded-xl px-5 text-sm font-black uppercase tracking-wide"><CreditCard />Pagar pedido<ChevronRight /></Button>}
     </div>
   </article>;
 }
@@ -110,6 +150,16 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   const [error, setError] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [phone, setPhone] = useState("");
+  const [paying, setPaying] = useState<CustomerOrder | null>(null);
+  const [payments, setPayments] = useState<StorePayments | null>(null);
+  const [payError, setPayError] = useState("");
+
+  function openPay(order: CustomerOrder) {
+    setPaying(order);
+    if (payments) return;
+    setPayError("");
+    loadStorePayments().then(setPayments).catch(() => { setPayments({ ...emptyPayments }); setPayError("Não foi possível carregar os dados de pagamento. Tente novamente."); });
+  }
 
   async function load() {
     setLoading(true); setError("");
@@ -254,9 +304,10 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
             <Button className="customer-primary-button mt-4 h-13 rounded-xl px-7 text-base font-black" onClick={onBack}><ShoppingBag />Fazer meu primeiro pedido<ChevronRight /></Button>
           </>}
         </div>}
-        {shown.map(o => <OrderCard key={o.id} order={o} />)}
+        {shown.map(o => <OrderCard key={o.id} order={o} onPay={() => openPay(o)} />)}
       </div>
     </div>
+    {paying && <PayOrderDialog order={paying} payments={payments} phone={phone} error={payError} onClose={() => setPaying(null)} />}
     <footer className="merchant-footer merchant-width mt-8 flex flex-wrap items-center justify-between gap-5 py-5"><div className="flex items-center gap-4"><img src={cokeLogo.url} alt="Coca-Cola" className="merchant-coke-logo" /><span className="merchant-juntos">Juntos<span>+</span></span></div><span className="flex items-center gap-2 text-xs"><ShieldCheck className="h-6 w-6" />Acesso protegido</span><span className="flex items-center gap-2 text-xs"><Store className="h-6 w-6" />Parceria com seu comércio</span></footer>
   </div>;
 }
