@@ -192,7 +192,6 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   }, [orders]);
   const peak = Math.max(1, ...months.map(m => m.total));
 
-  const firstName = area?.customer_name.trim().split(/\s+/)[0] ?? "";
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
   const memberSince = area ? new Date(area.customer_since).toLocaleDateString("pt-BR", { month: "2-digit", year: "2-digit" }) : "";
@@ -201,18 +200,6 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
   const supportDigits = phone.replace(/\D/g, "");
 
   return <div className="customer-dark merchant-reference pb-12">
-    <header className="merchant-brandbar">
-      <div className="merchant-width flex flex-wrap items-center justify-between gap-4 py-4">
-        <div className="flex items-center gap-4"><img src={cokeLogo.url} alt="Coca-Cola" className="merchant-coke-logo" /><span className="merchant-brand-divider" /><span className="merchant-juntos">Juntos<span>+</span></span><span className="merchant-brand-caption hidden md:block">Mais vantagens<br />para o seu comércio</span></div>
-        <span className="merchant-account-label"><Store className="h-5 w-5" /><span><strong>Olá, {firstName || "lojista"}</strong><small>Área do comerciante</small></span></span>
-      </div>
-    </header>
-    <nav className="merchant-nav" aria-label="Área do cliente"><div className="merchant-width flex gap-2 overflow-x-auto py-2">
-      <Button size="sm" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><Store />Minha conta</Button>
-      <Button size="sm" variant="ghost" onClick={() => document.getElementById("merchant-summary")?.scrollIntoView({ behavior: "smooth" })}><Award />Meu nível</Button>
-      <Button size="sm" variant="ghost" onClick={() => document.getElementById("merchant-history")?.scrollIntoView({ behavior: "smooth" })}><Receipt />Meus pedidos</Button>
-      <Button size="sm" variant="ghost" onClick={onBack}><ShoppingBag />Catálogo</Button>
-    </div></nav>
     <section className="merchant-welcome">
       <img src={images.background || merchantBottles.url} onError={event => { if (event.currentTarget.getAttribute("src") !== merchantBottles.url) event.currentTarget.src = merchantBottles.url; }} alt="" aria-hidden className={images.background ? "merchant-welcome-custom" : "merchant-welcome-bottles"} />
       <div className="merchant-width merchant-welcome-inner">
