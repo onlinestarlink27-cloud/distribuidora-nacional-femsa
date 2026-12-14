@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { packUnits, PRODUCT_CATEGORIES, formatPrice, productImage, resolveProductImages, type Product } from "@/lib/products";
+import { packUnits, PRODUCT_CATEGORIES, formatPrice, isProductAvailable, productImage, resolveProductImages, type Product } from "@/lib/products";
 
 import { Button } from "@/components/ui/button";
 import { isWebUrl } from "@/lib/store-payments";
@@ -43,7 +43,7 @@ export default function ProductsManager() {
   }, []);
 
   const edit = (p: Product) => {
-    setF({ id: p.id, name: p.name, category: p.category, description: p.description, price: p.price == null ? "" : String(p.price), image_url: p.image_url, sort_order: String(p.sort_order), active: p.active, units: p.units_per_pack ? String(p.units_per_pack) : "" });
+    setF({ id: p.id, name: p.name, category: p.category, description: p.description, price: isProductAvailable(p) ? String(p.price) : "", image_url: p.image_url, sort_order: String(p.sort_order), active: p.active, units: p.units_per_pack ? String(p.units_per_pack) : "" });
     setFile(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -54,7 +54,7 @@ export default function ProductsManager() {
     try {
       if (!f.name.trim()) throw new Error("Informe o nome do produto.");
       const parsedPrice = f.price.trim() === "" ? null : Number(f.price.replace(",", "."));
-      if (parsedPrice !== null && (!Number.isFinite(parsedPrice) || parsedPrice < 0)) throw new Error("Informe um preço válido, igual ou maior que zero.");
+      if (parsedPrice !== null && (!Number.isFinite(parsedPrice) || parsedPrice <= 0)) throw new Error("Informe um preço maior que zero ou deixe vazio para indisponível.");
       let image_url = f.image_url;
       if (!file && image_url && !image_url.startsWith("asset:") && !image_url.startsWith("storage:") && !isWebUrl(image_url)) throw new Error("Informe uma URL de imagem começando com https:// ou http://.");
       if (file) {
@@ -88,7 +88,7 @@ export default function ProductsManager() {
   const savePrice = async (p: Product) => {
     const raw = (prices[p.id] ?? "").trim();
     const price = raw === "" ? null : Number(raw.includes(",") ? raw.replace(/\./g, "").replace(",", ".") : raw);
-    if (price !== null && (!Number.isFinite(price) || price < 0)) { setErr(`Preço inválido em ${p.name}.`); return; }
+    if (price !== null && (!Number.isFinite(price) || price <= 0)) { setErr(`Preço inválido em ${p.name}: informe um valor maior que zero ou deixe vazio.`); return; }
     setErr(""); setMsg("");
     const { error } = await supabase.from("products").update({ price }).eq("id", p.id);
     if (error) { setErr(error.message); return; }
@@ -123,7 +123,7 @@ export default function ProductsManager() {
             </select>
           </div>
           <div className="sm:col-span-2"><label htmlFor="product-description" className="panel-label">Descrição</label><input id="product-description" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className="panel-input" /></div>
-          <div><label htmlFor="product-price" className="panel-label">Preço (R$) — deixe vazio para ocultar</label><input id="product-price" inputMode="decimal" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} className="panel-input" placeholder="Ex: 39,90" /></div>
+          <div><label htmlFor="product-price" className="panel-label">Preço (R$) — deixe vazio para indisponível</label><input id="product-price" inputMode="decimal" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} className="panel-input" placeholder="Ex: 39,90" /></div>
           <div><label htmlFor="product-units" className="panel-label">Unidades por fardo (preço por unidade)</label><input id="product-units" type="number" min={1} value={f.units} onChange={(e) => setF({ ...f, units: e.target.value })} className="panel-input" placeholder="Ex: 12" /></div>
           <div><label htmlFor="product-order" className="panel-label">Ordem de exibição</label><input id="product-order" type="number" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: e.target.value })} className="panel-input" /></div>
           <div className="sm:col-span-2">
@@ -149,7 +149,7 @@ export default function ProductsManager() {
 
       <section className="panel-card accent-sky panel-in">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="panel-title text-lg">Produtos ({list.length}) · <span className="text-sm font-semibold text-muted-foreground">{list.filter(p => p.price == null).length} sem preço</span></h2>
+          <h2 className="panel-title text-lg">Produtos ({list.length}) · <span className="text-sm font-semibold text-muted-foreground">{list.filter(p => !isProductAvailable(p)).length} sem preço</span></h2>
           <div className="flex flex-wrap gap-2">
             <input aria-label="Buscar produto" placeholder="Buscar produto…" value={q} onChange={e => setQ(e.target.value)} className="panel-input w-48" />
             <label className="flex items-center gap-2 text-sm text-primary-foreground"><input type="checkbox" checked={onlyNoPrice} onChange={e => setOnlyNoPrice(e.target.checked)} className="h-4 w-4 accent-red-600" />Só sem preço</label>
@@ -160,21 +160,21 @@ export default function ProductsManager() {
         </div>
         <div className="mt-4 space-y-6">
           {cats.filter(c => cat === "Todas" || c === cat).map(c => {
-            const items = list.filter(p => p.category === c && (!onlyNoPrice || p.price == null) && p.name.toLowerCase().includes(q.toLowerCase()));
+            const items = list.filter(p => p.category === c && (!onlyNoPrice || !isProductAvailable(p)) && p.name.toLowerCase().includes(q.toLowerCase()));
             if (!items.length) return null;
             return <div key={c}>
-              <h3 className="mb-2 flex items-center justify-between border-b border-border pb-1 text-sm font-black uppercase tracking-wider text-primary-foreground">{c}<span className="text-xs font-semibold normal-case text-muted-foreground">{items.length} itens · {items.filter(p => p.price == null).length} sem preço</span></h3>
+              <h3 className="mb-2 flex items-center justify-between border-b border-border pb-1 text-sm font-black uppercase tracking-wider text-primary-foreground">{c}<span className="text-xs font-semibold normal-case text-muted-foreground">{items.length} itens · {items.filter(p => !isProductAvailable(p)).length} sem preço</span></h3>
               <div className="space-y-2">{items.map(p => (
                 <div key={p.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted/10 p-2">
                   <img src={images[p.image_url] ?? productImage(p.image_url)} alt="" className="h-14 w-14 rounded-lg bg-card object-contain" />
                   <div className="min-w-[140px] flex-1">
                     <p className="text-sm font-bold text-primary-foreground">{p.name} {!p.active && <span className="text-xs text-muted-foreground">(oculto)</span>}</p>
                     <p className="panel-muted text-xs">{p.description && !p.description.startsWith("Embalagem da referência") ? p.description : "Sem descrição"}</p>
-                    <p className={`mt-0.5 text-xs font-bold ${p.price == null ? "text-warning" : "text-success"}`}>{p.price == null ? "Sem preço — indisponível na loja" : `À venda · ${formatPrice(p.price)}`}</p>
+                    <p className={`mt-0.5 text-xs font-bold ${!isProductAvailable(p) ? "text-warning" : "text-success"}`}>{!isProductAvailable(p) ? "Sem preço — indisponível na loja" : `À venda · ${formatPrice(p.price)}`}</p>
                   </div>
                   <form onSubmit={e => { e.preventDefault(); void savePrice(p); }} className="flex items-center gap-1">
                     <span className="text-xs text-muted-foreground">R$</span>
-                    <input aria-label={`Preço de ${p.name}`} inputMode="decimal" placeholder="0,00" value={prices[p.id] ?? (p.price == null ? "" : String(p.price).replace(".", ","))} onChange={e => setPrices({ ...prices, [p.id]: e.target.value })} className="panel-input w-24" />
+                    <input aria-label={`Preço de ${p.name}`} inputMode="decimal" placeholder="39,90" value={prices[p.id] ?? (isProductAvailable(p) ? String(p.price).replace(".", ",") : "")} onChange={e => setPrices({ ...prices, [p.id]: e.target.value })} className="panel-input w-24" />
                     <Button type="submit" size="sm" className="panel-btn">Salvar</Button>
                   </form>
                   <Button aria-label={`Editar ${p.name}`} title="Editar" size="icon" variant="ghost" onClick={() => edit(p)} className="panel-btn-ghost"><Pencil /></Button>

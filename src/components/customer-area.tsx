@@ -176,7 +176,7 @@ export default function CustomerArea({ onBack }: { onBack: () => void }) {
     supabase.from("site_settings").select("value").eq("key", "whatsapp_phone").maybeSingle().then(({ data }) => { if (data?.value) setPhone(data.value); });
   }, []);
 
-  const orders = area?.orders ?? [];
+  const orders = useMemo(() => area?.orders ?? [], [area]);
   const stats = useMemo(() => summarizeOrders(orders), [orders]);
   const shown = orders.filter(o => filter === "all" || (filter === "open" ? isOpenOrder(o) : filter === "delivered" ? o.status === "entregue" : o.status === "cancelado"));
   const since = area ? new Date(area.customer_since).toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) : "";

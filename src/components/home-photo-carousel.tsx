@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ export default function HomePhotoCarousel({ photos, fallback, label = "Fotos da 
   const [interacting, setInteracting] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [ratio, setRatio] = useState(0.8);
-  const images = photos.length ? photos : [fallback];
+  const images = useMemo(() => photos.length ? photos : [fallback], [photos, fallback]);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");

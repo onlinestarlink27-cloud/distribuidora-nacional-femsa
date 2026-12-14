@@ -3,6 +3,7 @@
 - [x] Recriar o visual pela foto enviada: cabeçalho vermelho Juntos+, fundo escuro, imagens nos atalhos e pedidos preservados; código real, celular, computador e abertura do catálogo conferidos.
 
 # Loja
+- [x] Corrigir produtos com preço zero que apareciam à venda, bloquear fechamento com item indisponível sem impedir sua remoção, alinhar o cadastro de preços no admin e atualizar os testes antigos do catálogo; páginas públicas, filtros, carrinho e janelas conferidos no computador e celular.
 - [x] Trocar o ícone de balão de conversa do atalho "Falar com a distribuidora" na área do cliente pelo logo oficial do WhatsApp (branco sobre o quadrado verde); conferido no computador e no celular com código real.
 - [x] Área do cliente mais realista e profissional: topo grafite, quadros brancos, vermelho nas ações, dourado só nos níveis e botões com número, explicação, seta e profundidade; computador, celular, catálogo, filtros, atualização e pedido conferidos sem erros.
 - [x] Comodato: tirei "Aplicativo para Android"; admin valida o comodato por cliente (Códigos de compra); validado some o bloco da área dele e libera a compra de ativação (pedido mínimo R$ 200,00 no primeiro pedido; sem validação não fecha pedido). Conferido na tela com cliente de teste (apagado) e no servidor.

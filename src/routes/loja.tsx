@@ -153,12 +153,12 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
   const items = products.filter(p => cart[p.id]);
   const totalQty = items.reduce((s, p) => s + cart[p.id], 0);
   const total = items.reduce((s, p) => s + (p.price ?? 0) * cart[p.id], 0);
-  const needsQuote = items.some(p => p.price == null);
+  const needsQuote = items.some(p => !isProductAvailable(p));
   const canPay = items.length > 0 && !needsQuote && total > 0;
   const hasPayments = payments.pixCode || payments.boletoUrl || payments.boletoCode;
   const add = (id: string, delta: number) => setCart(c => {
     const product = products.find(p => p.id === id);
-    if (product && !isProductAvailable(product)) return c;
+    if (product && !isProductAvailable(product) && delta > 0) return c;
     const next = { ...c }; const n = Math.max(0, (c[id] ?? 0) + delta);
     if (n === 0) delete next[id]; else next[id] = n;
     return next;
@@ -174,6 +174,7 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
     : gate === "below_minimum" ? `Sua primeira compra é a compra de ativação: o pedido precisa ter no mínimo ${formatPrice(ACTIVATION_MINIMUM)}. Faltam ${formatPrice(ACTIVATION_MINIMUM - total)}.` : "";
   const finish = async () => {
     if (!items.length || placing) return;
+    if (needsQuote) { setPaymentError("Um produto do pedido ficou indisponível. Remova-o do carrinho para continuar."); return; }
     if (gate !== "ok") { setPaymentError(gateMessage); return; }
     if (!phone.replace(/\D/g, "")) { setPaymentError("Contato indisponível no momento."); return; }
     setPlacing(true); setPaymentError("");
@@ -325,9 +326,9 @@ function StoreCatalog({ initialView }: { initialView: StoreView }) {
             {payments.instructions && <p className="whitespace-pre-wrap break-words text-sm">{payments.instructions}</p>}
           </section>}
           {!paymentError && (!canPay || !hasPayments) && <p className="text-xs text-muted-foreground">{needsQuote ? "Confirme o preço pelo WhatsApp para receber os dados de pagamento." : "Solicite os dados de pagamento pelo WhatsApp."}</p>}
-          {(paymentError || gateMessage) && <p role="alert" className="text-sm text-destructive">{paymentError || gateMessage}</p>}
+          {(paymentError || needsQuote || gateMessage) && <p role="alert" className="text-sm text-destructive">{paymentError || (needsQuote ? "Um produto do pedido ficou indisponível. Remova-o do carrinho para continuar." : gateMessage)}</p>}
           {gate === "comodato_pending" && <Button type="button" variant="outline" className="h-11 w-full" onClick={() => { setOpen(false); openAccount(); }}><ShieldCheck />Validar meu comodato</Button>}
-          <Button onClick={finish} disabled={placing || gate !== "ok"} className="h-11 w-full"><MessageCircle />{placing ? "Registrando pedido…" : canPay && hasPayments ? "Enviar pedido e comprovante" : "Confirmar pedido no WhatsApp"}</Button>
+          <Button onClick={finish} disabled={placing || needsQuote || gate !== "ok"} className="h-11 w-full"><MessageCircle />{placing ? "Registrando pedido…" : canPay && hasPayments ? "Enviar pedido e comprovante" : "Confirmar pedido no WhatsApp"}</Button>
         </>}
       </DialogContent>
     </Dialog>
