@@ -4,9 +4,7 @@ import {
   createRouter,
   Outlet,
   Link,
-  useRouterState,
 } from "@tanstack/react-router";
-import { cn } from "@/lib/utils";
 import Index from "./routes/index";
 import Admin from "./routes/admin";
 import TenantPage from "./routes/tenant";
@@ -30,10 +28,8 @@ function NotFound() {
 }
 
 function RootFooter() {
-  // The home page floats a fixed action dock at the bottom, so its footer needs room.
-  const isHome = useRouterState({ select: (s) => s.location.pathname === "/" });
   return (
-    <footer className={cn("relative z-40 border-t border-border bg-card px-4 pt-3 text-center text-xs text-muted-foreground", isHome ? "pb-28" : "pb-3")}>
+    <footer className="relative z-40 border-t border-border bg-card px-4 py-3 text-center text-xs text-muted-foreground">
       <Link to="/privacidade" className="underline">Política de privacidade</Link>
     </footer>
   );

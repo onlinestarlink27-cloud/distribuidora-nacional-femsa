@@ -20,7 +20,7 @@
 - Keep WhatsApp checkout independent of advertising integrations so removing tracking never interrupts order handoff.
 - Keep catalog and homepage galleries in separate allowlisted settings, sharing the photo manager and server-selected signing helper so editing one gallery never changes the other.
 - Generate store customer codes only through admin-authorized server functions; validate opaque expiring access sessions server-side before showing the store and handing off orders. Catalog data remains public, while codes and session records are private.
-- Mount homepage fixed actions directly under document.body and size the photo frame with vh fallback plus svh enhancement; this avoids ancestor clipping and keeps mobile browser controls from obscuring the primary actions.
+- Scope the homepage reference design under `home-premium`; keep the admin-selected photos in the hero and use real header, registration, catalog, customer-area and WhatsApp links instead of a static reference image.
 - Scope the customer reference design under `merchant-reference` and keep existing customer loaders, order cards and validation controls so presentation changes do not alter purchase rules.
 - Keep the Comodato APK in the private `apks/comodato/` namespace and an independent admin-only setting; a session-validating edge function signs only the configured file so existing app downloads remain unchanged.
 - Open the supplied benefits artwork in an accessible dismissible catalog dialog, using its CDN pointer unchanged; keep promotional content separate from customer entitlement and purchase rules.
