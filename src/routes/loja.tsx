@@ -63,7 +63,8 @@ const CATEGORY_TILE_IMG: Record<string, string> = {
 };
 
 export default function Loja() {
-  return <StoreAccessGate>{justEntered => <StoreCatalog initialView={landingView(justEntered)} />}</StoreAccessGate>;
+  const requestedView: StoreView = new URLSearchParams(window.location.search).get("area") === "cliente" ? "account" : "catalog";
+  return <StoreAccessGate>{justEntered => <StoreCatalog initialView={landingView(justEntered) === "account" ? "account" : requestedView} />}</StoreAccessGate>;
 }
 
 function StoreCatalog({ initialView }: { initialView: StoreView }) {
