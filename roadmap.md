@@ -1,4 +1,6 @@
 # Página inicial
+- [ ] Concluir a abertura da arte original em Meus Benefícios e conferir no computador e celular.
+- [ ] Colocar a imagem enviada no cadastro — aguardando confirmação se aparece no formulário inteiro ou apenas na categoria.
 - [x] Reproduzir a referência enviada com cabeçalho, banner fotográfico, benefícios, três etapas e rodapé; cadastro, catálogo, área do cliente, WhatsApp e menu móvel testados, sem alterar as regras da loja.
 
 # Área do cliente

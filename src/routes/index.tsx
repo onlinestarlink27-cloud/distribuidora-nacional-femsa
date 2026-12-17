@@ -23,6 +23,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useMobileFullscreen } from "@/hooks/use-mobile-fullscreen";
 import { HOME_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
 import HomePhotoCarousel from "@/components/home-photo-carousel";
+import benefitsImage from "@/assets/beneficios-home.jpeg.asset.json";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 type IndexProps = {
   tenantPhone?: string;
@@ -48,6 +50,7 @@ const STEPS = [
 export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProps = {}) {
   useMobileFullscreen();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [benefitsOpen, setBenefitsOpen] = useState(false);
   const [phone, setPhone] = useState<string>(tenantPhone ?? "5583991296874");
   const [homePhotos, setHomePhotos] = useState<string[]>([]);
 
@@ -104,7 +107,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
 
           <nav id="home-navigation" className={`home-reference-nav${menuOpen ? " is-open" : ""}`} aria-label="Navegação principal">
             <a href="#top" className="is-current" onClick={closeMenu}><House />Início</a>
-            <a href="#beneficios" onClick={closeMenu}><Gift />Meus Benefícios</a>
+            <a href="#beneficios" aria-haspopup="dialog" onClick={event => { event.preventDefault(); closeMenu(); setBenefitsOpen(true); }}><Gift />Meus Benefícios</a>
             <a href="/loja" onClick={closeMenu}><BookOpen />Catálogo</a>
             <a href="/loja?area=cliente" onClick={closeMenu}><UserRound />Área do Cliente</a>
             <a href={whats} target="_blank" rel="noopener noreferrer" onClick={closeMenu}><MessageCircle />Fale Conosco</a>
@@ -160,6 +163,16 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
           <a href="/loja" className="home-reference-catalog"><BookOpen />Ver Catálogo<ArrowRight /></a>
         </div>
       </footer>
+      <Dialog open={benefitsOpen} onOpenChange={setBenefitsOpen}>
+        <DialogContent className="w-[calc(100%-1rem)] max-w-[1228px] gap-0 overflow-y-auto border-0 bg-transparent p-0 shadow-none max-h-[94dvh] [&>button]:hidden">
+          <DialogTitle className="sr-only">Meus benefícios Juntos+</DialogTitle>
+          <DialogDescription className="sr-only">Conheça os benefícios do Juntos+: freezers expositores, mesas com cadeiras, banner promocional e fachada para seu comércio.</DialogDescription>
+          <div className="relative">
+            <img src={benefitsImage.url} alt="Conheça os benefícios do Juntos+" className="block h-auto w-full" />
+            <button type="button" aria-label="Fechar benefícios" onClick={() => setBenefitsOpen(false)} className="absolute right-[7.4%] top-[3.5%] h-[7%] w-[5%] min-h-8 min-w-8 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
+          </div>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }
