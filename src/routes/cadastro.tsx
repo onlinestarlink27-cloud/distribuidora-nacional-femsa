@@ -268,7 +268,7 @@ export default function Cadastro() {
     return (
       <main className="cadastro-success-page">
         <div className="cadastro-success-artwork">
-          <img src={cadastroSuccess.url} alt="Cadastro realizado com sucesso! Seu cadastro está em análise. Esse processo costuma levar até 1 dia útil." />
+          <img src={cadastroSuccess.url} width={768} height={1152} alt="Cadastro realizado com sucesso! Seu cadastro está em análise. Esse processo costuma levar até 1 dia útil." />
           <h1 className="sr-only">Cadastro realizado com sucesso!</h1>
           <dl className="cadastro-success-data">
             {[
@@ -290,7 +290,7 @@ export default function Cadastro() {
   return (
     <main className="cadastro-artwork-page">
       <form onSubmit={submit} className="cadastro-artwork-form" aria-label="Cadastro do estabelecimento">
-        <img src={cadastroArtwork.url} alt="" className="cadastro-artwork-image" />
+        <img src={cadastroArtwork.url} width={1024} height={1536} alt="" className="cadastro-artwork-image" />
         <h1 className="sr-only">Cadastre seu estabelecimento</h1>
         {FIELDS.map(f => <input key={f.k} id={`f-${f.k}`} aria-label={f.label}
           className={`cadastro-artwork-field${f.wide ? " cadastro-artwork-wide" : ""}`}
