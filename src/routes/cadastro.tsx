@@ -34,6 +34,29 @@ export default function Cadastro() {
 
   const [form, setForm] = useState<Form>(EMPTY);
   const [category, setCategory] = useState("");
+  const [categoryOpen, setCategoryOpen] = useState(false);
+  const categoryTrigger = useRef<HTMLButtonElement>(null);
+  const categoryOptions = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!categoryOpen) return;
+    function dismiss(event: PointerEvent) {
+      const target = event.target as Node;
+      if (!categoryTrigger.current?.contains(target) && !categoryOptions.current?.contains(target)) setCategoryOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setCategoryOpen(false);
+        categoryTrigger.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [categoryOpen]);
   const [tenantId, setTenantId] = useState<string | null>(null);
   const [tenantName, setTenantName] = useState<string | null>(null);
   const [phoneWhats, setPhoneWhats] = useState<string>("5583991296874");
@@ -280,16 +303,17 @@ export default function Cadastro() {
           required inputMode={f.numeric ? "tel" : undefined} maxLength={200}
           disabled={saving} placeholder={f.placeholder} value={form[f.k]}
           onChange={e => change(f.k, e.target.value)} />)}
-        <button type="button" className={`cadastro-artwork-category${category ? " has-value" : ""}`}
-          aria-label="Categoria" aria-expanded={true} aria-controls="cadastro-categories"
-          disabled={saving} onClick={() => document.getElementById("cadastro-categories")?.querySelector("button")?.focus()}>
-          <span className={category ? "" : "sr-only"}>{category || "Selecione a categoria"}</span>
+        <div className="cadastro-artwork-category-mask" aria-hidden="true" />
+        <button ref={categoryTrigger} type="button" className="cadastro-artwork-category has-value"
+          aria-label="Categoria" aria-expanded={categoryOpen} aria-controls={categoryOpen ? "cadastro-categories" : undefined}
+          disabled={saving} onClick={() => setCategoryOpen(open => !open)}>
+          <span>{category || "Selecione a categoria"}</span>
         </button>
-        <div id="cadastro-categories" className="cadastro-artwork-options" role="group" aria-label="Categorias do estabelecimento">
+        {categoryOpen && <div ref={categoryOptions} id="cadastro-categories" className="cadastro-artwork-options" role="group" aria-label="Categorias do estabelecimento">
           {CATEGORIES.map((name, i) => <button key={name} type="button" aria-pressed={category === name}
             aria-label={name} style={{ top: `${i * 20}%` }} disabled={saving}
-            onClick={() => setCategory(name)}><span className="sr-only">{name}</span></button>)}
-        </div>
+            onClick={() => { setCategory(name); setCategoryOpen(false); categoryTrigger.current?.focus(); }}><span>{["🍺", "🥖", "🛒", "🛒", "▣"][i]}</span> {name}</button>)}
+        </div>}
         <label htmlFor="facade-photo" className="sr-only">Foto de frente do estabelecimento (opcional)</label>
         <input ref={photoInput} id="facade-photo" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only"
           onChange={e => choosePhoto(e.target.files?.[0])} disabled={saving} />
