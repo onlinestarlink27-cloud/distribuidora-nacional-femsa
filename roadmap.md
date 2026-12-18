@@ -1,4 +1,6 @@
 # Página inicial
+- [x] Tela em análise com arte original e dados reais; categoria e acompanhamento privado salvos. Cadastro real, recarga e bloqueio de aprovação anônima conferidos; troca após aprovação testada com respostas simuladas em três tamanhos.
+- [ ] Repetir aprovação real pelo painel com conta administrativa; a sessão disponível não possui essa permissão.
 - [x] Concluir a abertura da arte original em Meus Benefícios e conferir no computador e celular.
 - [x] Trocar o cadastro pela arte original completa, com campos e envio preservados; alinhamento, escolha de categoria, foto e envio simulado conferidos no computador, tablet e celular. Salvamento real não repetido; categoria é apenas seleção visual, sem alterar os dados existentes.
 - [x] Reproduzir a referência enviada com cabeçalho, banner fotográfico, benefícios, três etapas e rodapé; cadastro, catálogo, área do cliente, WhatsApp e menu móvel testados, sem alterar as regras da loja.

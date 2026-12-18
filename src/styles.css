@@ -1537,3 +1537,15 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 .cadastro-artwork-submit:disabled { cursor: wait; }
 .cadastro-artwork-error { max-width: 720px; margin: 12px auto; padding: 16px; border: 1px solid #ef9b9b; background: #fff0f0; color: #a00000; }
 .cadastro-artwork-back { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; font-size: 14px; }
+.cadastro-success-page { min-height: 100vh; background: #f6f6fa; }
+.cadastro-success-artwork { position: relative; width: 100%; max-width: 768px; margin-inline: auto; container-type: inline-size; }
+.cadastro-success-artwork > img { display: block; width: 100%; height: auto; }
+.cadastro-success-data { margin: 0; }
+.cadastro-success-data > div { position: absolute; left: 48%; width: 44.5%; height: 3.1%; display: flex; align-items: center; justify-content: flex-end; background: #fcfcfe; padding-right: .4cqw; }
+.cadastro-success-data dd { margin: 0; max-width: 100%; font-size: 2.3cqw; color: #151515; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cadastro-success-data dd.cadastro-success-category { color: #e5000b; background: #ffdfdf; border-radius: 5cqw; padding: .3cqw 2cqw; }
+.cadastro-success-home, .cadastro-success-support { position: absolute; left: 3.6%; width: 92.9%; height: 5.2%; border-radius: 2cqw; }
+.cadastro-success-home { top: 83.2%; }
+.cadastro-success-support { top: 89.2%; }
+.cadastro-success-home:focus-visible, .cadastro-success-support:focus-visible { outline: 3px solid #151722; outline-offset: 2px; }
+.cadastro-success-contact { position: absolute; top: 96.75%; left: 31%; width: 21%; height: 2%; background: #f6f6fa; color: #313744; font-size: 1.8cqw; font-weight: 600; text-align: center; }

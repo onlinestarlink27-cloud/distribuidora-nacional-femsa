@@ -17,7 +17,9 @@ export type Database = {
       leads: {
         Row: {
           address: string
+          approved_at: string | null
           business_name: string
+          category: string
           city: string
           created_at: string
           doc: string
@@ -27,6 +29,8 @@ export type Database = {
           phone: string
           photo_upload_token: string
           status: string
+          store_code_id: string | null
+          submitted_at: string | null
           tenant_code: string
           tenant_id: string | null
           updated_at: string
@@ -34,7 +38,9 @@ export type Database = {
         ComputedFields: never
         Insert: {
           address?: string
+          approved_at?: string | null
           business_name?: string
+          category?: string
           city?: string
           created_at?: string
           doc?: string
@@ -44,13 +50,17 @@ export type Database = {
           phone?: string
           photo_upload_token?: string
           status?: string
+          store_code_id?: string | null
+          submitted_at?: string | null
           tenant_code?: string
           tenant_id?: string | null
           updated_at?: string
         }
         Update: {
           address?: string
+          approved_at?: string | null
           business_name?: string
+          category?: string
           city?: string
           created_at?: string
           doc?: string
@@ -60,11 +70,20 @@ export type Database = {
           phone?: string
           photo_upload_token?: string
           status?: string
+          store_code_id?: string | null
+          submitted_at?: string | null
           tenant_code?: string
           tenant_id?: string | null
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "leads_store_code_id_fkey"
+            columns: ["store_code_id"]
+            isOneToOne: false
+            referencedRelation: "store_access_codes"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "leads_tenant_id_fkey"
             columns: ["tenant_id"]
@@ -366,6 +385,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_registration: { Args: { _id: string }; Returns: string }
       check_store_access: { Args: { access_token: string }; Returns: boolean }
       create_registration_draft: {
         Args: { _tenant_code?: string }
@@ -373,6 +393,10 @@ export type Database = {
           id: string
           upload_token: string
         }[]
+      }
+      finish_registration: {
+        Args: { _category: string; _id: string; _token: string }
+        Returns: undefined
       }
       generate_store_access_code: {
         Args: { customer_name: string }
@@ -400,6 +424,10 @@ export type Database = {
       open_store_access: { Args: { customer_code: string }; Returns: string }
       place_store_order: {
         Args: { access_token: string; items: Json }
+        Returns: Json
+      }
+      registration_progress: {
+        Args: { _id: string; _token: string }
         Returns: Json
       }
       save_lead: {

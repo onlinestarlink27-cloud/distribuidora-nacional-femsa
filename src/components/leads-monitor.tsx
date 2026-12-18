@@ -17,6 +17,8 @@ export type Lead = {
   created_at: string;
   updated_at: string;
   facade_photo_path?: string | null;
+  approved_at?: string | null;
+  category?: string;
 };
 
 function slug(s: string) {
@@ -45,6 +47,15 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
   const [canDelete, setCanDelete] = useState(!tenantId);
   const [openPhoto, setOpenPhoto] = useState<{ id: string; url: string } | null>(null);
   const [photoError, setPhotoError] = useState<{ id: string; message: string } | null>(null);
+  const [approving, setApproving] = useState<string | null>(null);
+  const [approvalMessage, setApprovalMessage] = useState("");
+  async function approve(lead: Lead) {
+    setApproving(lead.id);
+    const { data, error } = await supabase.rpc("approve_registration", { _id: lead.id });
+    setApprovalMessage(error ? "Não foi possível aprovar o cadastro. Tente novamente." : `Cadastro aprovado. Código do cliente: ${data}`);
+    setApproving(null);
+    if (!error) await load();
+  }
 
   const photoBoxRef = useRef<HTMLDivElement | null>(null);
 
@@ -216,6 +227,7 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
         <p className="panel-muted mt-4 text-sm">Nenhum cadastro ainda.</p>
       ) : (
         <div className="mt-5 min-w-0 divide-y divide-border">
+          {approvalMessage && <p role="status" className="panel-alert ok">{approvalMessage}</p>}
           {leads.map((l) => (
             <article key={l.id} aria-label={`Cadastro de ${l.full_name || "cliente"}`} className="min-w-0 py-6 first:pt-0">
               <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
@@ -225,8 +237,9 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
                 </div>
                 <div className="flex flex-wrap items-center justify-end gap-2">
                   <span className={`panel-badge ${l.status === "concluido" ? "on" : "live"}`}>
-                    {l.status === "concluido" ? "concluído" : "digitando"}
+                    {l.approved_at ? "aprovado" : l.status === "concluido" ? "em análise" : "digitando"}
                   </span>
+                  {canDelete && l.status === "concluido" && !l.approved_at && <Button size="sm" disabled={approving === l.id} onClick={() => approve(l)} aria-label={`Aprovar cadastro de ${l.full_name || "cliente"}`}>{approving === l.id ? "Aprovando…" : "Aprovar cadastro"}</Button>}
                   <Button variant="outline" size="sm" onClick={() => exportOne(l)} className="panel-btn-ghost" aria-label={`Baixar ficha de ${l.full_name || "cliente"}`}><FileDown /> Baixar</Button>
                   {canDelete && <Button variant="outline" size="sm" onClick={() => remove(l.id)} className="panel-btn-ghost danger" aria-label={`Excluir cadastro de ${l.full_name || "cliente"}`}><Trash2 /> Excluir</Button>}
                 </div>
@@ -239,6 +252,7 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
                 {[
                   { label: "CPF / CNPJ", value: l.doc },
                   { label: "Estabelecimento", value: l.business_name },
+                  { label: "Categoria", value: l.category },
                   { label: "Cidade / Estado", value: l.city },
                   { label: "Endereço completo", value: l.address, wide: true },
                   ...(showCode ? [{ label: "Link de origem (código)", value: l.tenant_code || "site" }] : []),

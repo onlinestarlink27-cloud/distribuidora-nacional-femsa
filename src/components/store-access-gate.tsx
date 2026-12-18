@@ -10,11 +10,16 @@ export default function StoreAccessGate({ children }: { children: GateContent })
   const [allowed, setAllowed] = useState(false);
   const [justEntered, setJustEntered] = useState(false);
   const [checking, setChecking] = useState(true);
-  const [code, setCode] = useState(() => localStorage.getItem(REMEMBERED_CODE_KEY) ?? "");
+  const [code, setCode] = useState(() => new URLSearchParams(window.location.hash.slice(1)).get("codigo") ?? localStorage.getItem(REMEMBERED_CODE_KEY) ?? "");
   const [remember, setRemember] = useState(() => !!localStorage.getItem(REMEMBERED_CODE_KEY));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
+    if (new URLSearchParams(window.location.hash.slice(1)).has("codigo")) {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      setChecking(false);
+      return;
+    }
     checkStoreAccess().then(setAllowed).catch(e => setError(e.message)).finally(() => setChecking(false));
   }, []);
   async function submit(e: React.FormEvent) {

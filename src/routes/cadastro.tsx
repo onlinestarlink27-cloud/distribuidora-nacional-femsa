@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, LoaderCircle, MapPin, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import juntosPlus from "@/assets/juntos-plus.png.asset.json";
+import cadastroSuccess from "@/assets/cadastro-em-analise.jpeg.asset.json";
 import cadastroArtwork from "@/assets/cadastro-estabelecimento.jpeg.asset.json";
+import { approvedCustomerCode } from "@/lib/registration-progress";
 
 type Form = {
   full_name: string;
@@ -67,6 +68,36 @@ export default function Cadastro() {
   const [leadId, setLeadId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
+  const [submittedAt, setSubmittedAt] = useState<Date | null>(null);
+  const [progressKey, setProgressKey] = useState<{ id: string; token: string } | null>(() => {
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const id = params.get("cadastro"), token = params.get("chave");
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    return id && token && uuid.test(id) && uuid.test(token) ? { id, token } : null;
+  });
+  useEffect(() => {
+    if (!progressKey) return;
+    let alive = true;
+    async function check() {
+      if (document.hidden) return;
+      const { data, error } = await supabase.rpc("registration_progress", { _id: progressKey!.id, _token: progressKey!.token });
+      if (!alive || error || !data) return;
+      const progress = data as { business_name: string; full_name: string; phone: string; category: string; submitted_at: string; approved: boolean; customer_code: string | null };
+      const customerCode = approvedCustomerCode(progress);
+      if (customerCode) {
+        window.location.replace(`/loja?area=cliente#codigo=${encodeURIComponent(customerCode)}`);
+        return;
+      }
+      setForm(previous => ({ ...previous, business_name: progress.business_name, full_name: progress.full_name, phone: progress.phone }));
+      setCategory(progress.category);
+      setSubmittedAt(new Date(progress.submitted_at));
+      setDone(true);
+    }
+    void check();
+    const timer = setInterval(check, 15000);
+    window.addEventListener("focus", check);
+    return () => { alive = false; clearInterval(timer); window.removeEventListener("focus", check); };
+  }, [progressKey]);
   const [err, setErr] = useState<string | null>(null);
 
   const draftRequest = useRef<Promise<{ id: string; upload_token: string }> | null>(null);
@@ -104,7 +135,6 @@ export default function Cadastro() {
     setPhoto(file);
   }
   const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const downloadFired = useRef(false);
 
   useEffect(() => {
     document.title = "Cadastro · Programa Coca-Cola";
@@ -214,7 +244,13 @@ export default function Cadastro() {
         if (error || data?.error) throw new Error(data?.error || "Não foi possível enviar a foto. Tente novamente.");
       }
       await saveLead(id, clean, "concluido");
+      const { error: finishError } = await supabase.rpc("finish_registration", { _id: id, _token: upload_token, _category: category });
+      if (finishError) throw finishError;
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#cadastro=${id}&chave=${upload_token}`);
+      setProgressKey({ id, token: upload_token });
       setLeadId(id);
+      setForm(clean);
+      setSubmittedAt(new Date());
       setDone(true);
     } catch (e2) {
       setErr((e2 as Error).message || "Não foi possível enviar o cadastro.");
@@ -224,71 +260,30 @@ export default function Cadastro() {
   }
 
 
-  // após o cadastro, leva o cliente para a tela de download configurada no admin
-  useEffect(() => {
-    if (!done || !downloadPage || downloadFired.current) return;
-    downloadFired.current = true;
-    const t = setTimeout(() => window.location.assign(downloadPage), 2500);
-    return () => clearTimeout(t);
-  }, [done, downloadPage]);
-
   const whats = `https://wa.me/${phoneWhats}?text=${encodeURIComponent(
     `Olá! Acabei de fazer meu cadastro no programa Coca-Cola. Meu nome é ${form.full_name || "..."}.`,
   )}`;
 
   if (done) {
     return (
-      <div className="min-h-screen bg-neutral-100 px-4 py-14">
-        <div className="mx-auto max-w-lg rounded-3xl border border-neutral-200 bg-white p-8 text-center shadow-xl">
-          <img
-            src={juntosPlus.url}
-            alt="Juntos+"
-            className="mx-auto h-32 w-32 rounded-2xl object-cover shadow-lg shadow-red-600/20"
-          />
-          <h1 className="mt-4 text-2xl font-bold text-neutral-900">Parabéns! Seu cadastro foi concluído com sucesso.</h1>
-          <p className="mt-2 text-sm font-semibold text-neutral-600">
-            Dentro de 24h retornaremos com o resultado da sua análise.... aguarde
-          </p>
-          <p className="mt-1 text-sm text-neutral-500">
-            Recebemos seus dados{tenantName ? ` e o consultor ${tenantName} já foi avisado` : ""}. Agora baixe o
-            aplicativo para acompanhar seu pedido.
-          </p>
-          <div className="mt-6 space-y-3">
-            {downloadPage || apkUrl ? (
-              <a
-                href={downloadPage || apkUrl!}
-                {...(downloadPage ? {} : { download: true })}
-                className="block w-full rounded-full bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition hover:bg-red-700"
-              >
-                Baixar o aplicativo{!downloadPage && apkVersion ? ` v${apkVersion}` : ""}
-              </a>
-            ) : (
-              <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                O aplicativo ainda não foi disponibilizado. Fale com o consultor.
-              </p>
-            )}
-            <a
-              href={whats}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full rounded-full border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-50"
-            >
-              Falar no WhatsApp
-            </a>
-            <Link
-              to="/"
-              className="block w-full rounded-full border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-50"
-            >
-              Voltar ao site
-            </Link>
-          </div>
-          {downloadPage && (
-            <p className="mt-4 text-xs text-neutral-400">
-              Você será levado para a tela de download em instantes. Se não abrir, toque no botão acima.
-            </p>
-          )}
+      <main className="cadastro-success-page">
+        <div className="cadastro-success-artwork">
+          <img src={cadastroSuccess.url} alt="Cadastro realizado com sucesso! Seu cadastro está em análise. Esse processo costuma levar até 1 dia útil." />
+          <h1 className="sr-only">Cadastro realizado com sucesso!</h1>
+          <dl className="cadastro-success-data">
+            {[
+              ["Estabelecimento", form.business_name],
+              ["Categoria", category || "Não informada"],
+              ["Responsável", form.full_name],
+              ["WhatsApp", form.phone],
+              ["Cadastro realizado em", submittedAt ? `${submittedAt.toLocaleDateString("pt-BR")}, às ${submittedAt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : ""],
+            ].map(([label, value], i) => <div key={label} style={{ top: `${54.25 + i * 3.73}%` }}><dt className="sr-only">{label}</dt><dd className={i === 1 ? "cadastro-success-category" : ""}>{value}</dd></div>)}
+          </dl>
+          <Link to="/" className="cadastro-success-home" aria-label="Voltar para o início"><span className="sr-only">Voltar para o início</span></Link>
+          <a href={whats} target="_blank" rel="noopener noreferrer" className="cadastro-success-support" aria-label="Falar com o suporte"><span className="sr-only">Falar com o suporte</span></a>
+          <a href={whats} target="_blank" rel="noopener noreferrer" className="cadastro-success-contact" aria-label="WhatsApp do suporte">{phoneWhats}</a>
         </div>
-      </div>
+      </main>
     );
   }
 
