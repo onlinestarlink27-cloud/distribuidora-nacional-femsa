@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, LoaderCircle, X } from "lucide-react";
+import { ArrowLeft, LoaderCircle, MapPin, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import juntosPlus from "@/assets/juntos-plus.png.asset.json";
@@ -21,7 +21,7 @@ const FIELDS: { k: keyof Form; label: string; placeholder: string; top: number; 
   { k: "phone", label: "WhatsApp (com DDD)", placeholder: "(11) 98765-4321", top: 45.7, numeric: true },
   { k: "doc", label: "CPF, MEI ou CNPJ", placeholder: "000.000.000-00", top: 52.25 },
   { k: "full_name", label: "Nome do Responsável", placeholder: "Seu nome completo", top: 59.25 },
-  { k: "city", label: "Cidade / Estado", placeholder: "Informe sua cidade / estado", top: 59.25, right: true },
+  { k: "city", label: "Cidade / Estado", placeholder: "Informe sua cidade / estado", top: 45.7, right: true },
   { k: "address", label: "Endereço do Ponto", placeholder: "Rua, número, bairro", top: 65.5, wide: true },
 ];
 const CATEGORIES = ["Adega", "Padaria", "Mercearia", "Supermercado", "Outros"];
@@ -304,6 +304,7 @@ export default function Cadastro() {
           disabled={saving} placeholder={f.placeholder} value={form[f.k]}
           onChange={e => change(f.k, e.target.value)} />)}
         <div className="cadastro-artwork-category-mask" aria-hidden="true" />
+        <label htmlFor="f-city" className="cadastro-artwork-city-label"><MapPin aria-hidden="true" /> Cidade / Estado<span>*</span></label>
         <button ref={categoryTrigger} type="button" className="cadastro-artwork-category has-value"
           aria-label="Categoria" aria-expanded={categoryOpen} aria-controls={categoryOpen ? "cadastro-categories" : undefined}
           disabled={saving} onClick={() => setCategoryOpen(open => !open)}>
