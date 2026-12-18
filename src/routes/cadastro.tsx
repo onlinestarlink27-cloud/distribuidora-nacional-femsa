@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Camera, CheckCircle2, LoaderCircle, Send, Store, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowLeft, LoaderCircle, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import juntosPlus from "@/assets/juntos-plus.png.asset.json";
+import cadastroArtwork from "@/assets/cadastro-estabelecimento.jpeg.asset.json";
 
 type Form = {
   full_name: string;
@@ -16,18 +16,15 @@ type Form = {
 
 const EMPTY: Form = { full_name: "", phone: "", doc: "", business_name: "", city: "", address: "" };
 
-const FIELDS: { k: keyof Form; label: string; placeholder: string; required?: boolean; wide?: boolean; numeric?: boolean }[] = [
-  { k: "full_name", label: "Seu nome completo", placeholder: "Maria Souza", required: true, wide: true },
-  { k: "phone", label: "WhatsApp (com DDD)", placeholder: "83991296874", required: true, numeric: true },
-  { k: "doc", label: "CPF, MEI ou CNPJ", placeholder: "000.000.000-00", required: true },
-  { k: "business_name", label: "Nome do estabelecimento", placeholder: "Mercearia da Maria", required: true },
-  { k: "city", label: "Cidade / Estado", placeholder: "Campina Grande/PB", required: true },
-  { k: "address", label: "Endereço do ponto", placeholder: "Rua, número, bairro", required: true, wide: true },
+const FIELDS: { k: keyof Form; label: string; placeholder: string; top: number; right?: boolean; wide?: boolean; numeric?: boolean }[] = [
+  { k: "business_name", label: "Nome do Estabelecimento", placeholder: "Ex: Mercadinho Souza", top: 38.5 },
+  { k: "phone", label: "WhatsApp (com DDD)", placeholder: "(11) 98765-4321", top: 45.7, numeric: true },
+  { k: "doc", label: "CPF, MEI ou CNPJ", placeholder: "000.000.000-00", top: 52.25 },
+  { k: "full_name", label: "Nome do Responsável", placeholder: "Seu nome completo", top: 59.25 },
+  { k: "city", label: "Cidade / Estado", placeholder: "Informe sua cidade / estado", top: 59.25, right: true },
+  { k: "address", label: "Endereço do Ponto", placeholder: "Rua, número, bairro", top: 65.5, wide: true },
 ];
-
-const inputCls =
-  "w-full rounded-lg border border-input bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15";
-const labelCls = "mb-2 block text-xs font-bold uppercase tracking-wide text-muted-foreground";
+const CATEGORIES = ["Adega", "Padaria", "Mercearia", "Supermercado", "Outros"];
 
 export default function Cadastro() {
   const [code] = useState(() => {
@@ -36,6 +33,7 @@ export default function Cadastro() {
   });
 
   const [form, setForm] = useState<Form>(EMPTY);
+  const [category, setCategory] = useState("");
   const [tenantId, setTenantId] = useState<string | null>(null);
   const [tenantName, setTenantName] = useState<string | null>(null);
   const [phoneWhats, setPhoneWhats] = useState<string>("5583991296874");
@@ -272,65 +270,42 @@ export default function Cadastro() {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-12">
-      <header className="bg-juntos-brand text-primary-foreground">
-        <div className="mx-auto max-w-2xl px-5 pb-5 pt-5 text-center">
-          <div className="flex items-center justify-between">
-            <Button asChild variant="ghost" size="sm" className="text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground">
-              <Link to="/"><ArrowLeft /> Voltar</Link>
-            </Button>
-            {tenantName && <span className="text-xs font-semibold">Consultor: {tenantName}</span>}
-          </div>
-          <h1 className="sr-only">Juntos+</h1>
-          <img src={juntosPlus.url} alt="Juntos+" className="mx-auto mt-1 h-auto w-64 max-w-full object-contain sm:w-72" />
+    <main className="cadastro-artwork-page">
+      <form onSubmit={submit} className="cadastro-artwork-form" aria-label="Cadastro do estabelecimento">
+        <img src={cadastroArtwork.url} alt="" className="cadastro-artwork-image" />
+        <h1 className="sr-only">Cadastre seu estabelecimento</h1>
+        {FIELDS.map(f => <input key={f.k} id={`f-${f.k}`} aria-label={f.label}
+          className={`cadastro-artwork-field${f.wide ? " cadastro-artwork-wide" : ""}`}
+          style={{ top: `${f.top}%`, left: f.right ? "52.55%" : "8.55%" }}
+          required inputMode={f.numeric ? "tel" : undefined} maxLength={200}
+          disabled={saving} placeholder={f.placeholder} value={form[f.k]}
+          onChange={e => change(f.k, e.target.value)} />)}
+        <button type="button" className={`cadastro-artwork-category${category ? " has-value" : ""}`}
+          aria-label="Categoria" aria-expanded={true} aria-controls="cadastro-categories"
+          disabled={saving} onClick={() => document.getElementById("cadastro-categories")?.querySelector("button")?.focus()}>
+          <span className={category ? "" : "sr-only"}>{category || "Selecione a categoria"}</span>
+        </button>
+        <div id="cadastro-categories" className="cadastro-artwork-options" role="group" aria-label="Categorias do estabelecimento">
+          {CATEGORIES.map((name, i) => <button key={name} type="button" aria-pressed={category === name}
+            aria-label={name} style={{ top: `${i * 20}%` }} disabled={saving}
+            onClick={() => setCategory(name)}><span className="sr-only">{name}</span></button>)}
         </div>
-      </header>
-
-      <main className="mx-auto max-w-2xl px-5 pt-8 sm:px-8">
-        <div className="mb-6 flex items-center gap-3 border-b border-border pb-4">
-          <Store className="h-6 w-6 text-primary" />
-          <h2 className="text-lg font-bold text-foreground">Você e seu estabelecimento</h2>
-        </div>
-        <form onSubmit={submit} className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
-          {FIELDS.map((f) => (
-            <div key={f.k} className={f.wide ? "sm:col-span-2" : ""}>
-              <label className={labelCls} htmlFor={`f-${f.k}`}>{f.label}</label>
-              <input id={`f-${f.k}`} className={inputCls} required={f.required}
-                inputMode={f.numeric ? "numeric" : undefined} maxLength={200}
-                placeholder={f.placeholder} value={form[f.k]}
-                onChange={(e) => change(f.k, e.target.value)} />
-            </div>
-          ))}
-          <div className="sm:col-span-2">
-            <label className={labelCls} htmlFor="facade-photo">Foto de frente do estabelecimento <span className="font-normal normal-case">(opcional)</span></label>
-            <input ref={photoInput} id="facade-photo" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only"
-              onChange={e => choosePhoto(e.target.files?.[0])} disabled={saving} />
-            {photoPreview ? (
-              <div className="overflow-hidden rounded-lg border border-border">
-                <img src={photoPreview} alt="Foto de frente do estabelecimento" className="h-52 w-full object-contain bg-muted" />
-                <div className="flex items-center justify-between gap-3 p-3">
-                  <span className="flex min-w-0 items-center gap-2 text-sm text-foreground"><CheckCircle2 className="h-4 w-4 shrink-0 text-primary" /><span className="truncate">{photo?.name}</span></span>
-                  <Button type="button" variant="ghost" size="icon" aria-label="Remover foto" disabled={saving} onClick={() => { setPhoto(null); if (photoInput.current) photoInput.current.value = ""; }}><X /></Button>
-                </div>
-              </div>
-            ) : (
-              <Button type="button" variant="outline" disabled={saving} onClick={() => photoInput.current?.click()}
-                className="h-28 w-full flex-col gap-2 whitespace-normal border-dashed border-primary/40 bg-primary/5 hover:bg-primary/10">
-                <Camera className="h-7 w-7 text-primary" />
-                <span className="font-semibold text-primary">Adicionar foto da fachada</span>
-                <span className="text-xs font-normal text-muted-foreground">JPG, PNG ou WebP · até 5 MB</span>
-              </Button>
-            )}
-          </div>
-          {err && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive sm:col-span-2">{err}</p>}
-          <div className="border-t border-border pt-5 sm:col-span-2">
-            <Button type="submit" disabled={saving} className="h-13 w-full rounded-lg text-base font-bold">
-              {saving ? <><LoaderCircle className="animate-spin" /> Enviando...</> : <><Send /> Finalizar cadastro</>}
-            </Button>
-            <p className="mt-4 text-center text-xs text-muted-foreground">Seus dados e sua foto são usados apenas para o atendimento do programa.</p>
-          </div>
-        </form>
-      </main>
-    </div>
+        <label htmlFor="facade-photo" className="sr-only">Foto de frente do estabelecimento (opcional)</label>
+        <input ref={photoInput} id="facade-photo" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only"
+          onChange={e => choosePhoto(e.target.files?.[0])} disabled={saving} />
+        <button type="button" className="cadastro-artwork-photo" aria-label="Adicionar foto da fachada"
+          disabled={saving} onClick={() => photoInput.current?.click()}
+          onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); if (!saving) choosePhoto(e.dataTransfer.files[0]); }}>
+          {photoPreview && <img src={photoPreview} alt="Foto de frente do estabelecimento" />}
+        </button>
+        {photoPreview && <button type="button" className="cadastro-artwork-remove" aria-label="Remover foto" disabled={saving}
+          onClick={() => { setPhoto(null); if (photoInput.current) photoInput.current.value = ""; }}><X /></button>}
+        <button type="submit" className="cadastro-artwork-submit" aria-label="Finalizar cadastro" disabled={saving}>
+          {saving ? <span><LoaderCircle className="animate-spin" /> Enviando...</span> : <span className="sr-only">Finalizar cadastro</span>}
+        </button>
+      </form>
+      {err && <p role="alert" className="cadastro-artwork-error">{err}</p>}
+      <Link to="/" className="cadastro-artwork-back"><ArrowLeft size={16} /> Voltar ao site</Link>
+    </main>
   );
 }

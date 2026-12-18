@@ -1505,3 +1505,29 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 @media (prefers-reduced-motion: reduce) {
   .home-premium *, .home-premium *::before, .home-premium *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Original registration artwork, with aligned real controls. */
+.cadastro-artwork-page { min-height: 100vh; background: #f5f5f5; color: #151722; }
+.cadastro-artwork-form { position: relative; width: 100%; max-width: 768px; margin-inline: auto; container-type: inline-size; }
+.cadastro-artwork-image { display: block; width: 100%; height: auto; }
+.cadastro-artwork-field { position: absolute; width: 41.1%; height: 3.15%; border: 1px solid #d5d5db; border-radius: 1.25cqw; background: #fafafd; color: #181a29; padding: 0 2cqw; font-size: 2.08cqw; line-height: 1.2; outline: none; }
+.cadastro-artwork-field::placeholder { color: #4c4e66; opacity: 1; }
+.cadastro-artwork-field:focus, .cadastro-artwork-category:focus-visible { border-color: #e5000b; box-shadow: 0 0 0 2px #e5000b33; }
+.cadastro-artwork-wide { width: 83%; height: 2.8%; }
+.cadastro-artwork-category { position: absolute; top: 38.5%; left: 52.55%; width: 39%; height: 3.25%; border-radius: 1.25cqw; background: transparent; text-align: left; padding-inline: 2cqw 5cqw; font-size: 2.08cqw; }
+.cadastro-artwork-category.has-value { background: #fafafd; border: 1px solid #d5d5db; }
+.cadastro-artwork-category.has-value::after { content: '⌄'; position: absolute; right: 1.7cqw; top: .1cqw; font-size: 3cqw; }
+.cadastro-artwork-options { position: absolute; left: 52.35%; top: 41.8%; width: 39.5%; height: 15.05%; }
+.cadastro-artwork-options { z-index: 3; }
+.cadastro-artwork-options button { position: absolute; left: 0; width: 100%; height: 20%; background: transparent; border-radius: 1cqw; }
+.cadastro-artwork-options button:hover, .cadastro-artwork-options button:focus-visible { background: #e5000b12; outline: 2px solid #e5000b; outline-offset: -2px; }
+.cadastro-artwork-photo { position: absolute; left: 8.8%; top: 71.8%; width: 82.4%; height: 7.8%; background: transparent; border-radius: 2cqw; overflow: hidden; }
+.cadastro-artwork-photo:focus-visible, .cadastro-artwork-submit:focus-visible { outline: 3px solid #181a29; outline-offset: 2px; }
+.cadastro-artwork-photo img { position: absolute; right: 1.2%; top: 5%; height: 90%; width: 24%; object-fit: contain; background: #eee; border-radius: 1.5cqw; }
+.cadastro-artwork-remove { position: absolute; top: 71.9%; right: 10%; z-index: 4; background: #fff; color: #b90000; border-radius: 50%; padding: .5cqw; }
+.cadastro-artwork-remove svg { width: 3cqw; height: 3cqw; }
+.cadastro-artwork-submit { position: absolute; left: 8.4%; top: 80.9%; width: 83.2%; height: 4%; background: transparent; border-radius: 2cqw; }
+.cadastro-artwork-submit > span:not(.sr-only) { display: flex; align-items: center; justify-content: center; gap: 1cqw; height: 100%; background: #e5000b; color: #fff; border-radius: inherit; font-size: 2.5cqw; }
+.cadastro-artwork-submit:disabled { cursor: wait; }
+.cadastro-artwork-error { max-width: 720px; margin: 12px auto; padding: 16px; border: 1px solid #ef9b9b; background: #fff0f0; color: #a00000; }
+.cadastro-artwork-back { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; font-size: 14px; }
