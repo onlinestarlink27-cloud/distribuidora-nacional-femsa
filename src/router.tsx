@@ -4,6 +4,7 @@ import {
   createRouter,
   Outlet,
   Link,
+  useRouterState,
 } from "@tanstack/react-router";
 import Index from "./routes/index";
 import Admin from "./routes/admin";
@@ -28,6 +29,10 @@ function NotFound() {
 }
 
 function RootFooter() {
+  const pathname = useRouterState({ select: state => state.location.pathname });
+  // The registration screen is a full-height artwork with its own bottom link;
+  // the shared footer would show as a light strip under it.
+  if (pathname === "/cadastro") return null;
   return (
     <footer className="relative z-40 border-t border-border bg-card px-4 py-3 text-center text-xs text-muted-foreground">
       <Link to="/privacidade" className="underline">Política de privacidade</Link>

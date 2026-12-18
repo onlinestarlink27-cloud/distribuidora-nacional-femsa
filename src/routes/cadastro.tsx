@@ -289,6 +289,7 @@ export default function Cadastro() {
 
   return (
     <main className="cadastro-artwork-page">
+      <div className="cadastro-artwork-column">
       <form onSubmit={submit} className="cadastro-artwork-form" aria-label="Cadastro do estabelecimento">
         <img src={cadastroArtwork.url} width={1024} height={1536} alt="" className="cadastro-artwork-image" />
         <h1 className="sr-only">Cadastre seu estabelecimento</h1>
@@ -326,6 +327,7 @@ export default function Cadastro() {
       </form>
       {err && <p role="alert" className="cadastro-artwork-error">{err}</p>}
       <Link to="/" className="cadastro-artwork-back"><ArrowLeft size={16} /> Voltar ao site</Link>
+      </div>
     </main>
   );
 }
