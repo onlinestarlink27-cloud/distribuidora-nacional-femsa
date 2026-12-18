@@ -326,7 +326,7 @@ export default function Cadastro() {
         </button>
       </form>
       {err && <p role="alert" className="cadastro-artwork-error">{err}</p>}
-      <Link to="/" className="cadastro-artwork-back"><ArrowLeft size={16} /> Voltar ao site</Link>
+      <Link to="/" className="cadastro-artwork-back" aria-label="Voltar ao site"><ArrowLeft size={18} aria-hidden="true" /></Link>
       </div>
     </main>
   );
