@@ -23,6 +23,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useMobileFullscreen } from "@/hooks/use-mobile-fullscreen";
 import { HOME_IMAGE_KEY, loadHomeImage } from "@/lib/home-image";
 import HomePhotoCarousel from "@/components/home-photo-carousel";
+import RegistrationLogin from "@/components/registration-login";
 import benefitsImage from "@/assets/beneficios-home.jpeg.asset.json";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
@@ -51,6 +52,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
   useMobileFullscreen();
   const [menuOpen, setMenuOpen] = useState(false);
   const [benefitsOpen, setBenefitsOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
   const [phone, setPhone] = useState<string>(tenantPhone ?? "5583991296874");
   const [homePhotos, setHomePhotos] = useState<string[]>([]);
 
@@ -110,6 +112,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
             <a href="#beneficios" aria-haspopup="dialog" onClick={event => { event.preventDefault(); closeMenu(); setBenefitsOpen(true); }}><Gift />Meus Benefícios</a>
             <a href="/loja" onClick={closeMenu}><BookOpen />Catálogo</a>
             <a href="/loja?area=cliente" onClick={closeMenu}><UserRound />Área do Cliente</a>
+             <a href="#acompanhar" onClick={event => { event.preventDefault(); closeMenu(); setLoginOpen(true); }}><UserRound />Já sou cliente</a>
             <a href={whats} target="_blank" rel="noopener noreferrer" onClick={closeMenu}><MessageCircle />Fale Conosco</a>
           </nav>
 
@@ -163,6 +166,7 @@ export default function Index({ tenantPhone, tenantName, tenantCode }: IndexProp
           <a href="/loja" className="home-reference-catalog"><BookOpen />Ver Catálogo<ArrowRight /></a>
         </div>
       </footer>
+      <RegistrationLogin open={loginOpen} onOpenChange={setLoginOpen} />
       <Dialog open={benefitsOpen} onOpenChange={setBenefitsOpen}>
         <DialogContent className="w-[calc(100%-1rem)] max-w-[1228px] gap-0 overflow-y-auto border-0 bg-transparent p-0 shadow-none max-h-[94dvh] [&>button]:hidden">
           <DialogTitle className="sr-only">Meus benefícios Juntos+</DialogTitle>

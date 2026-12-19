@@ -25,3 +25,5 @@
 - Keep the Comodato APK in the private `apks/comodato/` namespace and an independent admin-only setting; a session-validating edge function signs only the configured file so existing app downloads remain unchanged.
 - Open the supplied benefits artwork in an accessible dismissible catalog dialog, using its CDN pointer unchanged; keep promotional content separate from customer entitlement and purchase rules.
 - Approve registrations through an admin-authorized idempotent RPC; expose progress only through the draft capability, and redirect approved customers to the existing code gate without bypassing comodato or purchase rules.
+
+- Keep CPF/password tracking credentials in a separate RLS-locked table, hash passwords server-side, and issue only the existing registration capability after verification; this preserves admin authentication and store approval rules.

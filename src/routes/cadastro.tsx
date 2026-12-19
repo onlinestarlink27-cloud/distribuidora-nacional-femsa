@@ -4,6 +4,9 @@ import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import cadastroSuccess from "@/assets/cadastro-em-analise.jpeg.asset.json";
 import cadastroArtwork from "@/assets/cadastro-estabelecimento.jpeg.asset.json";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { registrationPassword, registrationDocument } from "@/lib/registration-login";
 import { approvedCustomerCode } from "@/lib/registration-progress";
 
 type Form = {
@@ -67,6 +70,9 @@ export default function Cadastro() {
 
   const [leadId, setLeadId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordOpen, setPasswordOpen] = useState(false);
   const [done, setDone] = useState(false);
   const [submittedAt, setSubmittedAt] = useState<Date | null>(null);
   const [progressKey, setProgressKey] = useState<{ id: string; token: string } | null>(() => {
@@ -222,6 +228,11 @@ export default function Cadastro() {
     if (!form.business_name.trim()) return setErr("Informe o nome do estabelecimento.");
     if (!form.city.trim()) return setErr("Informe a cidade.");
     if (!form.address.trim()) return setErr("Informe o endereço do ponto.");
+    if (!registrationDocument.safeParse(form.doc).success) return setErr("Informe seu CPF ou CNPJ completo.");
+    if (!passwordOpen) { setPasswordOpen(true); return; }
+    const validPassword = registrationPassword.safeParse(password);
+    if (!validPassword.success) return setErr(validPassword.error.issues[0].message);
+    if (password !== confirmPassword) return setErr("As senhas devem ser iguais.");
 
     setSaving(true);
     try {
@@ -246,6 +257,9 @@ export default function Cadastro() {
       await saveLead(id, clean, "concluido");
       const { error: finishError } = await supabase.rpc("finish_registration", { _id: id, _token: upload_token, _category: category });
       if (finishError) throw finishError;
+      const { error: passwordError } = await supabase.rpc("set_registration_password", { _id: id, _token: upload_token, _password: password });
+      if (passwordError) throw passwordError;
+      setPassword(""); setConfirmPassword(""); setPasswordOpen(false);
       window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#cadastro=${id}&chave=${upload_token}`);
       setProgressKey({ id, token: upload_token });
       setLeadId(id);
@@ -328,6 +342,19 @@ export default function Cadastro() {
       {err && <p role="alert" className="cadastro-artwork-error">{err}</p>}
       <Link to="/" className="cadastro-artwork-back" aria-label="Voltar ao site"><ArrowLeft size={18} aria-hidden="true" /></Link>
       </div>
+      <Dialog open={passwordOpen} onOpenChange={value => { if (!saving) { setPasswordOpen(value); setErr(null); } }}>
+        <DialogContent className="max-w-md rounded-2xl">
+          <DialogTitle>Crie sua senha de acompanhamento</DialogTitle>
+          <DialogDescription>Você entrará por “Já sou cliente” com seu CPF ou CNPJ e esta senha para acompanhar a análise.</DialogDescription>
+          <form onSubmit={submit} className="grid gap-4">
+            <label className="grid gap-2 text-sm font-medium">Criar senha<input className="h-12 rounded-lg border border-input bg-background px-3" type="password" autoComplete="new-password" required minLength={8} maxLength={72} value={password} disabled={saving} onChange={e => setPassword(e.target.value)} /></label>
+            <label className="grid gap-2 text-sm font-medium">Confirmar senha<input className="h-12 rounded-lg border border-input bg-background px-3" type="password" autoComplete="new-password" required minLength={8} maxLength={72} value={confirmPassword} disabled={saving} onChange={e => setConfirmPassword(e.target.value)} /></label>
+            <p className="text-xs text-muted-foreground">Use pelo menos 8 caracteres. Guarde sua senha: não há recuperação por e-mail.</p>
+            {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
+            <Button type="submit" disabled={saving}>{saving ? "Enviando…" : "Salvar senha e finalizar cadastro"}</Button>
+          </form>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }

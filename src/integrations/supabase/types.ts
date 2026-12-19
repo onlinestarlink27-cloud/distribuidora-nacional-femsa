@@ -136,6 +136,33 @@ export type Database = {
         }
         Relationships: []
       }
+      registration_credentials: {
+        Row: {
+          document: string
+          lead_id: string
+          password_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          document: string
+          lead_id: string
+          password_hash: string
+        }
+        Update: {
+          document?: string
+          lead_id?: string
+          password_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registration_credentials_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       site_settings: {
         Row: {
           key: string
@@ -421,6 +448,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      login_registration: {
+        Args: { _document: string; _password: string }
+        Returns: Json
+      }
       open_store_access: { Args: { customer_code: string }; Returns: string }
       place_store_order: {
         Args: { access_token: string; items: Json }
@@ -442,6 +473,10 @@ export type Database = {
           _status: string
           _tenant_code: string
         }
+        Returns: undefined
+      }
+      set_registration_password: {
+        Args: { _id: string; _password: string; _token: string }
         Returns: undefined
       }
       store_session_code: { Args: { access_token: string }; Returns: string }
