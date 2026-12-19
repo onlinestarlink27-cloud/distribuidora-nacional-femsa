@@ -1,4 +1,5 @@
 # Página inicial
+- [x] Concluir a conferência do cadastro ampliado em oito tamanhos, incluindo 392 × 685; categoria e botão Finalizar visíveis, sem rolagem horizontal, com campo Cidade alinhado à Categoria. Em telas muito compridas, manter a proporção da arte sem cortar os campos.
 - [x] Tela em análise com arte original e dados reais; categoria e acompanhamento privado salvos. Cadastro real, recarga e bloqueio de aprovação anônima conferidos; troca após aprovação testada com respostas simuladas em três tamanhos.
 - [ ] Repetir aprovação real pelo painel com conta administrativa; a sessão disponível não possui essa permissão.
 - [x] Concluir a abertura da arte original em Meus Benefícios e conferir no computador e celular.
