@@ -1,3 +1,6 @@
+# Acesso ao acompanhamento
+- [ ] Adicionar Já sou cliente, criação de senha no cadastro e acompanhamento privado com CPF e senha; aguarda escolha sobre e-mail de recuperação e perfil adicional.
+
 # Página inicial
 - [x] Concluir a conferência do cadastro ampliado em oito tamanhos, incluindo 392 × 685; categoria e botão Finalizar visíveis, sem rolagem horizontal, com campo Cidade alinhado à Categoria. Em telas muito compridas, manter a proporção da arte sem cortar os campos.
 - [x] Tela em análise com arte original e dados reais; categoria e acompanhamento privado salvos. Cadastro real, recarga e bloqueio de aprovação anônima conferidos; troca após aprovação testada com respostas simuladas em três tamanhos.
