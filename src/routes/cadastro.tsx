@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowLeft, LoaderCircle, MapPin, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -28,6 +28,10 @@ const FIELDS: { k: keyof Form; label: string; placeholder: string; top: number; 
   { k: "city", label: "Cidade / Estado", placeholder: "Informe sua cidade / estado", top: 45.7, right: true },
   { k: "address", label: "Endereço do Ponto", placeholder: "Rua, número, bairro", top: 65.5, wide: true },
 ];
+// Faixas horizontais da arte de análise, cortadas só em fundo liso; os espaços entre elas
+// recebem a cor do próprio fundo para a arte preencher telas compridas sem distorcer.
+const SUCCESS_SLICES: [number, number][] = [[0, 48.6], [48.6, 82.1], [82.1, 94.4], [94.4, 100]];
+const SUCCESS_GAPS = ["#e7e7ef", "#f7f6fb", "#f7f6fb"];
 const CATEGORIES = ["Adega", "Padaria", "Mercearia", "Supermercado", "Outros"];
 
 export default function Cadastro() {
@@ -282,20 +286,31 @@ export default function Cadastro() {
     return (
       <main className="cadastro-success-page">
         <div className="cadastro-success-artwork">
-          <img src={cadastroSuccess.url} width={768} height={1152} alt="Cadastro realizado com sucesso! Seu cadastro está em análise. Esse processo costuma levar até 1 dia útil." />
           <h1 className="sr-only">Cadastro realizado com sucesso!</h1>
-          <dl className="cadastro-success-data">
-            {[
-              ["Estabelecimento", form.business_name],
-              ["Categoria", category || "Não informada"],
-              ["Responsável", form.full_name],
-              ["WhatsApp", form.phone],
-              ["Cadastro realizado em", submittedAt ? `${submittedAt.toLocaleDateString("pt-BR")}, às ${submittedAt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : ""],
-            ].map(([label, value], i) => <div key={label} style={{ top: `${54.25 + i * 3.73}%` }}><dt className="sr-only">{label}</dt><dd className={i === 1 ? "cadastro-success-category" : ""}>{value}</dd></div>)}
-          </dl>
-          <Link to="/" className="cadastro-success-home" aria-label="Voltar para o início"><span className="sr-only">Voltar para o início</span></Link>
-          <a href={whats} target="_blank" rel="noopener noreferrer" className="cadastro-success-support" aria-label="Falar com o suporte"><span className="sr-only">Falar com o suporte</span></a>
-          <a href={whats} target="_blank" rel="noopener noreferrer" className="cadastro-success-contact" aria-label="WhatsApp do suporte">{phoneWhats}</a>
+          {SUCCESS_SLICES.map(([from, to], slice) => (
+            <Fragment key={from}>
+              {slice > 0 && <div className="cadastro-success-gap" style={{ background: SUCCESS_GAPS[slice - 1] }} aria-hidden="true" />}
+              <div className="cadastro-success-slice" style={{ "--from": from, "--to": to } as React.CSSProperties}>
+                <div className="cadastro-success-canvas">
+                  <img src={cadastroSuccess.url} width={768} height={1152} alt={slice === 0 ? "Cadastro realizado com sucesso! Seu cadastro está em análise. Esse processo costuma levar até 1 dia útil." : ""} aria-hidden={slice === 0 ? undefined : true} />
+                  {slice === 1 && <dl className="cadastro-success-data">
+                    {[
+                      ["Estabelecimento", form.business_name],
+                      ["Categoria", category || "Não informada"],
+                      ["Responsável", form.full_name],
+                      ["WhatsApp", form.phone],
+                      ["Cadastro realizado em", submittedAt ? `${submittedAt.toLocaleDateString("pt-BR")}, às ${submittedAt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : ""],
+                    ].map(([label, value], i) => <div key={label} style={{ top: `${53.72 + i * 3.73}%` }}><dt>{label}</dt><dd className={i === 1 ? "cadastro-success-category" : ""}>{value}</dd></div>)}
+                  </dl>}
+                  {slice === 2 && <>
+                    <Link to="/" className="cadastro-success-home" aria-label="Voltar para o início"><span className="sr-only">Voltar para o início</span></Link>
+                    <a href={whats} target="_blank" rel="noopener noreferrer" className="cadastro-success-support" aria-label="Falar com o suporte"><span className="sr-only">Falar com o suporte</span></a>
+                  </>}
+                  {slice === 3 && <a href={whats} target="_blank" rel="noopener noreferrer" className="cadastro-success-contact" aria-label="WhatsApp do suporte">{phoneWhats}</a>}
+                </div>
+              </div>
+            </Fragment>
+          ))}
         </div>
       </main>
     );
