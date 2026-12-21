@@ -1,12 +1,18 @@
 # Acesso ao acompanhamento
-- [ ] Adicionar Já sou cliente, criação de senha no cadastro e acompanhamento privado com CPF e senha; usar somente os dados atuais, sem perfil adicional e sem e-mail; proteger credenciais e conferir cadastro, entrada e acompanhamento.
+- [x] Já sou cliente, criação de senha no cadastro e acompanhamento privado com CPF e senha implementados, sem perfil adicional ou e-mail. Credenciais protegidas por RLS conferidas; senha incorreta e chave inválida recusadas no serviço real. Entrada válida, recarga e aprovação conferidas com respostas simuladas.
+- [ ] Repetir cadastro completo com criação de senha, entrada válida e aprovação reais com uma conta de teste autorizada; não usar dados ou senhas de clientes existentes.
+
+# Conferência final do cadastro
+- [x] Tela em análise ocupa toda a altura sem faixa inferior ou rolagem horizontal em nove tamanhos; dados maiores e botões de início e suporte alinhados.
+- [x] Página inicial: Já sou cliente, Meus Benefícios, Realizar Cadastro, retorno ao site e Ver Catálogo conferidos no celular e computador; categoria e Finalizar cadastro conferidos em quatro tamanhos.
+- [x] 35 testes de regras, três testes de referência do catálogo e teste de preços/carrinho com valores de referência passaram. Teste antigo do catálogo atualizado para a entrada atual e dados simulados, sem modificar preços reais.
 
 # Página inicial
 - [x] Concluir a conferência do cadastro ampliado em oito tamanhos, incluindo 392 × 685; categoria e botão Finalizar visíveis, sem rolagem horizontal, com campo Cidade alinhado à Categoria. Em telas muito compridas, manter a proporção da arte sem cortar os campos.
 - [x] Tela em análise com arte original e dados reais; categoria e acompanhamento privado salvos. Cadastro real, recarga e bloqueio de aprovação anônima conferidos; troca após aprovação testada com respostas simuladas em três tamanhos.
 - [ ] Repetir aprovação real pelo painel com conta administrativa; a sessão disponível não possui essa permissão.
 - [x] Concluir a abertura da arte original em Meus Benefícios e conferir no computador e celular.
-- [x] Trocar o cadastro pela arte original completa, com campos e envio preservados; alinhamento, escolha de categoria, foto e envio simulado conferidos no computador, tablet e celular. Salvamento real não repetido; categoria é apenas seleção visual, sem alterar os dados existentes.
+- [x] Trocar o cadastro pela arte original completa, com campos e envio preservados; alinhamento, escolha de categoria, foto e envio simulado conferidos no computador, tablet e celular. A categoria é salva no fluxo de conclusão do cadastro.
 - [x] Reproduzir a referência enviada com cabeçalho, banner fotográfico, benefícios, três etapas e rodapé; cadastro, catálogo, área do cliente, WhatsApp e menu móvel testados, sem alterar as regras da loja.
 
 # Área do cliente

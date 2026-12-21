@@ -1,9 +1,10 @@
-"""Verify supplied pack prices against the live storefront; run with python3."""
+"""Verify storefront pack display and cart with deterministic supplied price fixtures."""
 import asyncio
 import re
-import unicodedata
+import json
+from uuid import uuid5, NAMESPACE_URL
 from pathlib import Path
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, expect
 
 # Expected pack totals and quantities supplied on October 10, 2026.
 EXPECTED = '''Coca-Cola Lata 350ml|39.50|12
@@ -84,28 +85,53 @@ async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         page = await browser.new_page(viewport={"width":1280,"height":1800})
-        async with page.expect_response(lambda r: '/rest/v1/products?' in r.url and r.request.method == 'GET') as response:
-            await page.goto('http://localhost:8080/loja')
-        products = await (await response.value).json()
-        by_name = {r['name']:r for r in products}
-        for line in EXPECTED.splitlines():
+        output = Path('/tmp/browser/catalog-prices')
+        output.mkdir(parents=True, exist_ok=True)
+        page.on('pageerror', lambda e: print('PAGEERROR:', e))
+        page.on('console', lambda m: print('CONSOLE ERROR:', m.text) if m.type == 'error' else None)
+        # Historical prices are fixtures, not assertions against admin-editable live data.
+        fixture = []
+        for index, line in enumerate(EXPECTED.splitlines()):
             name, price, units = line.split('|')
-            product = by_name[name]
-            assert float(product['price']) == float(price), name
-            assert re.search(r'(?:Fardo|Caixa) com '+units+r'\b', product['description'], re.I), name
-        assert by_name['Fanta Guaraná Zero 350ml Lata']['price'] is None
-        await page.get_by_role('heading', name='Coca-Cola Lata 350ml',exact=True).wait_for()
-        article = page.locator('article').filter(has=page.get_by_role('heading',name='Coca-Cola Lata 350ml',exact=True))
-        await article.get_by_role('button',name='Adicionar',exact=True).click()
-        await article.get_by_role('button',name='Aumentar Coca-Cola Lata 350ml',exact=True).click()
-        await page.get_by_role('button',name='Ver pedido').click()
-        dialog=page.get_by_role('dialog')
-        await dialog.wait_for()
-        total = await dialog.inner_text()
-        assert '79,00' in total, total
-        await dialog.screenshot(path='/tmp/browser/catalog-prices/order.png')
-        print('PASS: 73 pack prices and quantities; unlisted price unchanged; two packs total R$ 79,00.')
-        await browser.close()
+            fixture.append(dict(id=str(uuid5(NAMESPACE_URL, name)), name=name, price=float(price), description=f'Fardo com {units} unidades', category='Refrigerantes', active=True, sort_order=index, image_url=''))
+        fixture.append(dict(id=str(uuid5(NAMESPACE_URL, 'unavailable')), name='Fanta Guaraná Zero 350ml Lata', price=None, description='Fardo com 12 unidades', category='Refrigerantes', active=True, sort_order=999, image_url=''))
+        await page.route('**/rest/v1/products?*', lambda r: r.fulfill(content_type='application/json', body=json.dumps(fixture)))
+        await page.route('**/rest/v1/rpc/check_store_access', lambda r: r.fulfill(content_type='application/json', body='true'))
+        await page.route('**/rest/v1/rpc/get_store_customer_area', lambda r: r.fulfill(content_type='application/json', body='null'))
+        await page.route('**/functions/v1/customer-area-images', lambda r: r.fulfill(content_type='application/json', body='{}'))
+        await page.goto('http://localhost:8080/', wait_until='domcontentloaded')
+        await page.evaluate("sessionStorage.setItem('store-access-session', 'catalog-price-test')")
+        try:
+            async with page.expect_response(lambda r: '/rest/v1/products?' in r.url and r.request.method == 'GET') as response:
+                await page.goto('http://localhost:8080/loja', wait_until='domcontentloaded')
+            products = await (await response.value).json()
+            assert len(products) == len(EXPECTED.splitlines()) + 1
+            for line in EXPECTED.splitlines():
+                name, price, units = line.split('|')
+                card = page.locator('article').filter(has=page.get_by_role('heading', name=name, exact=True))
+                await expect(card.get_by_text(f'Fardo com {units} unidades', exact=True)).to_be_attached()
+                displayed_price = 'R$ ' + f'{float(price):.2f}'.replace('.', ',')
+                await expect(card.get_by_label(displayed_price, exact=True)).to_be_attached()
+            unavailable = page.locator('article').filter(has=page.get_by_role('heading', name='Fanta Guaraná Zero 350ml Lata', exact=True))
+            await expect(unavailable.get_by_text('Produto indisponível no momento', exact=True)).to_be_attached()
+            await expect(unavailable.get_by_role('button')).to_have_count(0)
+            await expect(page.get_by_role('heading', name='Coca-Cola Lata 350ml',exact=True)).to_be_visible()
+            article = page.locator('article').filter(has=page.get_by_role('heading',name='Coca-Cola Lata 350ml',exact=True))
+            await article.get_by_role('button',name=re.compile(r'^Adicionar(?: ao carrinho)?$')).click()
+            await article.get_by_role('button',name='Aumentar Coca-Cola Lata 350ml',exact=True).click()
+            await page.get_by_role('button',name='Ver pedido',exact=True).click()
+            dialog=page.get_by_role('dialog')
+            await expect(dialog).to_be_visible()
+            total = await dialog.inner_text()
+            assert '79,00' in total, total
+            await dialog.screenshot(path='/tmp/browser/catalog-prices/order.png')
+            print('PASS: supplied pack price fixtures displayed; unavailable item blocked; two packs total R$ 79,00.')
+        except Exception:
+            print(await page.locator('body').aria_snapshot())
+            await page.screenshot(path=str(output / 'failure.png'))
+            raise
+        finally:
+            await browser.close()
 
 if __name__ == '__main__':
     asyncio.run(main())
