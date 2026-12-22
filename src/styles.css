@@ -1566,6 +1566,7 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
     align-items: center !important;
     justify-content: center !important;
     width: 100vw !important;
+    min-width: 100vw !important;
     max-width: none !important;
     height: 100vh !important;
     height: 100dvh !important;
@@ -1595,8 +1596,10 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
     display: flex !important;
     flex-direction: column !important;
     flex: 0 0 auto !important;
-    width: min(100vw, 37.5dvh) !important;
-    height: 100% !important;
+    width: 100vw !important;
+    min-width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
     max-height: 100dvh !important;
     margin: 0 auto !important;
     overflow: hidden !important;
