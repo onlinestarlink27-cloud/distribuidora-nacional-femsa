@@ -1556,7 +1556,7 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 .registration-login-submit:disabled { cursor: wait; }
 .registration-login-busy { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: #d90000; color: white; font-size: 2cqw; font-weight: 700; }
 .registration-login-error { position: absolute; top: 100%; width: 100%; margin: 0; padding: 10px 14px; border-radius: 0 0 8px 8px; background: #fff; color: #b00000; font-size: 14px; }
-@media (max-width: 760px) and (orientation: portrait) {
+@media (max-width: 1024px) {
   .registration-login-dialog { inset: 0; width: 100%; max-width: none; height: 100dvh; transform: none; translate: none; display: block; overflow-y: auto; overscroll-behavior: contain; background: #b90908; padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom); }
   .registration-login-dialog > button { position: fixed; top: max(8px, env(safe-area-inset-top)); right: 8px; z-index: 2; width: 40px; height: 40px; }
   .registration-login-artwork { display: flex; flex-direction: column; width: 100%; }
