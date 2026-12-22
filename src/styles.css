@@ -1556,7 +1556,7 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 .registration-login-submit:disabled { cursor: wait; }
 .registration-login-busy { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: #d90000; color: white; font-size: 2cqw; font-weight: 700; }
 .registration-login-error { position: absolute; top: 100%; width: 100%; margin: 0; padding: 10px 14px; border-radius: 0 0 8px 8px; background: #fff; color: #b00000; font-size: 14px; }
-@media (max-width: 1024px) {
+@media (max-width: 1024px), (pointer: coarse) {
   /* Mobile: reorganiza a imagem original em duas metades verticais.
      A metade de marca fica em cima e o formulário original embaixo. */
   .registration-login-dialog {
