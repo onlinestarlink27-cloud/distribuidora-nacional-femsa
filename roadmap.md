@@ -1,4 +1,5 @@
 # Acesso ao acompanhamento
+- [x] Já sou cliente em tela cheia no celular, com as duas partes da arte organizadas verticalmente e campos maiores. Imagem, preenchimento, mostrar/ocultar senha e fechamento conferidos em sete tamanhos; mensagem de credenciais incorretas conferida com resposta simulada, sem usar contas reais.
 - [x] Já sou cliente, criação de senha no cadastro e acompanhamento privado com CPF e senha implementados, sem perfil adicional ou e-mail. Credenciais protegidas por RLS conferidas; senha incorreta e chave inválida recusadas no serviço real. Entrada válida, recarga e aprovação conferidas com respostas simuladas.
 - [ ] Repetir cadastro completo com criação de senha, entrada válida e aprovação reais com uma conta de teste autorizada; não usar dados ou senhas de clientes existentes.
 
