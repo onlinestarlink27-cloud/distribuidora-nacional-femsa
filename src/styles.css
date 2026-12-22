@@ -1562,6 +1562,11 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
   .registration-login-dialog {
     position: fixed !important;
     inset: 0 !important;
+    /* Sobrescreve left/top 50% usados pelo Dialog do Radix no desktop. */
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
