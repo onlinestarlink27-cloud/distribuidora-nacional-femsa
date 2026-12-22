@@ -1557,8 +1557,8 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 .registration-login-busy { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: #d90000; color: white; font-size: 2cqw; font-weight: 700; }
 .registration-login-error { position: absolute; top: 100%; width: 100%; margin: 0; padding: 10px 14px; border-radius: 0 0 8px 8px; background: #fff; color: #b00000; font-size: 14px; }
 @media (max-width: 1024px) {
-  /* Radix/Tailwind centraliza o dialog por padrão. No celular, anulamos
-     explicitamente todas as coordenadas para garantir viewport completa. */
+  /* No celular, o acesso ocupa a viewport inteira e mostra somente
+     o painel do formulário, centralizado sem empilhar a arte inferior. */
   .registration-login-dialog,
   [data-radix-dialog-content].registration-login-dialog {
     position: fixed !important;
@@ -1567,40 +1567,79 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
     top: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     width: 100vw !important;
-    max-width: none !important;
     min-width: 100vw !important;
+    max-width: none !important;
     height: 100vh !important;
     height: 100dvh !important;
     max-height: none !important;
     margin: 0 !important;
-    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) !important;
+    padding: max(8px, env(safe-area-inset-top)) 0 max(8px, env(safe-area-inset-bottom)) !important;
     transform: none !important;
     translate: none !important;
     animation: none !important;
     transition: none !important;
-    display: block !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain;
+    overflow: hidden !important;
     box-sizing: border-box !important;
+    border: 0 !important;
     border-radius: 0 !important;
-    background: #b90908;
+    background: #b90908 !important;
   }
-  .registration-login-dialog > button { position: fixed; top: max(8px, env(safe-area-inset-top)); right: 8px; z-index: 2; width: 40px; height: 40px; }
-  .registration-login-artwork { display: flex; flex-direction: column; width: 100%; }
-  .registration-login-fields { order: -1; }
-  .registration-login-introduction, .registration-login-fields { display: block; position: relative; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; }
-  .registration-login-introduction > img, .registration-login-fields > img { position: absolute; top: 0; width: 200%; max-width: none; height: 100%; }
-  .registration-login-introduction > img { left: 0; }
-  .registration-login-fields > img { left: -100%; }
-  .registration-login-document, .registration-login-password { left: 23.8%; font-size: max(16px, 4cqw); padding-inline: .4cqw; }
-  .registration-login-document { width: 62.6%; }
-  .registration-login-password { width: 54%; }
-  .registration-login-eye { left: 78.8%; width: 9.8%; }
-  .registration-login-submit { left: 9.2%; width: 81%; }
-  .registration-login-busy { font-size: 4cqw; }
-  .registration-login-error { position: fixed; top: auto; bottom: 0; left: 0; z-index: 3; border-radius: 0; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .registration-login-dialog > button {
+    position: fixed !important;
+    top: max(8px, env(safe-area-inset-top)) !important;
+    right: 8px !important;
+    z-index: 5 !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .registration-login-artwork {
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: min(100vw, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.75)) !important;
+    max-width: 100vw !important;
+    margin: 0 auto !important;
+  }
+  .registration-login-introduction { display: none !important; }
+  .registration-login-fields {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+    overflow: hidden !important;
+  }
+  .registration-login-fields > img {
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 200% !important;
+    max-width: none !important;
+    height: 100% !important;
+  }
+  .registration-login-document, .registration-login-password {
+    left: 23.8% !important;
+    font-size: max(16px, 4cqw) !important;
+    padding-inline: .4cqw !important;
+  }
+  .registration-login-document { width: 62.6% !important; }
+  .registration-login-password { width: 54% !important; }
+  .registration-login-eye { left: 78.8% !important; width: 9.8% !important; }
+  .registration-login-submit { left: 9.2% !important; width: 81% !important; }
+  .registration-login-busy { font-size: 4cqw !important; }
+  .registration-login-error {
+    position: absolute !important;
+    top: auto !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    left: 8px !important;
+    z-index: 4 !important;
+    width: calc(100% - 16px) !important;
+    border-radius: 8px !important;
+  }
 }
 .cadastro-success-page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #f7f6fb; }
 .cadastro-success-artwork { --zoom: 1; flex: 1 0 auto; display: flex; flex-direction: column; width: min(100%, calc((100svh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2 / 3)); max-width: 768px; margin-inline: auto; overflow: hidden; }
