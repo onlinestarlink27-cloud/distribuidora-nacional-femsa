@@ -226,13 +226,13 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
       ) : leads.length === 0 ? (
         <p className="panel-muted mt-4 text-sm">Nenhum cadastro ainda.</p>
       ) : (
-        <div className="mt-5 min-w-0 divide-y divide-border">
-          {approvalMessage && <p role="status" className="panel-alert ok">{approvalMessage}</p>}
+        <div className="mt-5 grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
+          {approvalMessage && <p role="status" className="panel-alert ok xl:col-span-2">{approvalMessage}</p>}
           {leads.map((l) => (
-            <article key={l.id} aria-label={`Cadastro de ${l.full_name || "cliente"}`} className="min-w-0 py-6 first:pt-0">
+            <article key={l.id} aria-label={`Cadastro de ${l.full_name || "cliente"}`} className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/90 via-slate-900/75 to-slate-950/95 p-4 shadow-lg shadow-black/20 ring-1 ring-white/[0.03] transition-colors hover:border-sky-400/30 sm:p-5">
               <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1 basis-48">
-                  <h3 className="whitespace-pre-wrap break-words text-lg font-bold text-foreground [overflow-wrap:anywhere]">{l.full_name || "Nome não informado"}</h3>
+                  <h3 className="whitespace-pre-wrap break-words text-lg font-extrabold tracking-tight text-foreground [overflow-wrap:anywhere]">{l.full_name || "Nome não informado"}</h3>
                   <p className="mt-1 text-xs text-muted-foreground">Atualizado há {timeAgo(l.updated_at)}</p>
                 </div>
                 <div className="flex flex-wrap items-center justify-end gap-2">
@@ -244,9 +244,9 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
                   {canDelete && <Button variant="outline" size="sm" onClick={() => remove(l.id)} className="panel-btn-ghost danger" aria-label={`Excluir cadastro de ${l.full_name || "cliente"}`}><Trash2 /> Excluir</Button>}
                 </div>
               </div>
-              <dl className="grid min-w-0 grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2">
-                <div className="min-w-0">
-                  <dt className="mb-1 text-xs font-semibold text-muted-foreground">WhatsApp</dt>
+              <dl className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="min-w-0 rounded-xl border border-white/10 bg-black/20 p-3">
+                  <dt className="mb-1 text-[11px] font-bold uppercase tracking-wider text-sky-300">WhatsApp</dt>
                   <dd className="break-words text-sm text-foreground [overflow-wrap:anywhere]">{l.phone ? <a href={`https://wa.me/${l.phone.length > 11 ? l.phone : `55${l.phone}`}`} target="_blank" rel="noreferrer" className="font-mono underline underline-offset-4">{l.phone}</a> : "Não informado"}</dd>
                 </div>
                 {[
@@ -258,12 +258,12 @@ export default function LeadsMonitor({ tenantId, showCode = false }: { tenantId?
                   ...(showCode ? [{ label: "Link de origem (código)", value: l.tenant_code || "site" }] : []),
                   { label: "Cadastro criado em", value: new Date(l.created_at).toLocaleString("pt-BR") },
                   { label: "Última atualização", value: new Date(l.updated_at).toLocaleString("pt-BR") },
-                ].map(field => <div key={field.label} className={`min-w-0 ${field.wide ? "md:col-span-2" : ""}`}>
-                  <dt className="mb-1 text-xs font-semibold text-muted-foreground">{field.label}</dt>
+                ].map(field => <div key={field.label} className={`min-w-0 rounded-xl border border-white/10 bg-black/20 p-3 ${field.wide ? "sm:col-span-2" : ""}`}>
+                  <dt className="mb-1 text-[11px] font-bold uppercase tracking-wider text-sky-300/90">{field.label}</dt>
                   <dd className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground [overflow-wrap:anywhere]">{field.value || "Não informado"}</dd>
                 </div>)}
-                <div className="min-w-0">
-                  <dt className="mb-2 text-xs font-semibold text-muted-foreground">Foto da frente do estabelecimento</dt>
+                <div className="min-w-0 rounded-xl border border-white/10 bg-black/20 p-3">
+                  <dt className="mb-2 text-[11px] font-bold uppercase tracking-wider text-sky-300/90">Foto da frente do estabelecimento</dt>
                   <dd>{l.facade_photo_path ? <Button type="button" size="sm" variant="outline" className="panel-btn-ghost" aria-expanded={openPhoto?.id === l.id} onClick={() => togglePhoto(l)}><Camera /> {openPhoto?.id === l.id ? "Ocultar foto" : "Ver foto"}</Button> : <span className="text-sm text-muted-foreground">Não enviada</span>}</dd>
                 </div>
               </dl>
