@@ -1617,3 +1617,63 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 .cadastro-success-support { top: 89.2%; }
 .cadastro-success-home:focus-visible, .cadastro-success-support:focus-visible { outline: 3px solid #151722; outline-offset: 2px; }
 .cadastro-success-contact { position: absolute; top: 96.75%; left: 31%; width: 21%; height: 2%; background: #f6f6fa; color: #313744; font-size: 1.8cqw; font-weight: 600; text-align: center; }
+
+
+/* Correção definitiva do acesso "Já sou cliente" em telas móveis.
+   Seletor específico para o conteúdo Radix, evitando que as classes padrão
+   do Dialog limitem ou centralizem o painel dentro da viewport. */
+@media screen and (max-width: 1024px), screen and (pointer: coarse) {
+  html body [data-radix-dialog-content].registration-login-dialog {
+    position: fixed !important;
+    inset: 0 !important;
+    inset-block: 0 !important;
+    inset-inline: 0 !important;
+    width: 100vw !important;
+    width: 100dvw !important;
+    min-width: 100vw !important;
+    max-width: none !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    translate: none !important;
+    animation: none !important;
+    overflow: hidden !important;
+  }
+
+  html body [data-radix-dialog-content].registration-login-dialog > form.registration-login-artwork {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    aspect-ratio: auto !important;
+    transform: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  html body [data-radix-dialog-content].registration-login-dialog > form.registration-login-artwork > img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: fill !important;
+  }
+}
