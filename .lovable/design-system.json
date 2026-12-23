@@ -1,0 +1,2595 @@
+{
+  "meta": {
+    "name": "Projeto coca",
+    "package": "@ws-workspace-01m9nsj842fh3v99fagp137n7r/ed5b4148-7c30-4403-8283-3df03f3f4698",
+    "version": "1.0.0",
+    "framework": "react",
+    "css_framework": "tailwind",
+    "starter_template": "custom_design_system_tailwind",
+    "theme_files": [
+      "src/styles.css"
+    ],
+    "source_type": "local",
+    "source_manifest": {
+      "#enrichment": "5c3ff4ad2a589a601c77abb9a753f8eaae34523e454d73133f5e66fca8aa850a",
+      ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
+      ".lovable/north-star/north-star.md": "776eb75b98c3b81dbda81050328508e3",
+      ".lovable/plan/ampliar-a-foto-principal-da-página-inicial-2026-10-11.md": "a9995536250d2d2e981903f55a002486",
+      ".lovable/plan/botão-excluir-nos-códigos-de-compra-2026-11-19.md": "3436d32faf64e3d36ca7df657d54753f",
+      ".lovable/plan/finalizar-foto-inicial-e-botão-pagar-2026-10-09.md": "8b7ecd722067a87e59c17a1069a50c86",
+      ".lovable/plan/foto-do-cliente-foto-de-fundo-e-cards-mais-profissionais-na-2026-11-19.md": "e8f1c373624ca42759de810e1fed92cf",
+      ".lovable/plan/loja-começar-a-comprar-catálogo-editável-no-admin-2026-10-07.md": "be51ad416fcf6f4d79775aaa464ce026",
+      ".lovable/plan/reformulação-premium-da-página-inicial-distribuidora-naciona-2026-12-16.md": "fc82148e2414e93a380a6fbf526915af",
+      ".lovable/project.json": "d4572edc12d2d86cac2aacfded697ad4",
+      ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
+      ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
+      "AGENTS.md": "61038bea9af5618ff698df4144a1b5f8",
+      "README.md": "cb050f2e52d30dc04f2e5cbcf7b2767a",
+      "bunfig.toml": "6bba18884679812ad2b6cd0c31d34c56",
+      "components.json": "30d3d035361ce807021f5c54620962e9",
+      "drizzle.config.ts": "011f5bf89dcf3d5f2257ad47bad2245b",
+      "drizzle/migrations/0000_create_products.sql": "4ef3daac1fd25d5365d9a8b4a2497d43",
+      "drizzle/migrations/0001_product_image_reads_and_validation.sql": "dd0115021d4775891900bba27ffdd9a9",
+      "drizzle/migrations/0002_manual_store_payment_settings.sql": "ec6f26f8774ee69ca6767f3a0dce7783",
+      "drizzle/migrations/0003_home_image_settings_and_storage.sql": "bf1bdd7e9f135f179422e0946ee383f2",
+      "drizzle/migrations/0004_private_home_image_reads.sql": "d9bdd678a63bc0f08ed27a4ab7fd6032",
+      "drizzle/migrations/0005_catalog_gallery_public_read.sql": "c97acefa29bd89de81b1147a725d4a1a",
+      "drizzle/migrations/0006_store_customer_access_codes.sql": "b688148c5bd1d388d4d3e98a409f7ca8",
+      "drizzle/migrations/0007_registration_facade_photos.sql": "9e0bd5db2b551ff2c3fcc437b2f12436",
+      "drizzle/migrations/0008_admin_facade_photo_cleanup.sql": "eb72c74c49b99783a376dae4e6944686",
+      "drizzle/migrations/0009_bind_facade_photo_reads.sql": "39ae50bb81e8210e9aa023bd144e35a9",
+      "drizzle/migrations/0010_store_customer_orders.sql": "bd5e4d7541aaa3ffc523820a42eea3d3",
+      "drizzle/migrations/0011_customer_photos.sql": "1426d4d767a717d5f1077b9c5797bc1f",
+      "drizzle/migrations/0012_product_units_per_pack.sql": "06f0c0047eaa8d644939c5e2ace80702",
+      "drizzle/migrations/0013_comodato_validation_activation_purchase.sql": "65ea7d416e4912ab20be346dfd3e722a",
+      "drizzle/migrations/0014_registration_approval.sql": "cefaefbe1ef1bf6bf1a26c9586e4dd8c",
+      "drizzle/migrations/0015_registration_password_access.sql": "f7fb350bc9d0d441cc484092dcc8ccae",
+      "drizzle/migrations/meta/0000_snapshot.json": "9d520acde3d85db830becfb53fb1d8bc",
+      "drizzle/migrations/meta/0001_snapshot.json": "c530cbe9facc8666b9cf806c826d2c0e",
+      "drizzle/migrations/meta/0002_snapshot.json": "3b1947a1c228e4c57707d27949b5a943",
+      "drizzle/migrations/meta/0003_snapshot.json": "8fc98db7c1d8688a58d48cd9aa553781",
+      "drizzle/migrations/meta/0004_snapshot.json": "a6ab94255f09244e397d95eeedb231a6",
+      "drizzle/migrations/meta/0005_snapshot.json": "9898452fbe9e8daa9b4eab1873731b3e",
+      "drizzle/migrations/meta/0006_snapshot.json": "36807a76466e4eefb3e06c28e3f0402a",
+      "drizzle/migrations/meta/0007_snapshot.json": "1de141ada079f6fdbd15f53101a08fe8",
+      "drizzle/migrations/meta/0008_snapshot.json": "ce905af26f5bdba96eb1b112ff0b6297",
+      "drizzle/migrations/meta/0009_snapshot.json": "0144aad6633bc3b936021045e1d0b048",
+      "drizzle/migrations/meta/0010_snapshot.json": "474eb15137c4e69b8332392a97317669",
+      "drizzle/migrations/meta/0011_snapshot.json": "cf7ff282104b167f3196eda7a3d5f791",
+      "drizzle/migrations/meta/0012_snapshot.json": "6a461722e64f186c274a76aacd0eab42",
+      "drizzle/migrations/meta/0013_snapshot.json": "e636f776a3c1d3b214ac0d88554e1636",
+      "drizzle/migrations/meta/0014_snapshot.json": "ca19cd145bf9d6aa4f7e22e9068b2f98",
+      "drizzle/migrations/meta/0015_snapshot.json": "8f039497757621c8a17181eea7c81672",
+      "drizzle/migrations/meta/_journal.json": "e167abc986f7463313adb777f8904742",
+      "drizzle/schema.ts": "a60267d05d7dd11572f02686241f37c6",
+      "eslint.config.js": "653b9933038bf5dcf6fcfd0889774f99",
+      "h?w:h]": "d41d8cd98f00b204e9800998ecf8427e",
+      "h?w:h]x%[fx:w": "d41d8cd98f00b204e9800998ecf8427e",
+      "index.html": "25d70d3c3ed95c2a32cd098ab967ab9e",
+      "package.json": "e3c4e1c8a7d70c852277bd274da9cf7d",
+      "public/favicon.png": "a6c6a0ee0c947a688a433d3e37aaf959",
+      "public/og-image.jpg": "eb317d3a20c29ea89cd718ade8881840",
+      "roadmap.md": "7f276a137bc8772d3917dbf592b53e88",
+      "src/assets/acesso-ja-sou-cliente.jpeg.asset.json": "c35d181da5df2e1c7663ae65748a917c",
+      "src/assets/adega.jpg.asset.json": "5f682112c4975cbd04ea3694de63da8a",
+      "src/assets/bar-coca.jpg": "dc132e25a587479e2c335bf1c09513b8",
+      "src/assets/bar-coca.jpg.asset.json": "4804a27e7d0fe5ab0b95ab45d93305f4",
+      "src/assets/bar-real.jpg.asset.json": "c2c35fd5ac3f8668c91d0a9ef88e1437",
+      "src/assets/beneficios-home.jpeg.asset.json": "8fdf982f874aaeecbadb105c6a725f0e",
+      "src/assets/beneficios-juntos.jpeg.asset.json": "3cf25ec4db15262513d159ab7f3b26e2",
+      "src/assets/cadastro-em-analise.jpeg.asset.json": "2a0121801175a5864f625b1b1f7eade1",
+      "src/assets/cadastro-estabelecimento.jpeg.asset.json": "dd2c775a5455d448e986eba9309f4a9a",
+      "src/assets/catalog-banner.png.asset.json": "193851d3a57fbbff4287db292c853231",
+      "src/assets/catalog/beer-amstel.jpg.asset.json": "d0ffe6d18d4b274d263d8e95448566a2",
+      "src/assets/catalog/beer-black-princess.jpg.asset.json": "d3498294364fec60cc646d758e02297e",
+      "src/assets/catalog/beer-bohemia.jpg.asset.json": "d6c3c1bdb0e4c0109b690cf4500ba55a",
+      "src/assets/catalog/beer-brahma-chopp.jpg.asset.json": "471bc63312df9d17c8d1e5bd7f2ec21c",
+      "src/assets/catalog/beer-brahma-duplo.jpg.asset.json": "618874b654f822685f980ce7af40fa25",
+      "src/assets/catalog/beer-budweiser-lata.jpg.asset.json": "ba4cd4df3fe1ebffa182c854d8a9e96f",
+      "src/assets/catalog/beer-budweiser.jpg.asset.json": "562076ba1a279fdee60acfc9c272ff4f",
+      "src/assets/catalog/beer-corona.jpg.asset.json": "a36fd3a88e3c712d8dae7e1913d6587e",
+      "src/assets/catalog/beer-coronita.jpg.asset.json": "df020b804cbfeb5aff936554aa671644",
+      "src/assets/catalog/beer-estrella.jpg.asset.json": "0944c370fa8acf02424ff61dbd7a16e2",
+      "src/assets/catalog/beer-heineken-lata.jpg.asset.json": "00333f040715364fd0efcca5f72a2747",
+      "src/assets/catalog/beer-heineken.jpg.asset.json": "3e90d91b018df662ea3e2eb2cca17494",
+      "src/assets/catalog/beer-itaipava.jpg.asset.json": "96ca11b1a38a963930062a196accdfd8",
+      "src/assets/catalog/beer-original.jpg.asset.json": "2d37b504bb2124fec0f94f8680a31241",
+      "src/assets/catalog/beer-petra.jpg.asset.json": "9cd7f833f4256d6e7ab37bb1522539da",
+      "src/assets/catalog/beer-stella.jpg.asset.json": "47be38f7f5ccb9e744481350e6848b14",
+      "src/assets/catalog/beer-subzero.jpg.asset.json": "09e1c96442acff0b06d2f298b6ac8bc0",
+      "src/assets/catalog/charrua-2l.jpg.asset.json": "671bf669f3bf4a84b5775392682c8d9c",
+      "src/assets/catalog/coca-1l.jpg.asset.json": "4f14c0aece9d22836cc304cd87d3d346",
+      "src/assets/catalog/eisenbahn-lata.jpg.asset.json": "85a373c3584feea132c0fe17eb81761b",
+      "src/assets/catalog/eisenbahn-longneck.jpg.asset.json": "02b4c0f9f177d789ab1c908ee2b527b6",
+      "src/assets/catalog/kaiser-350.jpg.asset.json": "d3d370361e8bc834d04b3f2137474be0",
+      "src/assets/catalog/kuat-2l.jpg.asset.json": "9bea68b0896e4da310052e72b2987fb5",
+      "src/assets/catalog/monster-mango.jpg.asset.json": "06870ac6c9c2852f9d5644780a19f7d2",
+      "src/assets/catalog/official-0.jpg.asset.json": "0c3a81cedb7724a68dc5b8ab50b6ed2b",
+      "src/assets/catalog/official-10.jpg.asset.json": "41aeb6ad027d2f3719a8600eeee2ae8f",
+      "src/assets/catalog/official-101.jpg.asset.json": "30bf18792ea430b47676f7b6c68ee094",
+      "src/assets/catalog/official-102.jpg.asset.json": "492b4f3c88a4ef3df0596478b9630529",
+      "src/assets/catalog/official-11.jpg.asset.json": "faa806ab35c60e553ee99164a832f0d3",
+      "src/assets/catalog/official-123.jpg.asset.json": "62d1eb023af458471d98315db6c39fef",
+      "src/assets/catalog/official-127.jpg.asset.json": "359a46af6a920d5f4818903e8dd74e7c",
+      "src/assets/catalog/official-128.jpg.asset.json": "791c62a6f03c2de35d4fdfc82acd45e0",
+      "src/assets/catalog/official-129.jpg.asset.json": "2e7e330fc23918b51a6b21b49a2a0738",
+      "src/assets/catalog/official-134.jpg.asset.json": "9f1e8b6eca79d43330bc8b6d3cd10a2d",
+      "src/assets/catalog/official-137.jpg.asset.json": "8f6b63f371cd37e0ffec9433c78ea889",
+      "src/assets/catalog/official-138.jpg.asset.json": "08ea810cc9bd63dbf34ed6f2375fe713",
+      "src/assets/catalog/official-140.jpg.asset.json": "7fee5445c783cabb32fcec6921cadcdf",
+      "src/assets/catalog/official-141.jpg.asset.json": "a2515555d9c0f4b9dbf652e65ac5189a",
+      "src/assets/catalog/official-146.jpg.asset.json": "a397dd48d9302df9c338ac175d42e266",
+      "src/assets/catalog/official-149.jpg.asset.json": "70771c75c12f5e00f59f3a0c39d308f7",
+      "src/assets/catalog/official-163.jpg.asset.json": "cc70d07de73b9adb3970f4b9bfe6879f",
+      "src/assets/catalog/official-17.jpg.asset.json": "d3a9f3c80729ae04d35a6896a993ba26",
+      "src/assets/catalog/official-172.jpg.asset.json": "7bbebc193d8a1397cd0bc00d27d90879",
+      "src/assets/catalog/official-177.jpg.asset.json": "7e95a22f343ae377ca57f5659f69222a",
+      "src/assets/catalog/official-179.jpg.asset.json": "bc3d3736c9e57a05d660c71c29b00ee7",
+      "src/assets/catalog/official-180.jpg.asset.json": "149ba362ba80d1f243d2ee2066023b90",
+      "src/assets/catalog/official-181.jpg.asset.json": "4f6dc3c6be7b6278a084fa00a42b7ebb",
+      "src/assets/catalog/official-182.jpg.asset.json": "b7f1d41548e64519dd6b6f31bda68056",
+      "src/assets/catalog/official-19.jpg.asset.json": "8cbbd95de6803bbc1d0ff9b3256452f3",
+      "src/assets/catalog/official-2.jpg.asset.json": "a0ceb733f9285476b1edb176261e3662",
+      "src/assets/catalog/official-211.jpg.asset.json": "a08c029f27f8b77b89e14e3a77a0f1f9",
+      "src/assets/catalog/official-212.jpg.asset.json": "dcfb86850a4d00b2f13312f492c0cf41",
+      "src/assets/catalog/official-215.jpg.asset.json": "524a46853e3e06d708e229b766fdc3c7",
+      "src/assets/catalog/official-236.jpg.asset.json": "059630a41c51bec021560ad9abfe3ede",
+      "src/assets/catalog/official-237.jpg.asset.json": "336bd52e28006b6cb7f19dd1da2c8d89",
+      "src/assets/catalog/official-25.jpg.asset.json": "458cf263bbf9b3fbbac0274da2818715",
+      "src/assets/catalog/official-26.jpg.asset.json": "a668d79bae6aa496465d7e00b18d92d4",
+      "src/assets/catalog/official-27.jpg.asset.json": "25994cb6eb7d11f6830f519155c78edf",
+      "src/assets/catalog/official-29.jpg.asset.json": "12dc63b20d729dc70fc7e590227a76d4",
+      "src/assets/catalog/official-30.jpg.asset.json": "fc1b4fe176e6cb29cd2dded061a68583",
+      "src/assets/catalog/official-32.jpg.asset.json": "49c8f104814255d84f0d4983cfb1f48e",
+      "src/assets/catalog/official-33.jpg.asset.json": "1771dbe50e6a5b98e5b347d156c15553",
+      "src/assets/catalog/official-34.jpg.asset.json": "6d2db164f58f75c77710d1371ef07953",
+      "src/assets/catalog/official-35.jpg.asset.json": "cb30137d106be981832450b4082546da",
+      "src/assets/catalog/official-37.jpg.asset.json": "5e9fd014041c92a012b264b4a771a8cd",
+      "src/assets/catalog/official-4.jpg.asset.json": "478c59931c28b9537bd353b8b4ca7bd0",
+      "src/assets/catalog/official-43.jpg.asset.json": "588128b1dfd37d2a4b34abb0248706bf",
+      "src/assets/catalog/official-50.jpg.asset.json": "6ca3a77a9d93fc604a03143f3aa3e3fc",
+      "src/assets/catalog/official-52.jpg.asset.json": "fc15689ab544ae071ee65f1269809761",
+      "src/assets/catalog/official-53.jpg.asset.json": "d195329beea1d3cd5c7484cbdcbd07da",
+      "src/assets/catalog/official-54.jpg.asset.json": "1d8bc9c3aa550252fa129bd81844af67",
+      "src/assets/catalog/official-60.jpg.asset.json": "e59aade13acdfa0bec5bf1bdea05da8a",
+      "src/assets/catalog/official-63.jpg.asset.json": "22a0b78dd52800eb2de688b4daa90dc0",
+      "src/assets/catalog/official-64.jpg.asset.json": "eb7ba3304181ecb18d20e158af7ca421",
+      "src/assets/catalog/official-65.jpg.asset.json": "fd2cf7a0c9a9f5076a4d25f58cfbd4e7",
+      "src/assets/catalog/official-68.jpg.asset.json": "d499ff77c8dfbb0433efbceb59de8fe0",
+      "src/assets/catalog/official-7.jpg.asset.json": "66a01a8c73763703b95cb7e0cc8530a3",
+      "src/assets/catalog/official-74.jpg.asset.json": "bc0f372d223bf644e11a5bff549ec44f",
+      "src/assets/catalog/official-76.jpg.asset.json": "b8542ae3e8988fde61828933b30e8914",
+      "src/assets/catalog/official-81.jpg.asset.json": "a280abf86289afed290b533f3a84cb76",
+      "src/assets/catalog/official-82.jpg.asset.json": "884cfd3595f42f57bb7ca1a91502efc7",
+      "src/assets/catalog/official-83.jpg.asset.json": "1eee733ca072232d63f316b8ba19d3ff",
+      "src/assets/catalog/official-86.jpg.asset.json": "11f7bc0ff4b64a1c549737c886e7514c",
+      "src/assets/catalog/official-87.jpg.asset.json": "15baef89d3f5da0c24136d7afed74179",
+      "src/assets/catalog/official-88.jpg.asset.json": "2512e0dcf03b7ab08af311ba0425e1a2",
+      "src/assets/catalog/official-94.jpg.asset.json": "5d5ebd7b96b9abbbff4472cede012a8d",
+      "src/assets/catalog/official-95.jpg.asset.json": "ee8a3ff4f5df2275341527061d4a6bc3",
+      "src/assets/catalog/official-97.jpg.asset.json": "77cda260c50bff644c0960d7b691623f",
+      "src/assets/catalog/official-98.jpg.asset.json": "7b1dad82298dcd6c6f960679760cdc29",
+      "src/assets/catalog/redbull-amber.jpg.asset.json": "18e324155a99af7eb46c01aaf01ad1eb",
+      "src/assets/catalog/redbull-blue-sugarfree.jpg.asset.json": "83a0a99614fdf086c1ad8971abce9f1a",
+      "src/assets/catalog/redbull-blue.jpg.asset.json": "3339cc5e52a4a8c3b347f18aaa949c70",
+      "src/assets/catalog/redbull-festival.jpg.asset.json": "906390a3d02bcf2b97d85389afc41d99",
+      "src/assets/catalog/redbull-green-curuba.jpg.asset.json": "e16e0dbbaf901c8b5b0629659db08b32",
+      "src/assets/catalog/redbull-green.jpg.asset.json": "4732592aa4e0a6933a4a7c3d926263b2",
+      "src/assets/catalog/redbull-original.jpg.asset.json": "f448219fb750f3824bf8a4f33279b5d4",
+      "src/assets/catalog/redbull-peach.jpg.asset.json": "32b7601cf2d7a245b2b18c6dfb0f98c7",
+      "src/assets/catalog/redbull-pink-regular.jpg.asset.json": "ae074dc84df8bd20028af4e7692a881f",
+      "src/assets/catalog/redbull-pink.jpg.asset.json": "038f68a6e9ae302bd9b1311307fa9eaf",
+      "src/assets/catalog/redbull-pomelo.jpg.asset.json": "03950aca7a8add2938444fd019cee518",
+      "src/assets/catalog/redbull-purple.jpg.asset.json": "68e4a5176391094f81edf52965fb0d75",
+      "src/assets/catalog/redbull-red-sugarfree.jpg.asset.json": "b885a177bb85b77e7e0419fb4464701d",
+      "src/assets/catalog/redbull-red.jpg.asset.json": "4970e534a938af0a20d391d64bc435f5",
+      "src/assets/catalog/redbull-ruby.jpg.asset.json": "48bbe3d602277bd7a0dc7c87f16caa78",
+      "src/assets/catalog/redbull-sea-blue.jpg.asset.json": "de29400bd3b18d60dcd757d5d4cc1130",
+      "src/assets/catalog/redbull-spring.jpg.asset.json": "650f4289cca0b8e17b996b411523d034",
+      "src/assets/catalog/redbull-sugarfree.jpg.asset.json": "339d50cc500a76b5f947c0b9a1e0a270",
+      "src/assets/catalog/redbull-summer-dragon.jpg.asset.json": "4c97070c623ed03885825a84e3f09e28",
+      "src/assets/catalog/redbull-summer-kiwi.jpg.asset.json": "de8f8c0009352229b3ccf85549b078f2",
+      "src/assets/catalog/redbull-summer-peach.jpg.asset.json": "5e4e19aaaa5faa77acb7fa11140ee598",
+      "src/assets/catalog/redbull-white.jpg.asset.json": "b9c316099d77a97081d65ef0bd90bbcc",
+      "src/assets/catalog/redbull-winter-fig.jpg.asset.json": "e8c042679ac67f6a322478a9d65d7020",
+      "src/assets/catalog/redbull-winter-pomegranate.jpg.asset.json": "cc21851fe7ec1967806db39187fa9663",
+      "src/assets/catalog/redbull-winter-vanilla.jpg.asset.json": "f34014ee7573141ad2ebae6ed4da96f7",
+      "src/assets/catalog/redbull-yellow.jpg.asset.json": "174d6b61423904db9b31458546efb95c",
+      "src/assets/catalog/redbull-zero.jpg.asset.json": "6bb4aa0f18d229646972e0dbdb61d1db",
+      "src/assets/catalog/reference-01.jpg.asset.json": "49994babc45df6b90730db9123d983c6",
+      "src/assets/catalog/reference-02.jpg.asset.json": "34e7cb66742e560628917f890d8e4e74",
+      "src/assets/catalog/reference-03.jpg.asset.json": "6a9ffacf3e03ba8012a2389ed5dd653d",
+      "src/assets/catalog/reference-04.jpg.asset.json": "df26aa140efb0681d15993f46df57b9f",
+      "src/assets/catalog/reference-05.jpg.asset.json": "7b496ea6b3add9efc9dd5c27dd93e00e",
+      "src/assets/catalog/reference-06.jpg.asset.json": "2a4bfdffff64640b3f24778c0d01d530",
+      "src/assets/catalog/reference-07.jpg.asset.json": "9e9daee8a73f5a5d9a42be8489dcb343",
+      "src/assets/catalog/reference-08.jpg.asset.json": "b9ee68b5aabbc195d82406ca03ca7c0a",
+      "src/assets/catalog/reference-10.jpg.asset.json": "5172e265890335400477c95c100a170b",
+      "src/assets/catalog/reference-11.jpg.asset.json": "a9a31b4ad181096f296bde4bdc5427a3",
+      "src/assets/catalog/reference-12.jpg.asset.json": "08cd1246424413ad4bebf0d1608dd330",
+      "src/assets/catalog/reference-13.jpg.asset.json": "052dc7ba2b4592d71cd511ba53b32654",
+      "src/assets/catalog/reference-14.jpg.asset.json": "68def8e29f57a1adbee939330e32625e",
+      "src/assets/catalog/reference-15.jpg.asset.json": "7765e0a6152424e242da09136d3d08dd",
+      "src/assets/catalog/reference-17.jpg.asset.json": "fa5ee2eb9c66bb408d84c70412b61861",
+      "src/assets/catalog/reference-18.jpg.asset.json": "a6f34cb7e9c23cba63d92ffcbfa0430e",
+      "src/assets/catalog/reference-19.jpg.asset.json": "ca301aa5179561ddd598167a14dfc70e",
+      "src/assets/catalog/reference-20.jpg.asset.json": "e3a873a43aecd58f30b70567fcc82ad0",
+      "src/assets/catalog/reference-21.jpg.asset.json": "efa03ed316fe0133d1c7d25ad451a143",
+      "src/assets/catalog/reference-22.jpg.asset.json": "8586d83a642b3bc13d8b603366125722",
+      "src/assets/catalog/reference-23.jpg.asset.json": "7b849702ca93b732dea1cda5d67765f4",
+      "src/assets/catalog/reference-24.jpg.asset.json": "f55389d9fe03b1c68b8e610f101e9ec3",
+      "src/assets/catalog/reference-25.jpg.asset.json": "b321a87d137954bd842cef880f4aace6",
+      "src/assets/catalog/reference-26.jpg.asset.json": "a8a2274d5bd624b1b8ac332968960b8e",
+      "src/assets/catalog/reference-27.jpg.asset.json": "adf5eff364de330bdd33bb132d39efec",
+      "src/assets/catalog/reference-28.jpg.asset.json": "a929f1e85aafa0769a2ce64ea0557fc3",
+      "src/assets/catalog/reference-29.jpg.asset.json": "e475a9791563c5407a1fd6d7ef2e8d7b",
+      "src/assets/catalog/reference-30.jpg.asset.json": "ca0fcfcc338c0bae9f9c7fea530b0c62",
+      "src/assets/catalog/reference-31.jpg.asset.json": "145b24cd351540aa354c3cfe9d863135",
+      "src/assets/catalog/reference-32.jpg.asset.json": "0b5ea24ec8270c6b18426af5e47aaf31",
+      "src/assets/catalog/reference-33.jpg.asset.json": "996d4ef5b596cd0b114d678073c2c116",
+      "src/assets/catalog/reference-34.jpg.asset.json": "711920595d01da50344f9a9526f83875",
+      "src/assets/catalog/reference-35.jpg.asset.json": "f136c4ad0fbc6439711b1d25bff4c211",
+      "src/assets/catalog/reference-36.jpg.asset.json": "d173bfc51b73a300a7352cf0fd7a0cc8",
+      "src/assets/catalog/reference-37.jpg.asset.json": "2085c550112c913fb86a9c9e3038c40b",
+      "src/assets/catalog/reference-38.jpg.asset.json": "beb778a825c5fe08e379fefab7e59a7a",
+      "src/assets/catalog/reference-39.jpg.asset.json": "0d6e217b7af6ac78959d46b212027686",
+      "src/assets/catalog/reference-40.jpg.asset.json": "e483b1afdb0a64f38aed73c2ef41ac1c",
+      "src/assets/catalog/reference-41.jpg.asset.json": "311f95c8b666ac21b50aa41df7b70f32",
+      "src/assets/catalog/reference-42.jpg.asset.json": "5ee71d33f19731dee7478d6ab347429d",
+      "src/assets/catalog/reference-43.jpg.asset.json": "3d0bbc028554156c17b79863c5adf730",
+      "src/assets/catalog/reference-45.jpg.asset.json": "270b021f9b9d5c1aeaaf24e86e1e4bf9",
+      "src/assets/catalog/reference-46.jpg.asset.json": "c0e0fc637449d9dad660ffe3a15bf86a",
+      "src/assets/catalog/reference-47.jpg.asset.json": "0fc92e3bb8b4e63516ed87c50278a96e",
+      "src/assets/catalog/reference-48.jpg.asset.json": "587df3f9a57e0f07919844436e64812c",
+      "src/assets/catalog/reference-49.jpg.asset.json": "570987d059c0bc3741f731e2e93e615f",
+      "src/assets/catalog/reference-50.jpg.asset.json": "f945018d589c36a2ae68354f96447704",
+      "src/assets/catalog/reference-52.jpg.asset.json": "dee5afb974fe09b63fd77ddf7a45881a",
+      "src/assets/catalog/reference-53.jpg.asset.json": "738ae2cad44a2f4a9dea606853cc365a",
+      "src/assets/catalog/reference-54.jpg.asset.json": "79d0244f4ad03e8f4ecc23ec8f236ed1",
+      "src/assets/catalog/reference-55.jpg.asset.json": "334bf75c408fee8d8b39ef72836d53c7",
+      "src/assets/catalog/reference-56.jpg.asset.json": "8848f35f3eeddcb837f11fc57aa9d786",
+      "src/assets/catalog/reference-57.jpg.asset.json": "8ce7aa3e60316da2910ccbf97b03e5c9",
+      "src/assets/catalog/reference-58.jpg.asset.json": "120d177f4ab46f9afdef884df79dd339",
+      "src/assets/catalog/reference-59.jpg.asset.json": "e459311343d8b90edaa5d0f78ebd81ef",
+      "src/assets/catalog/reference-60.jpg.asset.json": "e765ca4b2b4422649280e5f363c15ab3",
+      "src/assets/catalog/reference-61.jpg.asset.json": "c502c669f5bc130ec018e3b8680281e6",
+      "src/assets/catalog/reference-62.jpg.asset.json": "683de3e4a5c77103f77534f2eae304af",
+      "src/assets/catalog/reference-63.jpg.asset.json": "c45ac5593a015c899c8534ace3621122",
+      "src/assets/catalog/reference-64.jpg.asset.json": "2f9a38fe5ae85cf7e8dc4e5ab6292bee",
+      "src/assets/catalog/reference-65.jpg.asset.json": "720d62ac9cae449e404724e2889f48eb",
+      "src/assets/catalog/reference-66.jpg.asset.json": "d1a759bc19c7b883deaf86bf3af9b2db",
+      "src/assets/catalog/reference-68.jpg.asset.json": "2303f64cc551cfbc3a3a45f06a17ce03",
+      "src/assets/catalog/reference-69.jpg.asset.json": "2bcb81cc5de7056656276fc7bddca377",
+      "src/assets/catalog/reference-70.jpg.asset.json": "98c474224254f13a6b405d25b0b3ad1f",
+      "src/assets/catalog/reference-71.jpg.asset.json": "2f226c3237cce1c141b316bc21765ea2",
+      "src/assets/catalog/reference-72.jpg.asset.json": "70e8bf22b82ffef8e97b8447a2c236b5",
+      "src/assets/catalog/reference-73.jpg.asset.json": "e1d28064572b2c31147ce12c937465b2",
+      "src/assets/catalog/reference-74.jpg.asset.json": "c028cea61d4631c218ae95f6470903a9",
+      "src/assets/catalog/reference-75.jpg.asset.json": "4cf6d6861be6944c9f629947982764fa",
+      "src/assets/catalog/reference-76.jpg.asset.json": "fe0356eba2105ba9cd52555543a9b39e",
+      "src/assets/catalog/reference-77.jpg.asset.json": "24a143fef8b4612b9c952b489c8ad1d8",
+      "src/assets/catalog/reference-78.jpg.asset.json": "99683e19570fb58217cb84e15ab80c20",
+      "src/assets/catalog/reference-79.jpg.asset.json": "71f9280e8bb05ade637dfce7950376d2",
+      "src/assets/catalog/reference-80.jpg.asset.json": "6dc1c795075f0de5a8551947ae27a4ea",
+      "src/assets/catalog/reference-81.jpg.asset.json": "24b177c6c4d8d2d5f97d819d92d05566",
+      "src/assets/catalog/reference-82.jpg.asset.json": "cef17d7098e83ead706b650d0693894a",
+      "src/assets/catalog/reference-83.jpg.asset.json": "9e5a63e6f655ad8b79c4dad4b0250e7b",
+      "src/assets/catalog/schweppes-citrus.jpg.asset.json": "8aaf50e5e8ba673581baddd111c79f34",
+      "src/assets/catalog/sol-330.jpg.asset.json": "13ec35f40da9550e614f08e78c602215",
+      "src/assets/coca-cola-script.png": "4b6431fe28e118d2c41a4fb1140f49ab",
+      "src/assets/coca-cola-script.png.asset.json": "3c412dd362fd6fd286575bfae9540643",
+      "src/assets/cocacolla-bg.png.asset.json": "69eab0a4c79b5a59b9ea44a2b681affa",
+      "src/assets/coke-logo.svg": "5c58d10f821701bbf036983dc2ef92d9",
+      "src/assets/coke-logo.svg.asset.json": "55ba3a4b70b7ac64b3fb2058a578cc8c",
+      "src/assets/conveniencia-br.jpg": "3fbba54936cea7f2f77ddcd9d557c812",
+      "src/assets/conveniencia.jpg.asset.json": "9f25f780347583bec3afbf36c8fd37f4",
+      "src/assets/dc.jpg.asset.json": "351fd9e4001e903e57179aaea6fd58ce",
+      "src/assets/distribuidor.jpg.asset.json": "e2293cde986e1da2b76680d849fde1e0",
+      "src/assets/freezer.jpg.asset.json": "49d2bae607069840c51b3252e4d46d77",
+      "src/assets/hero-delivery.jpg": "c2e284b69ffec027080ea527714ac5e7",
+      "src/assets/hero.jpg.asset.json": "c07c8edf470a37af374c4d2d106678aa",
+      "src/assets/hero2.jpg.asset.json": "8c3f89c80830ee7a059aee7c094ea5c3",
+      "src/assets/home-beneficio-banner.jpg.asset.json": "999803b06d7711f78a0e77dea4019ae9",
+      "src/assets/home-beneficio-fachada.jpg.asset.json": "6952547bb0c0265674e070326d4f5a89",
+      "src/assets/home-comercio-premium.jpg.asset.json": "4befae3bf6c67fa75f6049ea7ec26e91",
+      "src/assets/hotel.jpg.asset.json": "68f2002596982e4b9e86767544dc284a",
+      "src/assets/ja-sou-cliente-vertical.jpg.asset.json": "4f8f607d02fb9fb3d5d00e3541989176",
+      "src/assets/juntos-plus.png.asset.json": "a2f6c6a29bdea205921e96a1bf25b506",
+      "src/assets/kit-coca-madeira.jpg": "68a1b061fff34ebf6ed9b635b8e2832a",
+      "src/assets/kit-coca.jpg": "03325bcb0ba252d95428c7dab858793b",
+      "src/assets/kit.jpg.asset.json": "cba3062f48c9746cebaec8edde8dd1db",
+      "src/assets/kitmadeira.jpg.asset.json": "daa5ef57ec6246ef029a58077496b8d5",
+      "src/assets/lanchonete-coca.jpg": "d7c7bfd9ead0dbac564bcaf3bd76153e",
+      "src/assets/lanchonete-coca.jpg.asset.json": "d3831c7e131aceb6f574dd3682bc8e21",
+      "src/assets/lanchonete-real.jpg.asset.json": "8214a2a760a4464535d846301a15a4a2",
+      "src/assets/lanchonete.jpg.asset.json": "d29589fc44acbf9cd707828a23bfe93f",
+      "src/assets/loja-topo-catalogo.jpg.asset.json": "adf250af5813835a147313b3280d2420",
+      "src/assets/loja/catalogo-banner-coca.jpg.asset.json": "1f93bbc79a373b993c73cb896a3f7579",
+      "src/assets/loja/categoria-cervejas.jpg.asset.json": "176875b8ad9afce82cee12e600869b43",
+      "src/assets/loja/categoria-chas.jpg.asset.json": "dc02b02c95bcfa16e28b3e562fd8cee6",
+      "src/assets/loja/categoria-energeticos.jpg.asset.json": "ab4115f4d96184a4b49aadf1bb7c91a6",
+      "src/assets/loja/categoria-isotonicos.jpg.asset.json": "f37a2c762c92293066c482f7983d86b2",
+      "src/assets/loja/juntos-header-logo.png.asset.json": "2aaf66bc71f7af4b1fa02f9a4c28ab56",
+      "src/assets/loja/marca-aguas.jpg.asset.json": "2bc8a28eb7e7b0679816f5876cb3c669",
+      "src/assets/loja/marca-coca-cola.jpg.asset.json": "8d9bb5e7878f65499275d130e7bf7d54",
+      "src/assets/loja/marca-del-valle.jpg.asset.json": "8a4546565c3d89051fcd0bf0fe587068",
+      "src/assets/loja/marca-fanta.jpg.asset.json": "ac1e2cc668e175c076254231722b42f1",
+      "src/assets/loja/marca-kuat.jpg.asset.json": "b12190292e49f986bb92bac4036b927c",
+      "src/assets/loja/marca-schweppes.jpg.asset.json": "1bfc0069a5168431cbcadc261231661a",
+      "src/assets/loja/marca-sprite.jpg.asset.json": "752a55f1d456da8214afeea36dee1a30",
+      "src/assets/mercado-br.jpg": "c475f55757235932c1ba8fe4e6b49bca",
+      "src/assets/mercado.jpg.asset.json": "ca7c4fe56585e5ea15835ec910107b8c",
+      "src/assets/mercearia-coca.jpg": "182319ae3d2ac938399fbe24a0743e51",
+      "src/assets/mercearia-coca.jpg.asset.json": "f8a0644cdb5f8b0f8fabe89c914ed722",
+      "src/assets/mercearia-real.jpg.asset.json": "3317c3b8cc7528c523e506c876e39527",
+      "src/assets/merchant-bottles-detail.jpg.asset.json": "565ab643f7ef8ebec1462f2081c68347",
+      "src/assets/merchant-brand.jpg.asset.json": "6e04c8bd4e6df9ef1aad36ef08d9e4a5",
+      "src/assets/merchant-can-detail.jpg.asset.json": "66f2a48faa7452331342d60ffcf261d6",
+      "src/assets/merchant-phone-detail.jpg.asset.json": "10a8d476ed31d52c926e76758f4d7c08",
+      "src/assets/merchant-support-detail.jpg.asset.json": "c624918fb1f73cb7b6645a7ce0eafe4e",
+      "src/assets/mesamadeira.jpg.asset.json": "95112a06a432e2eabb012996c043e1f0",
+      "src/assets/mesas.jpg.asset.json": "03c1ae3ef88d86cd4c16780824317867",
+      "src/assets/p-coca.jpg": "8156b369625573b0480235bb04cb8868",
+      "src/assets/p-fanta.jpg": "91cf02bd747e09b7741b8fcd40130040",
+      "src/assets/p-sprite.jpg": "61f47022ffc24b5305c889bc1a58024a",
+      "src/assets/p-water.jpg": "604886f1fe87702c541a33faa4ba1a68",
+      "src/assets/padaria-br.jpg": "268b050659018980fdfc7eec8dd3ca82",
+      "src/assets/padaria-coca.jpg": "e0804aacadafa54fbbd83eb098df592b",
+      "src/assets/padaria-coca.jpg.asset.json": "93f350b50543dc5052afa6e9dad325a2",
+      "src/assets/padaria-real.jpg.asset.json": "067664e613f0f42ca20167d238a35e29",
+      "src/assets/padaria.jpg.asset.json": "f0a7cc8a3f7e8f996c3f0fd5694604d4",
+      "src/assets/restaurante-br.jpg": "b9de8773cd580e2ead0caad0a18099fa",
+      "src/assets/restaurante.jpg.asset.json": "856535f2cf8b9af506e4fd1d7d892e88",
+      "src/assets/store-entry-hd.jpeg.asset.json": "8688faf42ecf66f26885d5594b043a75",
+      "src/assets/store-entry.jpeg.asset.json": "9798c5f6f2c1a4bad7c47370d3cd9065",
+      "src/assets/truckfreezer.png.asset.json": "5c9c89f7943e0254a0bb4d6ffe30413e",
+      "src/assets/whatsapp-glyph-white-crop.png.asset.json": "83fbef1a7738ce537467055ae586b58c",
+      "src/components/catalog-banner.tsx": "790129b057103d0c3b143eb725df28ae",
+      "src/components/comodato-download.tsx": "531a05594aed717eae17084aa0635cdd",
+      "src/components/comodato-manager.tsx": "98668ed0da4456c74ad76f8f28a1bdec",
+      "src/components/customer-area.tsx": "348104fff00a858e7f196fc9658f7144",
+      "src/components/home-image-manager.tsx": "0fd27496a1610f9cb8d3ae5d3f362ce3",
+      "src/components/home-photo-carousel.tsx": "11bd6ac7f0a6cca630633175cfe49790",
+      "src/components/leads-monitor.tsx": "11443993382b36b5817d6f13fc647613",
+      "src/components/product-card.tsx": "9d2cc1603ed7e31ba7c02fed87309463",
+      "src/components/products-manager.tsx": "a1822d4b9fe9c1241d8c744e92ff0700",
+      "src/components/registration-login.tsx": "6a1f274af6fe9084bb3940a705226f3a",
+      "src/components/store-access-gate.tsx": "33690ec6811e3209191b92dd45d41917",
+      "src/components/store-codes-manager.tsx": "cf88bc981c133d1882932f205cecb78d",
+      "src/components/store-orders-manager.tsx": "95b019057607f55ab5d08f3195f2f1d2",
+      "src/components/store-payments-manager.tsx": "5c7bd99af6de8093917c22e7e2065095",
+      "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
+      "src/components/ui/alert-dialog.tsx": "96350e949e9b7b674545430a410ab89c",
+      "src/components/ui/alert.tsx": "f993d7e96b1e25ce50e68ed97e11d2a8",
+      "src/components/ui/aspect-ratio.tsx": "c5c364545e1b25a94e9e752cd67ad048",
+      "src/components/ui/avatar.tsx": "72989cd32f72c4122802540ef32525a5",
+      "src/components/ui/badge.tsx": "81cade001fc4260f9943e18dcd79449b",
+      "src/components/ui/breadcrumb.tsx": "bb9ac254f12662b20d5d50b84308bf3a",
+      "src/components/ui/button.tsx": "7d07d520f486b12bd47373d694ecd2ee",
+      "src/components/ui/calendar.tsx": "415d91d7006d4cc654e27620fca340f6",
+      "src/components/ui/card.tsx": "d6c48ea36221b9cdc3576d305d12d5d5",
+      "src/components/ui/carousel.tsx": "e324c68ae00cd5aed49317638abd429a",
+      "src/components/ui/chart.tsx": "6a3baf94f2e89f1f97d4d7a28f3622d2",
+      "src/components/ui/checkbox.tsx": "f78aac270ca482c8c2cb907ef6260462",
+      "src/components/ui/collapsible.tsx": "767631bbc344945c236f185f4078d71d",
+      "src/components/ui/command.tsx": "014782599cc838b021ec68b07ad4ea02",
+      "src/components/ui/context-menu.tsx": "e9d689beb53d9adb63165bfe64838bf6",
+      "src/components/ui/dialog.tsx": "ef4fe8e7de8675730afe3d633b260e09",
+      "src/components/ui/drawer.tsx": "8be333e8fd8e42576b1b5f72f07f4337",
+      "src/components/ui/dropdown-menu.tsx": "32156e221f3473280114c80fdb818829",
+      "src/components/ui/form.tsx": "1b0aa6302b9017ea2a1307c22a1d2983",
+      "src/components/ui/hover-card.tsx": "1442794c5ca2a78d69e4e613b315ed3d",
+      "src/components/ui/input-otp.tsx": "58cff10c8942cac8483c0bcd65d39d3c",
+      "src/components/ui/input.tsx": "1d4cc52a4cd8afb3e18e45bda942bb8a",
+      "src/components/ui/label.tsx": "7e35df4ca8edd0835efd97ca7937ef92",
+      "src/components/ui/menubar.tsx": "5870465653e12c3d0e35a2fad6f9faa9",
+      "src/components/ui/navigation-menu.tsx": "e85351147a02b29577ff83d188b63c24",
+      "src/components/ui/pagination.tsx": "fac6cdbb4bbf78b273d85cd36d6cbb49",
+      "src/components/ui/popover.tsx": "f18aa1da2144f25ee60795c539c51bcd",
+      "src/components/ui/progress.tsx": "55c462e5c9dd678dcf2c0c510b014ac4",
+      "src/components/ui/radio-group.tsx": "0e1ace237a5da3197e3eb1e6683faba9",
+      "src/components/ui/resizable.tsx": "d9fcb9203c749fcab4e125a99bb12a86",
+      "src/components/ui/scroll-area.tsx": "87b65d3eb26f2b02ff35a7acea585ba5",
+      "src/components/ui/select.tsx": "31ea1bbd6671833b010b2e852c8a55d0",
+      "src/components/ui/separator.tsx": "433d163c4ffa00b59398a0c293198b5e",
+      "src/components/ui/sheet.tsx": "0221fbf97b69611b47fcbc10bb27669a",
+      "src/components/ui/sidebar.tsx": "83c1623eb50ebc370d7b1b84a542e369",
+      "src/components/ui/skeleton.tsx": "41b182e6e2fc3805960d41e767d4a972",
+      "src/components/ui/slider.tsx": "4752f1bfa26426988d325599e01c335b",
+      "src/components/ui/sonner.tsx": "97f59f60be3413196d095fcbf7383216",
+      "src/components/ui/switch.tsx": "82f5d8b0c59bb7ff305caa9f502e79ff",
+      "src/components/ui/table.tsx": "7cc889989d53894b659903c73aded96e",
+      "src/components/ui/tabs.tsx": "56e725558c2ce72c18243bf51717f385",
+      "src/components/ui/textarea.tsx": "c7aad96fb9545210d53135a96c76ed6b",
+      "src/components/ui/toggle-group.tsx": "ac26383acf721d116ca8e3ab5c5355d5",
+      "src/components/ui/toggle.tsx": "ee8c5adac74e7242b85b544db1a8fbad",
+      "src/components/ui/tooltip.tsx": "67d71db5a1ab935695d1def497f5b8a6",
+      "src/hooks/use-mobile-fullscreen.ts": "c63f4d887997e13b56a5be4b6e7ce774",
+      "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
+      "src/integrations/supabase/client.ts": "81eb3f5d34f92397bff4e54e74a9efb7",
+      "src/integrations/supabase/previewAuthStorage.ts": "7cdafad5272902b4d6c93a03ff5e7f6d",
+      "src/integrations/supabase/types.ts": "5c5561e8b01be193b314fa74fcd97053",
+      "src/lib/activation.ts": "09e8bac3133855db984a71602ff9c9e0",
+      "src/lib/catalog-reference.json": "fb066059e0dd1005fda8cb657504c756",
+      "src/lib/comodato.ts": "5f62b47c27201e293adba3decb87d61b",
+      "src/lib/home-image.ts": "55f5dae83b3f34e5800216158f04418d",
+      "src/lib/order-summary.ts": "6ea60d03d4719e0fc225b0d189d95d17",
+      "src/lib/product-availability.ts": "2dd7455cf07b55faae504535c8c9b7ae",
+      "src/lib/products.ts": "48cfd838b1aac214e001066d5e2aa503",
+      "src/lib/public-url.ts": "cd6a4d3e3af5cd60b42f3a8d8b3bf036",
+      "src/lib/registration-login.ts": "21e50f6b8e44782056862ae6b46b915d",
+      "src/lib/registration-progress.ts": "37a88a76e44ece61a3c25177a0c5e63c",
+      "src/lib/store-access.ts": "155ca0632105043a392301ad4be4f687",
+      "src/lib/store-orders.ts": "752dbc62d4196ad2f34ad4ae5c228fbb",
+      "src/lib/store-payments.ts": "f5bbdb69563544aec7ac192631664c54",
+      "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
+      "src/main.tsx": "9d982a883bf94f5f456304866f4fd259",
+      "src/router.tsx": "be9404d8c551a8eb225301d3c6b0cab4",
+      "src/routes/admin.tsx": "44db0c2fc402facd08ea568bb71180b5",
+      "src/routes/cadastro.tsx": "374ed53921c4ced323a75cda1dd1a2e8",
+      "src/routes/index.tsx": "10f1ca69467140a29b41dd430710f904",
+      "src/routes/loja.tsx": "c89883eba161f652a7f7b2f47dee04fd",
+      "src/routes/painel.tsx": "39c8c798743f218acb4da8be8906d217",
+      "src/routes/privacidade.tsx": "19bb1958072c6b0e75774a332e2e305d",
+      "src/routes/tenant.tsx": "9dbccf4b31039c05a43b862eabb8303a",
+      "src/styles.css": "eb36f0eb1c3bdd58eb7e260e526c2ef0",
+      "supabase/config.toml": "d002e22324ff8c978540704f69f11b36",
+      "supabase/functions/admin-create-tenant-user/index.ts": "8f439e5fca8249d25dd57b7b5c755928",
+      "supabase/functions/comodato-apk/index.ts": "4b1bd262527c88ddcd752d905d2b216d",
+      "supabase/functions/comodato-apk/validation.ts": "f03cd0821da0000cf7c122b8c5b63bce",
+      "supabase/functions/customer-area-images/index.ts": "efc4e1c1e370e62398141f084d0ca962",
+      "supabase/functions/home-image-url/index.ts": "fd34662cf5e54d0787e4089969e83ca5",
+      "supabase/functions/home-image-url/selected-path.test.ts": "4c021edd23d3e6f3814460e8800483db",
+      "supabase/functions/home-image-url/selected-path.ts": "6dfb815c9e04bbb86e7209d798893b3b",
+      "supabase/functions/registration-photo/index.ts": "6395856121c3d0992c55c3d5b2713459",
+      "supabase/functions/registration-photo/validation.ts": "59b011d29e1f02b865764dc9c884a79a",
+      "supabase/migrations/20260713124124_c93076e5-3c11-4bc2-b1ed-a81a615eb2e4.sql": "ab91344b0abb415e4c90ff7c43145fff",
+      "supabase/migrations/20260713140443_437f4e42-06a9-4e80-844b-cb5671b47b9d.sql": "5a7a8b99cdbe6e099e03ba579f20db57",
+      "supabase/migrations/20260715211727_55005c08-8b96-4a73-b0ab-68ccdfb66ab2.sql": "df2ccc384c354b6a75e851cec8d87e97",
+      "supabase/migrations/20260715212242_78a359af-3fbe-4efd-aeaa-d78d8b92c6cb.sql": "9e1809c474e869ac1459dc3a732d9240",
+      "supabase/migrations/20260715213447_a2250c18-54ab-4e3d-934c-7b15538abe96.sql": "dfe6bb181f01a6e786c14b4b12d8ebc3",
+      "supabase/migrations/20260715213501_b42257dd-0f66-464b-80b3-38578db96858.sql": "bb1fa23eb3520823dfb35e5f9db4816b",
+      "supabase/migrations/20260715213516_32610bc8-56a5-4618-a276-09bca7de1820.sql": "5d8ae880b00fbf163b6e3ed7237a9e62",
+      "supabase/migrations/20260715224444_4c060b4e-b772-4bfb-ac85-72aa1157797d.sql": "ee93236b4f53e62d9ca418cb3ca5b8af",
+      "supabase/migrations/20260716092338_8548404a-1f03-48a8-9895-c37c85bd5baa.sql": "2a69395528eeb05e735fef02c69f9d06",
+      "supabase/migrations/20260717003106_5b23f14f-8594-45c2-a890-3c22c689c4bd.sql": "932f820e99717235372ab4799c88abd7",
+      "supabase/migrations/20260718155039_73ce5739-179f-4dfe-bba9-6b991d8ca02d.sql": "b07e411ac005ea25320e4c5d5ddf0cc7",
+      "supabase/migrations/20260719013155_45afdfa5-7ac2-44a9-a7cb-b00be7e0e075.sql": "1914563346fc131e5dd4647b551eccf0",
+      "supabase/migrations/20260719014523_e5fc35de-296f-4894-b5b4-561ebe2bbfb4.sql": "5a254cda9ff5ce241e7a2fb4220abe61",
+      "supabase/migrations/20260719014657_56fe42a3-ea61-4cda-9c6e-fd8c627135b9.sql": "c231152427d8bdd7c50daf82aeb93c38",
+      "supabase/migrations/20260731211331_76cf7e08-5b8e-4e51-a78a-c2542e2fe9ff.sql": "56ecb5bd12a8c48eb689eef6cf56df60",
+      "supabase/migrations/20260815162901_4dcf5059-c853-4229-a6e3-1ce44f0e6dba.sql": "ea926ef149aeaefc62757b30cd315e87",
+      "supabase/migrations/20260815163440_b3098470-7165-4459-8d3e-799f8f6182c5.sql": "d17c78da47651d5f3310e327a758946f",
+      "supabase/migrations/20260930154147_7b52b2f7-8a16-4814-afde-0a8f2c47d34d.sql": "824b0b4c2334424052d603609220d8ab",
+      "tests/activation-purchase.test.ts": "bd71ca295f26410d576fa9985cf2abb0",
+      "tests/catalog-prices.test.py": "debea7862884501eaf8aac69596e462b",
+      "tests/catalog-reference.test.py": "d12eabf98d7f2613542af74cd5eadea3",
+      "tests/comodato-validation.test.ts": "5b911a74585c88fc7d33a64f019728e5",
+      "tests/customer-tier.test.ts": "3ffaffd199e8fb997d2bd3791492c800",
+      "tests/order-summary.test.ts": "5b14c3b4192571581ad2733052f92cf5",
+      "tests/product-availability.test.ts": "3cc643d6d975cc2b10b50ccaaa802920",
+      "tests/registration-login.test.ts": "62ce31f01c1daab408ad550f9fd91334",
+      "tests/registration-photo.test.ts": "a82085419763cbc5cb06d0fdebcac1d6",
+      "tests/registration-progress.test.ts": "94452d82a306fac22f9440f4ed3b8ac3",
+      "tests/store-access.test.ts": "ebb18a59e25e1d8a1355ead7b14540a8",
+      "tests/store-entry-landing.test.ts": "622b045a2979dacfeb034e2ed4b3f337",
+      "tsconfig.json": "994abf64c2b9f78b568879f80ed0170e",
+      "vite.config.ts": "9193b4152322f368ceecdcb191f7c34f"
+    },
+    "pipeline_version": 8
+  },
+  "tokens": {
+    "color": [
+      {
+        "name": "--juntos-brand",
+        "raw": "oklch(0.627955 0.257683 29.233885)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--background",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--foreground",
+        "raw": "oklch(0.15 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card-foreground",
+        "raw": "oklch(0.15 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover-foreground",
+        "raw": "oklch(0.15 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary",
+        "raw": "oklch(0.58 0.245 29)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-hover",
+        "raw": "oklch(0.50 0.24 29)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-dark",
+        "raw": "oklch(0.35 0.14 29)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--success",
+        "raw": "oklch(0.55 0.14 155)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--warning",
+        "raw": "oklch(0.62 0.15 65)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary",
+        "raw": "oklch(0.97 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary-foreground",
+        "raw": "oklch(0.15 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted",
+        "raw": "oklch(0.965 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted-foreground",
+        "raw": "oklch(0.45 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent",
+        "raw": "oklch(0.96 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent-foreground",
+        "raw": "oklch(0.15 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive",
+        "raw": "oklch(0.55 0.22 27)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--border",
+        "raw": "oklch(0.92 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--input",
+        "raw": "oklch(0.92 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--ring",
+        "raw": "oklch(0.55 0.22 27)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--page",
+        "raw": "oklch(0.955 0.002 60)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-1",
+        "raw": "oklch(0.646 0.222 41.116)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-2",
+        "raw": "oklch(0.6 0.118 184.704)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-3",
+        "raw": "oklch(0.398 0.07 227.392)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-4",
+        "raw": "oklch(0.828 0.189 84.429)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-5",
+        "raw": "oklch(0.769 0.188 70.08)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar",
+        "raw": "oklch(0.984 0.003 247.858)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-foreground",
+        "raw": "oklch(0.129 0.042 264.695)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-primary",
+        "raw": "oklch(0.208 0.042 265.755)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-primary-foreground",
+        "raw": "oklch(0.984 0.003 247.858)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-accent",
+        "raw": "oklch(0.968 0.007 247.896)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-accent-foreground",
+        "raw": "oklch(0.208 0.042 265.755)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-border",
+        "raw": "oklch(0.929 0.013 255.508)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-ring",
+        "raw": "oklch(0.704 0.04 256.788)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--gradient-product-accent",
+        "raw": "linear-gradient(90deg, var(--primary), var(--primary-hover))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--p-accent",
+        "raw": "0 72% 55%",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--p-accent-soft",
+        "raw": "0 72% 62%",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--gold",
+        "raw": "oklch(0.82 0.12 85)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--gold-dark",
+        "raw": "oklch(0.62 0.12 70)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--tw-ring-color",
+        "raw": "color-mix(in oklch, var(--gold) 25%, transparent)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--portal-ink",
+        "raw": "oklch(0.18 0.008 30)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--portal-ink-soft",
+        "raw": "oklch(0.25 0.012 30)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--merchant-light",
+        "raw": "oklch(.97 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--home-reference-red",
+        "raw": "oklch(0.58 0.245 29)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--home-reference-red-dark",
+        "raw": "oklch(0.43 0.19 29)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--home-reference-ink",
+        "raw": "oklch(0.14 0.005 30)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--home-reference-paper",
+        "raw": "oklch(0.99 0.002 30)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--home-reference-soft",
+        "raw": "oklch(0.96 0.004 30)",
+        "source": "src/styles.css"
+      }
+    ],
+    "typography": [
+      {
+        "name": "--font-sans",
+        "raw": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-display",
+        "raw": "\"Playfair Display\", ui-serif, Georgia, serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--merchant-dark-text",
+        "raw": "oklch(.2 0 0)",
+        "source": "src/styles.css"
+      }
+    ],
+    "radius": [
+      {
+        "name": "--radius-sm",
+        "raw": "calc(var(--radius) - 4px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-md",
+        "raw": "calc(var(--radius) - 2px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-xl",
+        "raw": "calc(var(--radius) + 4px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-2xl",
+        "raw": "calc(var(--radius) + 8px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-3xl",
+        "raw": "calc(var(--radius) + 12px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-4xl",
+        "raw": "calc(var(--radius) + 16px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius",
+        "raw": "0.375rem",
+        "source": "src/styles.css"
+      }
+    ],
+    "shadow": [
+      {
+        "name": "--shadow-product",
+        "raw": "0 1px 2px oklch(0.15 0 0 / 0.05), 0 10px 28px -18px oklch(0.15 0 0 / 0.28)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--shadow-product-hover",
+        "raw": "0 2px 4px oklch(0.15 0 0 / 0.04), 0 22px 44px -20px color-mix(in oklch, var(--primary) 55%, transparent)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--portal-surface-shadow",
+        "raw": "0 1px 2px oklch(0.2 0.01 30 / 0.04), 0 14px 35px -24px oklch(0.2 0.01 30 / 0.28)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--merchant-shadow",
+        "raw": "0 8px 22px -12px oklch(0 0 0 / .6)",
+        "source": "src/styles.css"
+      }
+    ],
+    "other": [
+      {
+        "name": "--product-stage",
+        "raw": "radial-gradient(120% 85% at 50% 30%, var(--card) 0%, var(--card) 45%, color-mix(in oklch, var(--muted) 85%, var(--card)) 100%)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--photo-height",
+        "raw": "min(74vh, 820px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--merchant-red-surface",
+        "raw": "linear-gradient(125deg, var(--primary), var(--primary-hover))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--merchant-panel-surface",
+        "raw": "linear-gradient(120deg, var(--card), var(--muted))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--cadastro-screen",
+        "raw": "calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom))",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--zoom",
+        "raw": "1",
+        "source": "src/styles.css"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "CatalogBanner",
+      "file": "src/components/catalog-banner",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "ComodatoDownload",
+      "file": "src/components/comodato-download",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "ComodatoManager",
+      "file": "src/components/comodato-manager",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "CustomerArea",
+      "file": "src/components/customer-area",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "HomeImageManager",
+      "file": "src/components/home-image-manager",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "HomePhotoCarousel",
+      "file": "src/components/home-photo-carousel",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "LeadsMonitor",
+      "file": "src/components/leads-monitor",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "ProductCard",
+      "file": "src/components/product-card",
+      "import_path": "",
+      "is_default": true,
+      "props": [
+        {
+          "name": "product",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "qty",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "function",
+          "required": true
+        },
+        {
+          "name": "onPay",
+          "type": "function",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ProductsManager",
+      "file": "src/components/products-manager",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "RegistrationLogin",
+      "file": "src/components/registration-login",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "StoreAccessGate",
+      "file": "src/components/store-access-gate",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "StoreCodesManager",
+      "file": "src/components/store-codes-manager",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "StoreOrdersManager",
+      "file": "src/components/store-orders-manager",
+      "import_path": "",
+      "is_default": true
+    },
+    {
+      "name": "StorePaymentsManager",
+      "file": "src/components/store-payments-manager",
+      "import_path": "",
+      "is_default": true
+    }
+  ],
+  "assets": [
+    {
+      "file": "src/assets/acesso-ja-sou-cliente.jpeg.asset.json",
+      "kind": "image",
+      "format": "jpeg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/adega.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/bar-coca.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/bar-coca.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/bar-real.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/beneficios-home.jpeg.asset.json",
+      "kind": "image",
+      "format": "jpeg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/beneficios-juntos.jpeg.asset.json",
+      "kind": "image",
+      "format": "jpeg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/cadastro-em-analise.jpeg.asset.json",
+      "kind": "image",
+      "format": "jpeg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/cadastro-estabelecimento.jpeg.asset.json",
+      "kind": "image",
+      "format": "jpeg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog-banner.png.asset.json",
+      "kind": "image",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-amstel.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-black-princess.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-bohemia.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-brahma-chopp.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-brahma-duplo.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-budweiser-lata.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-budweiser.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-corona.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-coronita.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-estrella.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-heineken-lata.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-heineken.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-itaipava.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-original.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-petra.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-stella.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/beer-subzero.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/charrua-2l.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/coca-1l.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/eisenbahn-lata.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/eisenbahn-longneck.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/kaiser-350.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/kuat-2l.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/monster-mango.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-0.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-10.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-101.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-102.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-11.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-123.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-127.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-128.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-129.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-134.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-137.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-138.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-140.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-141.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-146.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-149.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-163.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-17.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-172.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-177.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-179.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-180.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-181.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-182.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-19.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-2.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-211.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-212.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-215.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-236.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-237.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-25.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-26.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-27.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-29.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-30.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-32.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-33.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-34.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-35.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-37.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-4.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-43.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-50.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-52.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-53.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-54.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-60.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-63.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-64.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-65.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-68.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-7.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-74.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-76.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-81.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-82.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-83.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-86.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-87.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-88.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-94.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-95.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-97.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/official-98.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-amber.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-blue-sugarfree.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-blue.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-festival.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-green-curuba.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-green.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-original.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-peach.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-pink-regular.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-pink.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-pomelo.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-purple.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-red-sugarfree.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-red.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-ruby.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-sea-blue.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-spring.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-sugarfree.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-summer-dragon.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-summer-kiwi.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-summer-peach.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-white.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-winter-fig.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-winter-pomegranate.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-winter-vanilla.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-yellow.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/redbull-zero.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-01.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-02.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-03.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-04.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-05.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-06.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-07.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-08.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-10.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-11.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-12.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-13.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-14.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-15.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-17.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-18.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-19.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-20.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-21.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-22.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-23.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-24.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-25.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-26.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-27.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-28.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-29.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-30.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-31.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-32.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-33.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-34.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-35.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-36.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-37.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-38.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-39.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-40.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-41.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-42.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-43.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-45.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-46.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-47.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-48.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-49.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-50.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-52.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-53.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-54.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-55.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-56.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-57.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-58.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-59.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-60.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-61.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-62.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-63.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-64.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-65.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-66.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-68.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-69.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-70.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-71.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-72.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-73.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-74.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-75.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-76.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-77.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-78.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-79.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-80.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-81.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-82.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/reference-83.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/schweppes-citrus.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/catalog/sol-330.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/coca-cola-script.png",
+      "kind": "image",
+      "format": "png"
+    },
+    {
+      "file": "src/assets/coca-cola-script.png.asset.json",
+      "kind": "image",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/cocacolla-bg.png.asset.json",
+      "kind": "image",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/coke-logo.svg",
+      "kind": "logo",
+      "format": "svg"
+    },
+    {
+      "file": "src/assets/coke-logo.svg.asset.json",
+      "kind": "logo",
+      "format": "svg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/conveniencia-br.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/conveniencia.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/dc.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/distribuidor.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/freezer.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/hero-delivery.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/hero.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/hero2.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/home-beneficio-banner.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/home-beneficio-fachada.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/home-comercio-premium.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/hotel.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/ja-sou-cliente-vertical.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/juntos-plus.png.asset.json",
+      "kind": "image",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/kit-coca-madeira.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/kit-coca.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/kit.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/kitmadeira.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/lanchonete-coca.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/lanchonete-coca.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/lanchonete-real.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/lanchonete.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja-topo-catalogo.jpg.asset.json",
+      "kind": "logo",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/catalogo-banner-coca.jpg.asset.json",
+      "kind": "logo",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/categoria-cervejas.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/categoria-chas.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/categoria-energeticos.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/categoria-isotonicos.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/juntos-header-logo.png.asset.json",
+      "kind": "logo",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/marca-aguas.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/marca-coca-cola.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/marca-del-valle.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/marca-fanta.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/marca-kuat.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/marca-schweppes.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/loja/marca-sprite.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/mercado-br.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/mercado.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/mercearia-coca.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/mercearia-coca.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/mercearia-real.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/merchant-bottles-detail.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/merchant-brand.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/merchant-can-detail.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/merchant-phone-detail.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/merchant-support-detail.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/mesamadeira.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/mesas.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/p-coca.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/p-fanta.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/p-sprite.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/p-water.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/padaria-br.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/padaria-coca.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/padaria-coca.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/padaria-real.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/padaria.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/restaurante-br.jpg",
+      "kind": "image",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/restaurante.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/store-entry-hd.jpeg.asset.json",
+      "kind": "image",
+      "format": "jpeg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/store-entry.jpeg.asset.json",
+      "kind": "image",
+      "format": "jpeg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/truckfreezer.png.asset.json",
+      "kind": "image",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/whatsapp-glyph-white-crop.png.asset.json",
+      "kind": "image",
+      "format": "png",
+      "pointer": true
+    }
+  ]
+}
