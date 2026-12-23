@@ -1675,6 +1675,9 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
     height: 100% !important;
     max-width: none !important;
     object-fit: fill !important;
+    /* Mantém o enquadramento aprovado e melhora levemente a definição percebida,
+       sem aplicar blur, recortar ou alterar as dimensões da arte. */
+    filter: contrast(1.07) saturate(1.02);
   }
 }
 
