@@ -1539,125 +1539,28 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 .cadastro-artwork-error { max-width: 720px; margin: 12px auto; padding: 16px; border: 1px solid #ef9b9b; background: #fff0f0; color: #a00000; }
 .cadastro-artwork-back { position: absolute; top: max(8px, env(safe-area-inset-top)); left: 8px; z-index: 5; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; backdrop-filter: blur(4px); }
 .cadastro-artwork-back:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.registration-login-dialog { z-index: 70; width: min(calc(100vw - 16px), calc((100dvh - 64px) * 1.5), 1152px); max-width: 1152px; padding: 0; gap: 0; border: 0; border-radius: 0; background: transparent; }
-.registration-login-dialog > button { top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #171c30; opacity: 1; }
-.registration-login-artwork { position: relative; width: 100%; container-type: inline-size; }
-.registration-login-introduction { display: none; }
-.registration-login-fields { position: relative; width: 100%; }
-.registration-login-fields > img { display: block; width: 100%; height: auto; }
-.registration-login-document, .registration-login-password { position: absolute; left: 61.9%; height: 6.5%; margin: 0; padding: 0 .2cqw; border: 0; border-radius: 0; background: #f7f7f7; color: #171c30; font-family: Arial, sans-serif; font-size: max(12px, 2cqw); line-height: normal; }
-.registration-login-document { top: 40.1%; width: 31.3%; }
-.registration-login-password { top: 52.4%; width: 27%; }
+/* Já sou cliente: arte vertical original em tela cheia; campos reais posicionados sobre ela. */
+.registration-login-dialog { position: fixed !important; inset: 0 !important; left: 0 !important; top: 0 !important; z-index: 70; display: block !important; width: 100vw !important; max-width: none !important; height: 100vh !important; height: 100dvh !important; max-height: none !important; margin: 0 !important; padding: 0 !important; gap: 0; border: 0 !important; border-radius: 0 !important; background: #6d0605 !important; transform: none !important; translate: none !important; animation: none !important; overflow: hidden !important; }
+.registration-login-dialog::before { content: ""; position: absolute; inset: -40px; background: var(--login-art) center / cover no-repeat; filter: blur(22px) brightness(.7); }
+.registration-login-dialog > button { position: fixed !important; top: max(10px, env(safe-area-inset-top)) !important; right: 10px !important; z-index: 10; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.94); color: #171c30; opacity: 1; }
+.registration-login-artwork { position: absolute; left: 50%; top: 50%; width: min(92vw, calc(94dvh * 252 / 439)); aspect-ratio: 252 / 439; transform: translate(-50%, -50%); container-type: inline-size; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.registration-login-artwork > img { display: block; width: 100%; height: 100%; object-fit: fill; }
+@media (max-width: 1024px), (pointer: coarse) {
+  /* Celular: a arte preenche a altura da tela; só as prateleiras das laterais podem ficar fora. */
+  .registration-login-artwork { width: min(130vw, calc(100dvh * 252 / 439)); border-radius: 0; box-shadow: none; }
+}
+.registration-login-document, .registration-login-password { position: absolute; left: 28.2%; height: 4.6%; margin: 0; padding: 0 1cqw; border: 0; border-radius: 0; background: #fff; color: #171c30; font-family: Arial, sans-serif; font-size: max(16px, 4.6cqw); line-height: normal; }
+.registration-login-document { top: 59.2%; width: 53%; }
+.registration-login-password { top: 66.5%; width: 45.6%; }
 .registration-login-artwork input::placeholder { color: #9399a5; opacity: 1; }
+.registration-login-artwork input:focus { outline: none; }
 .registration-login-eye, .registration-login-submit { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.registration-login-eye { left: 89.4%; top: 51.2%; width: 4.9%; height: 9%; border-radius: 1cqw; }
-.registration-login-submit { left: 54.6%; top: 64.8%; width: 40.5%; height: 9.6%; border-radius: 2cqw; }
+.registration-login-eye { left: 75%; top: 66%; width: 7.2%; height: 5.6%; border-radius: 2cqw; }
+.registration-login-submit { left: 16.3%; top: 73.6%; width: 67.5%; height: 5.5%; border-radius: 3cqw; }
 .registration-login-artwork input:focus-visible, .registration-login-artwork button:focus-visible { outline: 2px solid #17203b; outline-offset: 2px; }
 .registration-login-submit:disabled { cursor: wait; }
-.registration-login-busy { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: #d90000; color: white; font-size: 2cqw; font-weight: 700; }
-.registration-login-error { position: absolute; top: 100%; width: 100%; margin: 0; padding: 10px 14px; border-radius: 0 0 8px 8px; background: #fff; color: #b00000; font-size: 14px; }
-@media (max-width: 1024px), (pointer: coarse) {
-  /* Mobile: reorganiza a imagem original em duas metades verticais.
-     A metade de marca fica em cima e o formulário original embaixo. */
-  .registration-login-dialog {
-    position: fixed !important;
-    inset: 0 !important;
-    /* Sobrescreve left/top 50% usados pelo Dialog do Radix no desktop. */
-    left: 0 !important;
-    top: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100vw !important;
-    min-width: 100vw !important;
-    max-width: none !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    max-height: none !important;
-    margin: 0 !important;
-    /* O diálogo já ocupa a viewport inteira; não somar safe-area à altura do conteúdo. */
-    padding: 0 !important;
-    box-sizing: border-box !important;
-    transform: none !important;
-    translate: none !important;
-    overflow: hidden !important;
-    box-sizing: border-box !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: #b90908 !important;
-  }
-  .registration-login-dialog > button {
-    position: fixed !important;
-    top: max(8px, env(safe-area-inset-top)) !important;
-    right: 8px !important;
-    z-index: 10 !important;
-    display: grid !important;
-    place-items: center !important;
-    width: 36px !important;
-    height: 36px !important;
-    background: rgba(255,255,255,.94) !important;
-  }
-  .registration-login-artwork {
-    display: flex !important;
-    flex-direction: column !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    max-height: 100% !important;
-    flex: 1 1 auto !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-  }
-  .registration-login-introduction,
-  .registration-login-fields {
-    display: block !important;
-    position: relative !important;
-    flex: 0 0 50% !important;
-    width: 100% !important;
-    height: 50% !important;
-    min-height: 0 !important;
-    aspect-ratio: auto !important;
-    overflow: hidden !important;
-  }
-  .registration-login-introduction { order: 0 !important; }
-  .registration-login-fields { order: 1 !important; }
-  .registration-login-introduction > img,
-  .registration-login-fields > img {
-    position: absolute !important;
-    top: 0 !important;
-    width: 200% !important;
-    max-width: none !important;
-    height: 100% !important;
-    object-fit: fill !important;
-  }
-  .registration-login-introduction > img { left: 0 !important; }
-  .registration-login-fields > img { left: -100% !important; }
-  .registration-login-document, .registration-login-password {
-    left: 23.8% !important;
-    font-size: max(16px, 4cqw) !important;
-    padding-inline: .4cqw !important;
-  }
-  .registration-login-document { width: 62.6% !important; }
-  .registration-login-password { width: 54% !important; }
-  .registration-login-eye { left: 78.8% !important; width: 9.8% !important; }
-  .registration-login-submit { left: 9.2% !important; width: 81% !important; }
-  .registration-login-busy { font-size: 4cqw !important; }
-  .registration-login-error {
-    position: absolute !important;
-    top: auto !important;
-    bottom: max(8px, env(safe-area-inset-bottom)) !important;
-    left: 8px !important;
-    z-index: 12 !important;
-    width: calc(100% - 16px) !important;
-    border-radius: 8px !important;
-  }
-}
+.registration-login-busy { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: #d90000; color: white; font-size: 5cqw; font-weight: 700; }
+.registration-login-error { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 12; width: min(calc(100% - 24px), 440px); margin: 0; padding: 10px 14px; border-radius: 8px; background: #fff; color: #b00000; font-size: 14px; transform: translateX(-50%); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
 .cadastro-success-page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #f7f6fb; }
 .cadastro-success-artwork { --zoom: 1; flex: 1 0 auto; display: flex; flex-direction: column; width: min(100%, calc((100svh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2 / 3)); max-width: 768px; margin-inline: auto; overflow: hidden; }
 @media (max-aspect-ratio: 5/8) { .cadastro-success-artwork { --zoom: 1.05; } }
