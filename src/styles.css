@@ -1543,7 +1543,7 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
 .registration-login-dialog { position: fixed !important; inset: 0 !important; left: 0 !important; top: 0 !important; z-index: 70; display: block !important; width: 100vw !important; max-width: none !important; height: 100vh !important; height: 100dvh !important; max-height: none !important; margin: 0 !important; padding: 0 !important; gap: 0; border: 0 !important; border-radius: 0 !important; background: #6d0605 !important; transform: none !important; translate: none !important; animation: none !important; overflow: hidden !important; }
 .registration-login-dialog::before { content: ""; position: absolute; inset: -40px; background: var(--login-art) center / cover no-repeat; filter: blur(22px) brightness(.7); }
 .registration-login-dialog > button { position: fixed !important; top: max(10px, env(safe-area-inset-top)) !important; right: 10px !important; z-index: 10; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.94); color: #171c30; opacity: 1; }
-.registration-login-artwork { position: absolute; left: 50%; top: 50%; width: min(92vw, calc(94dvh * 252 / 439)); aspect-ratio: 252 / 439; transform: translate(-50%, -50%); container-type: inline-size; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.registration-login-artwork { position: absolute; left: 50%; top: 50%; width: min(92vw, calc(94dvh * 941 / 1672)); aspect-ratio: 941 / 1672; transform: translate(-50%, -50%); container-type: inline-size; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
 .registration-login-artwork > img { display: block; width: 100%; height: 100%; object-fit: fill; }
 @media (max-width: 1024px), (pointer: coarse) {
   /* Celular: diálogo e arte ocupam exatamente a viewport, sem limitar a largura pela proporção do arquivo. */
@@ -1588,14 +1588,14 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
     object-fit: fill !important;
   }
 }
-.registration-login-document, .registration-login-password { position: absolute; left: 28.2%; height: 4.6%; margin: 0; padding: 0 1cqw; border: 0; border-radius: 0; background: #fff; color: #171c30; font-family: Arial, sans-serif; font-size: max(16px, 4.6cqw); line-height: normal; }
-.registration-login-document { top: 59.2%; width: 53%; }
-.registration-login-password { top: 66.5%; width: 45.6%; }
+.registration-login-document, .registration-login-password { position: absolute; left: 26.4%; height: 4.67%; margin: 0; padding: 0 1cqw; border: 0; border-radius: 0; background: #fafbfd; color: #171c30; font-family: Arial, sans-serif; font-size: max(16px, 4.6cqw); line-height: normal; }
+.registration-login-document { top: 58.85%; width: 55.8%; }
+.registration-login-password { top: 66.03%; width: 48%; }
 .registration-login-artwork input::placeholder { color: #9399a5; opacity: 1; }
 .registration-login-artwork input:focus { outline: none; }
 .registration-login-eye, .registration-login-submit { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.registration-login-eye { left: 75%; top: 66%; width: 7.2%; height: 5.6%; border-radius: 2cqw; }
-.registration-login-submit { left: 16.3%; top: 73.6%; width: 67.5%; height: 5.5%; border-radius: 3cqw; }
+.registration-login-eye { left: 74.4%; top: 66.3%; width: 7.8%; height: 4.2%; border-radius: 2cqw; }
+.registration-login-submit { left: 14.3%; top: 73.25%; width: 69.6%; height: 5.6%; border-radius: 3cqw; }
 .registration-login-artwork input:focus-visible, .registration-login-artwork button:focus-visible { outline: 2px solid #17203b; outline-offset: 2px; }
 .registration-login-submit:disabled { cursor: wait; }
 .registration-login-busy { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: #d90000; color: white; font-size: 5cqw; font-weight: 700; }
@@ -1677,7 +1677,6 @@ button.quick-action:hover { transform: translateY(-2px); box-shadow: 0 20px 36px
     object-fit: fill !important;
     /* Mantém o enquadramento aprovado e melhora levemente a definição percebida,
        sem aplicar blur, recortar ou alterar as dimensões da arte. */
-    filter: contrast(1.07) saturate(1.02);
   }
 }
 

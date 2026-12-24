@@ -2,7 +2,7 @@ import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { registrationLogin, registrationTrackingUrl } from "@/lib/registration-login";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import loginArtwork from "@/assets/ja-sou-cliente-vertical.jpg.asset.json";
+import loginArtwork from "@/assets/ja-sou-cliente-supermercado.png.asset.json";
 
 export default function RegistrationLogin({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const [document, setDocument] = useState("");
