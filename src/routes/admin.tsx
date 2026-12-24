@@ -618,7 +618,19 @@ export default function Admin() {
         </aside>
 
         <div className="panel-content">
-          <main className="mx-auto max-w-5xl space-y-6 px-5 py-8">
+          <main className="mx-auto max-w-6xl space-y-6 px-5 py-8">
+            <header className="panel-command-header panel-in">
+              <div className="panel-command-copy">
+                <span className="panel-command-kicker"><span className="panel-dot" /> CENTRAL DE OPERAÇÕES</span>
+                <h2 className="panel-command-title">Painel de <em>controle</em></h2>
+                <p>Gestão da plataforma em tempo real. Acesso administrativo seguro.</p>
+              </div>
+              <div className="panel-command-stats">
+                <div className="panel-command-stat"><span>USUÁRIOS</span><strong>{tenants.length}</strong></div>
+                <div className="panel-command-stat"><span>LINKS ATIVOS</span><strong>{tenants.filter((t) => t.active).length}</strong></div>
+                <div className="panel-command-stat"><span>CADASTROS</span><strong>{Object.values(leadCounts).reduce((sum, count) => sum + count, 0)}</strong></div>
+              </div>
+            </header>
             {msg && <div className="panel-alert ok">{msg}</div>}
             {err && <div className="panel-alert bad">{err}</div>}
 
